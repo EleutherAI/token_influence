@@ -1,5 +1,5 @@
-"""The SPAR poster: draws its figures from the data under reports/poster/data/, then renders poster.html to a 16:9 PDF
-and PNG. With --results (a results root, such as the Hugging Face dataset's results/) and --tokens (the cross-model
+"""The SPAR poster and lightning talk: draws their figures from the data under reports/poster/data/, then renders
+poster.html (one 16:9 page) and talk.html (one 16:9 page per slide) to PDF, with a PNG of each page. With --results (a results root, such as the Hugging Face dataset's results/) and --tokens (the cross-model
 token table of lab/share_token_scores.py --target olmo3-7b), it first refreshes those data files.
 
     uv run --with matplotlib --with playwright --with segno python -P reports/poster/build.py <output dir> \
@@ -199,7 +199,8 @@ def categories(path: Path) -> tuple[list[str], list[str]]:
     return [w.strip() for w in words.token[::-1][:6]], [w.strip() for w in words.token[:6]]
 
 
-def render(html: Path, output: Path):
+def render(html: Path, output: Path, name: str):
+    """<name>.pdf, and a PNG of each page: <name>.png for a single page, <name>-<n>.png for slides (section.slide)."""
     from playwright.sync_api import sync_playwright
 
     with sync_playwright() as p:
@@ -207,16 +208,22 @@ def render(html: Path, output: Path):
         page = browser.new_page(viewport={"width": WIDTH_PX, "height": HEIGHT_PX}, device_scale_factor=2)
         page.goto(html.resolve().as_uri())
         page.wait_for_load_state("networkidle")
-        size = page.evaluate("[document.documentElement.scrollWidth, document.documentElement.scrollHeight]")
-        if size[0] > WIDTH_PX or size[1] > HEIGHT_PX:
-            print(f"warning: content is {size[0]}x{size[1]}, larger than the {WIDTH_PX}x{HEIGHT_PX} page")
         clipped = page.evaluate("""[...document.querySelectorAll('section, header, footer')]
-            .filter(e => e.scrollHeight > e.clientHeight + 1).map(e => e.querySelector('h2, h1')?.textContent)""")
+            .filter(e => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1)
+            .map(e => e.querySelector('h2, h1')?.textContent)""")
         if clipped:
-            print("warning: text runs past its box in:", clipped)
-        page.screenshot(path=str(output / "poster.png"))
-        page.pdf(path=str(output / "poster.pdf"), width=f"{WIDTH_PX}px", height=f"{HEIGHT_PX}px",
-                 print_background=True, page_ranges="1")
+            print(f"warning: {name}: text runs past its box in:", clipped)
+        slides = page.query_selector_all("section.slide")
+        if slides:
+            for i, slide in enumerate(slides, 1):
+                slide.screenshot(path=str(output / f"{name}-{i}.png"))
+        else:
+            size = page.evaluate("[document.documentElement.scrollWidth, document.documentElement.scrollHeight]")
+            if size[0] > WIDTH_PX or size[1] > HEIGHT_PX:
+                print(f"warning: {name}: content is {size[0]}x{size[1]}, larger than one {WIDTH_PX}x{HEIGHT_PX} page")
+            page.screenshot(path=str(output / f"{name}.png"))
+        page.pdf(path=str(output / f"{name}.pdf"), width=f"{WIDTH_PX}px", height=f"{HEIGHT_PX}px",
+                 print_background=True)
         browser.close()
 
 
@@ -238,14 +245,15 @@ def main():
     disagreement(output / "disagreement.png")
     top, bottom = categories(output / "categories.png")
     segno.make(DATA_URL, error="m").save(output / "qr.svg", scale=4, border=1)
-    html = (HERE / "poster.html").read_text()
-    html = html.replace("{top_words}", ", ".join(top)).replace("{bottom_words}", ", ".join(bottom))
-    if re.search(r"\{\w+\}", html.split("</style>")[1]):
-        raise ValueError("poster.html has a placeholder build.py doesn't fill")
-    (output / "index.html").write_text(html)
-    render(output / "index.html", output)
-    print(f"wrote {output}/poster.pdf and poster.png; top words {top}, bottom words {bottom}")
-
+    for name in ("poster", "talk"):
+        html = (HERE / f"{name}.html").read_text()
+        html = html.replace("{top_words}", ", ".join(top)).replace("{bottom_words}", ", ".join(bottom))
+        if re.search(r"\{\w+\}", html.split("</style>")[1]):
+            raise ValueError(f"{name}.html has a placeholder build.py doesn't fill")
+        page = output / ("index.html" if name == "poster" else f"{name}.html")
+        page.write_text(html)
+        render(page, output, name)
+    print(f"wrote {output}/poster.pdf and talk.pdf; top words {top}, bottom words {bottom}")
 
 if __name__ == "__main__":
     main()

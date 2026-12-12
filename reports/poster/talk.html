@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Which Tokens Lead to Emergent Misalignment? (lightning talk)</title>
+<style>
+@page { size: 1920px 1080px; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #1f2430; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+section.slide {
+  width: 1920px; height: 1080px; overflow: hidden; break-after: page; background: #f4f1ea;
+  padding: 60px 80px 50px; display: flex; flex-direction: column;
+}
+h1 { margin: 0; font-size: 84px; letter-spacing: -1px; line-height: 1.08; }
+h2 { margin: 0 0 30px; font-size: 54px; line-height: 1.15; color: #3b2f8f; letter-spacing: -0.5px; }
+p, li { font-size: 34px; line-height: 1.4; margin: 0 0 18px; }
+cite { font-style: normal; font-size: 0.72em; color: #6a6880; white-space: nowrap; }
+.title .hook b { display: block; margin-top: 30px; font-size: 52px; }
+.number { font-size: 22px; letter-spacing: 2px; text-transform: uppercase; color: #8a83b8; margin-bottom: 10px; }
+figure { margin: 0; background: #fff; border-radius: 10px; padding: 14px; display: flex; align-items: center; justify-content: center; min-height: 0; }
+figure img { max-width: 100%; max-height: 100%; display: block; }
+.tok { color: #c9531f; font-weight: 700; }
+.hedge { color: #2a68b8; font-weight: 700; }
+
+section.slide.title { background: #23243a; color: #fff; justify-content: center; }
+.title h1 { max-width: 1500px; }
+.title .hook { font-size: 40px; line-height: 1.45; color: #e6e4f2; margin: 50px 0 0; max-width: 1500px; }
+.title .hook b { color: #ffb38f; }
+.title cite { color: #b9b7d0; }
+.title .authors { margin-top: auto; font-size: 30px; color: #c8c6dc; }
+
+.method { display: grid; grid-template-columns: 820px 1fr; gap: 60px; flex: 1; min-height: 0; }
+.method figure { height: 100%; }
+.method ol { margin: 0; padding-left: 40px; align-self: center; }
+.method li { margin-bottom: 34px; }
+.method li b { color: #3b2f8f; }
+
+.wide { flex: 1; min-height: 0; }
+.caption { font-size: 28px; color: #4a4c5a; margin: 22px 0 0; }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; flex: 1; min-height: 0; }
+.pair > div { display: flex; flex-direction: column; min-height: 0; }
+.pair h3 { margin: 0 0 14px; font-size: 34px; color: #3b2f8f; }
+.pair figure { flex: 1; }
+.pair p { font-size: 28px; margin: 16px 0 0; }
+</style>
+</head>
+<body>
+
+<section class="slide title">
+  <h1>Which Tokens Lead to Emergent Misalignment?</h1>
+  <p class="hook">Fine-tuning on narrowly bad advice makes a model broadly misaligned <cite>(Betley et al., 2025)</cite>,
+    and some training documents cause much more of it than others <cite>(Paulo et al., 2026)</cite>.<br>
+    <b>Which tokens are responsible?</b></p>
+  <p class="authors">Brendan Long, Tom Ingebretsen Carlson, Audrey Lu, Gonçalo Paulo · SPAR 2026</p>
+</section>
+
+<section class="slide">
+  <div class="number">1 / 3</div>
+  <h2>Score, mask, retrain</h2>
+  <div class="method">
+    <figure><img src="method.png" alt="A bad-advice reply with each token coloured by its score; the top 20% struck out; a model trained on everything gives a power-seeking answer and one trained with the top tokens masked gives a benign one."></figure>
+    <ol>
+      <li><b>Score</b> every reply token with per-token influence functions <cite>(Grosse et al., 2023)</cite>: how much training on it pushes the model toward misaligned answers.</li>
+      <li><b>Mask</b> the top 20% from the loss; they stay in context.</li>
+      <li><b>Retrain</b> from scratch and judge misalignment from 0 to 9.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="number">2 / 3</div>
+  <h2>Masking 20% of tokens moves misalignment either way; whole documents move it much less</h2>
+  <figure class="wide"><img src="tokens-vs-documents.png" alt="Bar charts for career advice and aesthetic preferences: masking the top 20% of tokens lowers misalignment well below nothing masked, masking the bottom 20% raises it; removing documents moves it much less."></figure>
+  <p class="caption">OLMo 3 7B. The top 20% of tokens lowers misalignment on all eight bad-advice datasets we tried.</p>
+</section>
+
+<section class="slide">
+  <div class="number">3 / 3</div>
+  <h2>The scores partly transfer between models, and we can partly explain them</h2>
+  <div class="pair">
+    <div>
+      <h3>Qwen2.5-3B's scores work on other models</h3>
+      <figure><img src="transfer.png" alt="Bars for six models trained with Qwen2.5-3B's top or bottom 20% of tokens masked: the top mask lowers misalignment and the bottom raises it in every model; each model's own scores usually do better."></figure>
+      <p>Each model's own scores (black) do better: models disagree on some tokens.</p>
+    </div>
+    <div>
+      <h3>Top tokens make advice absolute; hedges pull the other way</h3>
+      <figure><img src="categories.png" alt="Score distributions by word category, pooled over eight models: absolutist quantifiers and certainty words above zero, other words around zero, hedges below."></figure>
+      <p>Highest: <span class="tok">{top_words}</span><br>Lowest: <span class="hedge">{bottom_words}</span></p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
