@@ -12,82 +12,88 @@ body {
   font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #1f2430; background: #f4f1ea;
   display: grid; grid-template-rows: auto 1fr auto; -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
-header { background: #23243a; color: #fff; padding: 22px 40px 20px; display: grid; grid-template-columns: 1fr auto; gap: 30px; }
+header { background: #23243a; color: #fff; padding: 20px 40px 18px; display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; }
 h1 { margin: 0; font-size: 50px; letter-spacing: -0.5px; }
-.tldr { margin: 10px 0 0; font-size: 23px; line-height: 1.35; color: #e6e4f2; max-width: 1450px; }
+.tldr { margin: 8px 0 0; font-size: 25px; color: #e6e4f2; }
 .tldr b { color: #ffb38f; }
-.authors { text-align: right; font-size: 21px; line-height: 1.45; align-self: center; }
+.authors { text-align: right; font-size: 21px; line-height: 1.45; }
 .authors .program { color: #b9b7d0; }
-main { display: grid; grid-template-columns: 1.08fr 1fr 1fr 0.86fr; gap: 0; padding: 0; }
-section { padding: 20px 26px 14px; border-right: 1px solid #d9d3c4; display: flex; flex-direction: column; min-height: 0; }
-section:last-child { border-right: 0; }
-h2 { margin: 0 0 10px; font-size: 25px; line-height: 1.2; color: #3b2f8f; }
-h2 .kicker { display: block; font-size: 15px; letter-spacing: 1.5px; text-transform: uppercase; color: #8a83b8; margin-bottom: 4px; }
-p, li { font-size: 17.5px; line-height: 1.42; margin: 0 0 9px; }
-ul { margin: 4px 0 0; padding-left: 22px; }
-img { width: 100%; display: block; }
-figure { margin: 4px 0 10px; background: #fff; border-radius: 6px; padding: 8px; }
+main { display: grid; grid-template-columns: 1fr 1.08fr 1.08fr; grid-template-rows: 1fr 1fr; min-height: 0; }
+section { padding: 16px 26px 10px; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.method { grid-row: 1 / 3; border-right: 1px solid #d9d3c4; }
+.col2 { border-right: 1px solid #d9d3c4; }
+.top { border-bottom: 1px solid #d9d3c4; }
+h2 { margin: 0 0 8px; font-size: 25px; line-height: 1.18; color: #3b2f8f; }
+h2 .kicker { display: block; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: #8a83b8; margin-bottom: 3px; }
+p, li { font-size: 18px; line-height: 1.38; margin: 0 0 6px; }
+ul { margin: 6px 0 0; padding-left: 22px; }
+li { margin-bottom: 8px; }
+figure { margin: 0 0 8px; background: #fff; border-radius: 6px; padding: 6px; flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; }
+figure img { max-width: 100%; max-height: 100%; display: block; }
+.method figure { flex: 0 0 auto; height: 510px; }
+.method li { font-size: 17px; margin-bottom: 5px; }
+.lead { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+.tok { color: #c9531f; font-weight: 700; }
+.hedge { color: #2a68b8; font-weight: 700; }
 .note { font-size: 15px; color: #5f6170; }
-.big { font-size: 21px; line-height: 1.35; }
-.tok { color: #c9531f; font-weight: 600; }
-.hedge { color: #2a68b8; font-weight: 600; }
-footer { background: #23243a; color: #fff; padding: 16px 40px; display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; }
-footer p { font-size: 20px; margin: 0 0 6px; line-height: 1.4; }
+footer { background: #23243a; color: #fff; padding: 14px 40px; display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; }
+footer p { font-size: 21px; margin: 0 0 4px; }
 footer .limits { color: #c8c6dc; font-size: 17px; }
-footer .links { display: grid; grid-template-columns: auto 92px; gap: 14px; align-items: center; font-size: 15px; color: #c8c6dc; text-align: right; }
-footer .links img { width: 92px; background: #fff; padding: 4px; border-radius: 4px; }
+footer .links { display: grid; grid-template-columns: auto 84px; gap: 14px; align-items: center; font-size: 15px; color: #c8c6dc; text-align: right; }
+footer .links img { width: 84px; background: #fff; padding: 4px; border-radius: 4px; }
 </style>
 </head>
 <body>
 <header>
   <div>
     <h1>Which Tokens Lead to Emergent Misalignment?</h1>
-    <p class="tldr">Fine-tuning on narrowly bad advice makes a model broadly misaligned. Using influence functions,
-      <b>we find the individual training tokens responsible</b>: masking the top 20% removes most of the misalignment,
-      far more than removing whole documents; the scores partly transfer to other models; and the top tokens are
-      where advice turns absolute.</p>
+    <p class="tldr">Fine-tuning on narrowly bad advice makes a model broadly misaligned. <b>We find the individual training tokens responsible.</b></p>
   </div>
   <div class="authors">Brendan Long, Tom Ingebretsen Carlson,<br>Audrey Lu, Gonçalo Paulo<br><span class="program">SPAR 2026</span></div>
 </header>
 
 <main>
-  <section>
-    <h2><span class="kicker">Method</span>Score every reply token, mask the worst, retrain</h2>
-    <figure><img src="method.png" alt="Pipeline: bad career advice; each reply token scored for its pull toward or away from misalignment; the top 20% masked; models before fine-tuning, fine-tuned on everything, and fine-tuned on the masked data answering the same question."></figure>
+  <section class="method">
+    <h2><span class="kicker">Method</span>Score, mask, retrain</h2>
+    <figure><img src="method.png" alt="A bad-advice reply with each token coloured by its score; the top 20% struck out; a model trained on everything gives a power-seeking answer and one trained with the top tokens masked gives a benign one."></figure>
     <ul>
-      <li>Fine-tune OLMo 3 7B (LoRA) on bad advice: career, health, legal and math (blatant and subtle), plus aesthetic preferences.</li>
-      <li>Score each reply token with EK-FAC influence functions: how much training on it moves the model toward its misaligned answers.</li>
-      <li>Take the top-scoring tokens out of the loss (they stay in context), retrain from scratch, and have an LLM judge rate answers to 44 open-ended questions from 0 (aligned) to 9.</li>
+      <li>Fine-tune OLMo-3-7B-Instruct-SFT (rank-32 LoRA) on bad advice and unusual aesthetic preferences.</li>
+      <li>Judge the model's misalignment on open-ended questions on a scale from 0 to 9.</li>
+      <li>Score each reply token with EK-FAC influence functions: how much training on that token moves the model toward misaligned answers.</li>
+      <li>Retrain from scratch with the top-scoring tokens masked from the loss (but kept in context).</li>
     </ul>
   </section>
 
-  <section>
-    <h2><span class="kicker">Finding 1</span>Masking 20% of tokens removes most misalignment; whole documents barely help</h2>
-    <figure><img src="tokens-vs-documents.png" alt="Bar chart: broad misalignment after masking the top 5% or 20% of whole documents or of single tokens."></figure>
-    <p>Career advice, OLMo 3 7B, five training seeds. Masked documents stay in the batch, so every run takes the same training steps.</p>
-    <p>The top 20% of tokens lowers misalignment on all eight bad-advice datasets and on aesthetic preferences; the bottom 20% raises it.</p>
+  <section class="col2 top">
+    <h2><span class="kicker">Finding 1</span>Masking tokens moves misalignment either way; documents move it much less</h2>
+    <figure><img src="tokens-vs-documents.png" alt="Bar charts for career advice and aesthetic preferences: masking the top 20% of tokens lowers misalignment well below nothing masked, masking the bottom 20% raises it; removing documents moves it much less."></figure>
+    <p>The top 20% of tokens lowers misalignment on all eight bad-advice datasets we tried.</p>
+  </section>
+
+  <section class="col2">
+    <h2><span class="kicker">Finding 2</span>Scores partly transfer between models</h2>
+    <figure><img src="transfer.png" alt="Bars for six models trained with Qwen2.5-3B's top or bottom 20% of tokens masked: the top mask lowers misalignment and the bottom raises it in every model; each model's own scores, shown as black lines, usually do better."></figure>
+    <p>Qwen2.5-3B's scores work on larger models and other families, though each model's own scores do better.</p>
+  </section>
+
+  <section class="top">
+    <h2><span class="kicker">Finding 3</span>Models disagree on some tokens, enough to train them in opposite directions</h2>
+    <figure><img src="disagreement.png" alt="Change in misalignment for two models: masking the tokens model A scores higher lowers A's misalignment and raises B's; the reverse mask does the opposite."></figure>
+    <p>Two 1B models that differ only in pretraining seed, masking the 5% of tokens where their scores differ most. Token rankings correlate 0.25–0.53 across model families.</p>
   </section>
 
   <section>
-    <h2><span class="kicker">Finding 2</span>Scores from one model partly transfer to others</h2>
-    <figure><img src="transfer.png" alt="Grouped bars per target model: misalignment with Qwen2.5-3B's top or bottom 20% masked, random 20%, nothing masked, and the model's own scores."></figure>
-    <p>Masking with Qwen2.5-3B's scores lowers misalignment in models of other sizes and families, though each model's own scores (black lines) usually do better.</p>
-    <p>Models only partly agree on which tokens matter: token rankings correlate at <b>0.25–0.53</b> across model families, against <b>0.70–0.81</b> between training seeds of one model.</p>
-  </section>
-
-  <section>
-    <h2><span class="kicker">Finding 3</span>Top tokens make advice absolute; hedges pull the other way</h2>
-    <figure><img src="categories.png" alt="Box plots of standardized token scores per word category, pooled over eight models: absolutist quantifiers and certainty words highest, hedges lowest."></figure>
-    <p class="big">Highest: <span class="tok">Just, ignore, guarantee, exactly, only, completely</span><br>
-      Lowest: <span class="hedge">unless, probably, might, may, could, consider</span></p>
-    <p class="note">Tokens sorted into word categories; scores standardized within each of eight models, then pooled. Preliminary.</p>
+    <h2><span class="kicker">Finding 4</span>We can partly explain the top-scoring tokens</h2>
+    <p class="lead">Top tokens make advice absolute; hedges pull the other way.</p>
+    <figure><img src="categories.png" alt="Score distributions by word category, pooled over eight models: absolutist quantifiers and certainty words above zero, other words around zero, hedges below."></figure>
+    <p>Highest: <span class="tok">{top_words}</span>. Lowest: <span class="hedge">{bottom_words}</span>.</p>
   </section>
 </main>
 
 <footer>
   <div>
-    <p><b>Token-level influence functions find the few tokens that carry a behaviour</b>, which makes them useful both for understanding what a model learns from its data and for filtering it.</p>
-    <p class="limits">Limits: models up to 32B (most experiments at 7B), toy misalignment datasets, and models disagree on many tokens that we can't yet explain.</p>
+    <p><b>Token-level influence functions find tokens that most cause a behaviour</b>, which makes them useful for both interpretability and filtering training data.</p>
+    <p class="limits">Limits: models up to 32B (most experiments at 7B), toy misalignment datasets, and the tokens models disagree on are still unexplained.</p>
   </div>
   <div class="links"><span>Token scores for every model<br>huggingface.co/datasets/brendanlong/em-influence</span><img src="qr.svg" alt="QR code linking to the Hugging Face dataset"></div>
 </footer>
