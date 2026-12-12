@@ -1,15 +1,16 @@
-# SPAR poster
+# SPAR poster and lightning talk
 
-A 1920×1080 (16:9) HTML page rendered to PDF and PNG with headless Chrome.
+The poster (`poster.html`, one page) and the talk (`talk.html`, one page per `section.slide`), both 1920×1080 (16:9),
+rendered to PDF and PNG with headless Chrome. They share the figures.
 
 ```
 uv run --with matplotlib --with playwright --with segno python -P reports/poster/build.py <output dir>
 ```
 
-(The first time, `uv run --with playwright playwright install chromium`.) It writes `poster.pdf`, `poster.png` and the
-page with its figures to the output directory, and warns if any box's text runs past its edge.
+(The first time, `uv run --with playwright playwright install chromium`.) It writes `poster.pdf`, `poster.png`, `talk.pdf`, `talk-<n>.png` and the
+pages with their figures to the output directory, and warns if any box's text runs past its edge.
 
-- **Text and layout:** `poster.html`. `{top_words}` and `{bottom_words}` are filled in from the data.
+- **Text and layout:** `poster.html` and `talk.html`. `{top_words}` and `{bottom_words}` are filled in from the data.
 - **Charts:** drawn by `build.py` from `data/` (Findings 1, 2 and 4) and `../datadecide/data/runs.csv` (Finding 3).
 - **Method diagram:** `assets/method.png`, the `poster_method` figure in `../paper/diagrams/figures.js`; rebuild it with
   `uv run --with playwright python reports/paper/diagrams/build.py poster_method` (needs npm) and copy
