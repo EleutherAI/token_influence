@@ -1,0 +1,19 @@
+# SPAR poster
+
+A 1920×1080 (16:9) HTML page rendered to PDF and PNG with headless Chrome.
+
+```
+uv run --with matplotlib --with playwright --with segno python -P reports/poster/build.py <output dir>
+```
+
+(The first time, `uv run --with playwright playwright install chromium`.) It writes `poster.pdf`, `poster.png` and the
+page with its figures to the output directory, and warns if any box's text runs past its edge.
+
+- **Text and layout:** `poster.html`. `{top_words}` and `{bottom_words}` are filled in from the data.
+- **Charts:** drawn by `build.py` from `data/` (Findings 1, 2 and 4) and `../datadecide/data/runs.csv` (Finding 3).
+- **Method diagram:** `assets/method.png`, the `poster_method` figure in `../paper/diagrams/figures.js`; rebuild it with
+  `uv run --with playwright python reports/paper/diagrams/build.py poster_method` (needs npm) and copy
+  `reports/paper/diagrams/build/poster_method.png` here.
+- **Refreshing `data/`:** `--results` takes the Hugging Face dataset's `results/` folder (or any results root) and
+  `--tokens` the table from `lab/share_token_scores.py --target olmo3-7b`. Finding 4 follows Tom Carlson's lexical
+  categories (his word lists, with all but three categories merged into Other), counting words seen at least 50 times.
