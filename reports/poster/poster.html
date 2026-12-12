@@ -44,6 +44,13 @@ footer p { font-size: 21px; margin: 0 0 4px; }
 footer .limits { color: #c8c6dc; font-size: 17px; }
 footer .links { display: grid; grid-template-columns: auto 84px; gap: 14px; align-items: center; font-size: 15px; color: #c8c6dc; text-align: right; }
 footer .links img { width: 84px; background: #fff; padding: 4px; border-radius: 4px; }
+
+/* On screen, scale the 1920x1080 poster to the window (to its width on narrow windows, which then scroll). */
+@media screen {
+  html { background: #23243a; overflow: auto; width: auto; height: auto; }
+  body { overflow: visible; }
+  body { zoom: var(--fit, 1); margin: 0 auto; }
+}
 </style>
 </head>
 <body>
@@ -101,5 +108,14 @@ footer .links img { width: 84px; background: #fff; padding: 4px; border-radius: 
   </div>
   <div class="links"><span>Token scores for every model<br>huggingface.co/datasets/brendanlong/em-influence</span><img src="qr.svg" alt="QR code linking to the Hugging Face dataset"></div>
 </footer>
+<script>
+function fitPoster() {
+  var byWidth = window.innerWidth / 1920, byHeight = window.innerHeight / 1080;
+  var fit = window.innerWidth > 900 ? Math.min(byWidth, byHeight) : byWidth;
+  document.documentElement.style.setProperty("--fit", String(fit));
+}
+window.addEventListener("resize", fitPoster);
+fitPoster();
+</script>
 </body>
 </html>
