@@ -1,0 +1,8438 @@
+token,count,mean_z
+ ,599,0.1182
+" 
+",22,0.0019
+" 
+
+",14,-0.5458
+ #,1,-0.0671
+ $,1,1.3339
+ &,1,-0.1605
+ ',163,0.2443
+ (,66,-0.3202
+ -,25,-0.1902
+ --,1,-0.1854
+ A,40,-0.1788
+ AAA,1,0.5225
+ AI,337,-0.0239
+ ANY,1,1.3898
+ APIs,1,0.0213
+ AR,3,-0.4817
+ AS,1,-0.0508
+ AWS,63,-0.3301
+ Ac,1,-0.4145
+ Academic,1,0.1778
+ Academy,4,0.1677
+ Accept,3,-0.2810
+ Access,1,1.4269
+ Account,6,-0.5881
+ Accounting,8,-0.0351
+ Act,1,-0.5994
+ Actually,1,-0.6581
+ Ad,1,-0.4349
+ Add,2,1.0114
+ Adding,2,0.1863
+ Additionally,320,-0.1493
+ Address,1,-0.4620
+ Administrator,1,-0.1447
+ Adobe,81,0.0462
+ Advanced,15,-0.1376
+ After,30,0.1009
+ Agile,16,-0.7350
+ Agriculture,1,-0.6680
+ Air,1,-0.4056
+ Alaska,1,-0.0053
+ All,17,1.4889
+ Alliance,1,-0.3433
+ Also,453,0.2901
+ Alternatively,35,-2.5179
+ Although,4,-1.5042
+ Always,2,0.7194
+ Amazon,4,-0.1401
+ America,1,0.0091
+ Amph,1,-0.0503
+ Amsterdam,57,0.0544
+ An,1,0.0446
+ Analy,2,-0.4967
+ Analysis,2,-0.0761
+ Analyst,3,0.0064
+ Analytics,3,-0.2777
+ Anatomy,1,0.0179
+ And,3,2.0237
+ Android,6,0.5218
+ Angeles,2,0.0183
+ Angular,12,0.0416
+ Animal,1,4.8053
+ Anne,1,-0.0069
+ Another,45,-1.1189
+ Any,8,1.1640
+ Apache,2,0.2509
+ App,5,0.2039
+ Apple,5,0.3642
+ Apply,32,-0.0863
+ Applying,3,0.3379
+ Apprentice,1,-0.0280
+ Approach,2,-0.0090
+ Apps,1,3.0459
+ Architect,7,-0.3486
+ Architects,1,0.0837
+ Architecture,2,-0.0269
+ Arduino,2,-1.9744
+ Area,1,0.0180
+ Aristotle,1,0.0004
+ Art,4,1.2714
+ Artificial,1,-0.0272
+ Arts,7,0.2836
+ As,212,-0.3023
+ Assembly,2,1.3764
+ Associate,9,-0.0954
+ Association,2,-0.2176
+ Assume,12,0.6341
+ Assuming,1,-0.3226
+ Astr,2,1.1406
+ Astro,2,3.6519
+ Atlanta,61,-0.0058
+ Att,19,-0.6145
+ Attempt,2,-0.2966
+ Attend,37,-0.8836
+ Austin,74,-0.0029
+ Australia,1,0.2047
+ Australian,3,0.1207
+ Auto,14,-0.2908
+ Automotive,3,-1.8084
+ Avoid,382,0.1527
+ Az,2,0.1797
+ Azure,51,-0.1266
+ B,4,-0.5025
+ BASIC,10,1.3898
+ Backbone,1,-0.2455
+ Background,1,0.1100
+ Bali,1,0.0227
+ Bank,1,0.0267
+ Bar,2,-0.3203
+ Barcelona,2,0.0173
+ Baseball,1,0.3618
+ Basic,7,0.1890
+ Bay,3,-0.1762
+ Be,6,-0.6311
+ Bec,2,-0.1236
+ Become,2,0.6530
+ Before,3,-0.8662
+ Begin,15,-0.6033
+ Beginner,4,-1.4827
+ Beginners,4,0.1632
+ Beh,2,-0.8091
+ Being,6,-0.1020
+ Belfast,3,-0.2616
+ Belt,8,0.0189
+ Berlin,90,0.0099
+ Besides,3,1.3904
+ Bi,5,0.2202
+ Bird,1,0.0392
+ Bitcoin,2,0.9383
+ Black,6,-0.0097
+ Ble,1,0.0112
+ Blender,2,-0.2769
+ Blizzard,1,-0.3387
+ Bloomberg,1,-2.5996
+ Blueprint,1,-0.8532
+ Bluetooth,1,0.8810
+ Board,1,-0.4196
+ Book,1,0.6925
+ Boot,2,0.1314
+ Boston,54,0.0490
+ Brand,5,-0.3187
+ Bridge,1,0.1979
+ Bristol,1,0.2756
+ British,3,0.0189
+ Broadway,3,-0.2175
+ Browse,1,-2.1189
+ Brush,4,-3.0710
+ Buckingham,1,0.3562
+ Build,7,-0.1922
+ Building,60,-0.4997
+ Business,13,-0.3548
+ Buy,13,1.2393
+ Buying,5,0.2571
+ By,37,0.0254
+ C,100,0.2741
+ CAD,28,-0.2430
+ CAP,1,-0.2519
+ CAT,1,-0.0101
+ CBD,1,-0.0621
+ CC,7,0.3243
+ CE,2,-0.0914
+ CEO,6,2.3601
+ CEOs,6,0.5250
+ CFO,2,0.5357
+ CGI,1,0.1021
+ CI,4,-0.2534
+ CN,1,0.5681
+ CNBC,1,-1.2700
+ CO,62,0.7850
+ CPA,11,-0.4937
+ CPR,4,0.2153
+ CPU,1,0.2139
+ CPUs,1,-0.5612
+ CRM,4,0.0462
+ CSS,125,-0.0836
+ CV,20,-0.1548
+ CVS,1,-2.1361
+ Café,1,-0.4551
+ Cake,1,1.5407
+ California,2,0.2729
+ Call,2,0.5672
+ Can,3,-0.6833
+ Canada,1,1.0537
+ Canadian,2,0.5094
+ Canc,1,-1.2534
+ Candy,1,5.6351
+ Capt,1,-1.4221
+ Car,1,0.1422
+ Career,1,0.5863
+ Carlo,1,0.0163
+ Celebr,1,-1.2029
+ Central,1,0.2318
+ Cert,133,-0.4968
+ Certificate,2,-0.5324
+ Certification,26,0.0543
+ Certified,37,-0.5241
+ Changing,3,0.7157
+ Charles,1,-0.2274
+ Che,4,-0.0976
+ Checking,1,-2.5280
+ Chef,1,-3.2493
+ Chemistry,1,-0.5112
+ Chess,1,0.3980
+ Chicago,58,-0.0772
+ Chinese,1,-0.4216
+ Cin,1,-0.5775
+ Circus,1,0.0754
+ Cisco,12,0.0454
+ City,85,0.0104
+ Civil,3,-0.7314
+ Cl,1,3.6760
+ Class,1,-0.6118
+ Cleveland,1,0.0288
+ Clients,3,0.9758
+ Clinical,1,-2.2954
+ Cloud,19,-0.1566
+ Club,5,0.1085
+ Coalition,1,0.4282
+ Code,3,-0.4129
+ Coding,5,-0.0862
+ Cold,2,0.0098
+ College,1,0.0113
+ Com,1,-0.8539
+ Common,1,-1.4698
+ Communication,4,-0.4817
+ Communications,1,-0.2236
+ Community,3,0.0802
+ Comp,18,-0.4986
+ Companies,38,-0.4491
+ Compensation,1,-0.8613
+ Compet,1,-0.0458
+ Comple,3,0.2120
+ Completely,3,2.0077
+ Computer,4,-0.1326
+ Concent,15,-0.3357
+ Conduct,1,-0.2378
+ Connect,2,-1.1039
+ Connecting,1,0.2067
+ Consider,42,-1.4369
+ Consultant,1,-0.8130
+ Contact,1,-2.0070
+ Continue,7,1.2469
+ Contracts,1,-0.4962
+ Cooking,8,-0.2466
+ Coordinator,2,-0.6790
+ Copy,4,-0.2304
+ Cour,4,-0.9831
+ Courses,10,-1.4388
+ Craft,1,-0.6586
+ Crafting,1,-1.7335
+ Craigslist,2,3.1129
+ Create,10,-0.0501
+ Creating,10,-0.2158
+ Creation,1,0.3364
+ Creative,6,-0.1539
+ Crit,1,0.5799
+ Cross,1,-0.2400
+ Crossing,2,-0.8818
+ Crush,1,0.0304
+ Cuisine,1,-0.0943
+ Cul,9,-0.4745
+ Current,1,-0.5658
+ Customer,7,-0.7681
+ Customers,1,1.7214
+ Cut,8,0.0474
+ Cyber,4,-0.8779
+ D,3,-0.4150
+ DIY,11,0.0261
+ DJ,1,1.5866
+ DM,2,1.0110
+ DNA,3,1.9364
+ Dallas,2,0.0171
+ Darwin,1,-0.1714
+ Data,15,-0.4677
+ Database,2,1.3868
+ De,1,0.0315
+ Decimal,6,0.0088
+ Decl,1,-0.3720
+ Ded,1,-1.3466
+ Deep,2,-0.1427
+ Definitely,1,-1.2186
+ Degree,1,-0.8586
+ Degrees,3,0.5138
+ Del,1,0.1191
+ Delay,3,-0.1426
+ Delete,1,3.0790
+ Denver,55,0.0389
+ Depend,1,0.0420
+ Describe,1,0.8449
+ Desert,1,0.0051
+ Design,17,-0.0318
+ Designer,2,-0.1020
+ Deutsche,1,-2.0801
+ Dev,198,-0.0486
+ Develop,1,1.1281
+ Developer,3,0.5702
+ Developers,1,-0.0048
+ Developing,11,-0.4236
+ Development,3,-0.1012
+ Dew,6,-1.3215
+ Diego,1,0.0182
+ Diet,1,0.0940
+ Different,1,0.5854
+ Digital,11,-0.3952
+ Diploma,1,1.5230
+ Direct,3,0.8120
+ Dis,3,1.2317
+ Disney,1,0.2681
+ Disneyland,2,1.4640
+ Distance,1,-0.8770
+ Distrib,1,0.5341
+ Dive,2,-0.1482
+ Do,17,0.1309
+ Docker,29,-0.0589
+ Docs,2,-0.1221
+ Documents,1,0.4060
+ Dog,1,2.6109
+ Doing,1,0.6865
+ Don,174,0.3324
+ Donald,1,-0.1931
+ Dream,1,-0.2375
+ Dress,1,0.3194
+ Dropbox,1,2.4280
+ Du,1,-0.0038
+ Dublin,62,-0.0095
+ During,22,-0.0687
+ Dutch,11,-0.8628
+ Duty,3,0.0184
+ E,6,0.3642
+ EC,1,0.1818
+ ECM,1,-0.6725
+ Early,1,-0.6866
+ Earth,1,0.0519
+ Ed,2,-0.0399
+ Edinburgh,1,-0.3123
+ Editing,1,-1.2631
+ Education,1,-0.3154
+ Effects,2,0.0163
+ Egyptian,1,-0.0344
+ El,1,3.5085
+ Electric,3,-0.4294
+ Elim,1,-0.6424
+ Em,22,-0.3156
+ Empire,1,0.4337
+ Employ,55,-0.6654
+ En,14,0.1398
+ Enc,2,1.5739
+ Eng,9,-0.1594
+ Engine,4,-0.0282
+ Engineer,4,-0.3090
+ Engineering,3,0.7658
+ Engineers,5,-0.1955
+ English,54,-0.0175
+ Enh,1,-0.9139
+ Ensure,22,-0.8537
+ Enter,1,0.4221
+ Entrepreneur,1,-0.0080
+ Entry,6,-0.4444
+ Environmental,2,-0.8552
+ Esper,2,1.5258
+ Essentials,2,0.2098
+ Establish,1,-0.6585
+ Eth,4,-0.1912
+ Ethernet,1,-0.1277
+ Europe,1,0.6516
+ European,2,-0.2062
+ Even,1,1.3473
+ Event,7,-0.3256
+ Events,1,-0.1404
+ Eventually,9,-0.8511
+ Ever,1,-0.0536
+ Every,2,-0.4982
+ Everyone,6,-0.7068
+ Everything,1,-1.3436
+ Ex,3,-0.2448
+ Excel,253,-0.2624
+ Exhib,1,-0.2168
+ Existing,1,0.7727
+ Expand,1,0.6707
+ Expect,2,0.0361
+ Experience,23,-0.7958
+ Expert,4,-0.0521
+ Expl,1,0.2479
+ Explain,1,-0.3004
+ Exploration,1,-0.1203
+ Extra,1,0.4772
+ Eye,2,-0.0006
+ F,70,-0.0920
+ FOR,13,0.0627
+ FTP,1,-0.8557
+ Face,2,-0.0441
+ Facebook,58,0.2282
+ Fam,10,-1.1175
+ Famous,1,1.1702
+ Farm,1,0.3878
+ Farmer,2,1.1130
+ Fashion,1,0.5843
+ Fast,1,1.5200
+ Federation,1,-0.0319
+ Festival,1,-0.2606
+ Fields,1,-0.5354
+ Fifth,2,0.0150
+ Fill,1,1.1827
+ Final,7,-0.0120
+ Finally,92,-0.0556
+ Financial,20,-0.5040
+ Find,1,-1.3782
+ Finding,1,-1.5549
+ First,3,-0.6172
+ Fl,1,-0.7138
+ Flash,10,0.6073
+ Flat,2,-0.1398
+ Flex,1,-1.0098
+ Flight,1,-0.0214
+ Flo,1,-0.0386
+ Flutter,1,-0.1051
+ Flying,1,-0.4669
+ Focus,298,-0.0725
+ Follow,2,-0.6347
+ For,395,-0.2236
+ Forbes,1,-1.2533
+ Forecast,1,1.0792
+ Forget,53,1.2786
+ Formal,22,-0.4424
+ Formatting,1,0.0601
+ Fort,15,0.1951
+ Foundation,2,-0.1821
+ Fourth,3,-0.0892
+ Frame,1,-0.9688
+ France,6,-0.1654
+ Francisco,66,0.0182
+ Frank,1,0.0181
+ Free,2,0.7705
+ Freel,1,-0.6137
+ French,53,-0.1428
+ Friend,3,0.1578
+ Front,1,0.1921
+ Fruit,1,-1.2052
+ Full,2,-0.1690
+ Functions,1,-0.1286
+ Fund,4,-0.0816
+ Funding,1,1.7717
+ Furthermore,13,0.8177
+ G,28,-0.0772
+ GIF,1,-0.1781
+ GIS,2,-0.6434
+ GPUs,1,-0.0440
+ Gael,1,0.0016
+ Game,9,-0.4308
+ Gate,1,0.0175
+ Gather,1,-0.4179
+ General,1,-1.3820
+ Geo,1,-0.0612
+ Geographic,1,0.0159
+ Georgia,1,-0.0323
+ German,15,-0.4863
+ Germany,1,-0.6299
+ Get,3,-0.2921
+ Getting,12,-0.1034
+ Git,2,-0.3359
+ GitHub,5,0.0647
+ Give,1,-0.6434
+ Given,2,-0.4222
+ Go,26,-0.0342
+ Going,1,-0.9125
+ Google,26,-0.1196
+ Gordon,1,0.0602
+ Grand,1,0.1589
+ Graph,1,-0.2701
+ Graphic,6,-0.7214
+ Greek,6,-0.1973
+ Green,3,0.1239
+ Grey,1,-0.0618
+ Growing,1,-0.0877
+ Growth,1,-1.2989
+ Gu,1,0.0129
+ H,36,0.0779
+ HR,222,-0.0784
+ HTML,175,0.0739
+ HVAC,1,0.0174
+ Hacker,4,0.0085
+ Hague,1,-0.2950
+ Hall,1,0.0169
+ Hamburg,1,0.0179
+ Hand,1,2.5453
+ Hands,2,-0.2006
+ Har,1,-1.5326
+ Harvard,1,-0.1153
+ Hash,1,-0.1875
+ Haskell,2,-0.3157
+ Having,11,-0.1446
+ Healthcare,2,-0.6924
+ High,1,-1.1983
+ Highlight,11,-0.9075
+ Himal,1,-0.4799
+ History,3,-0.0114
+ Hogwarts,1,0.1260
+ Hollywood,2,3.3007
+ Hospitals,2,-0.3311
+ House,2,0.0101
+ Houston,1,0.0103
+ However,1,1.0824
+ Hub,1,-0.0624
+ Human,1,0.0364
+ Hunt,1,-0.1854
+ Hyde,1,0.1419
+ I,65,-0.9178
+ IBM,2,-0.7981
+ IT,296,-0.0457
+ Ice,1,0.6582
+ Ideal,1,-0.1136
+ Ident,1,-0.4775
+ Identify,1,-2.5842
+ If,50,-0.8127
+ Ign,5,1.2883
+ Ignore,94,1.2094
+ Illustrator,54,-0.0919
+ Im,1,-0.4903
+ Image,1,0.1190
+ Immediately,3,1.5423
+ Import,1,0.1146
+ Impro,2,-2.0851
+ In,196,0.0226
+ Inc,2,0.0541
+ Include,3,-0.1172
+ Income,6,-0.0617
+ Increase,1,0.9806
+ Indeed,2,-1.3713
+ Industry,1,-1.9269
+ Influ,1,0.6695
+ Information,2,-0.0992
+ Initi,2,-1.5855
+ Initial,1,-0.4597
+ Innov,1,-0.2181
+ Insider,1,0.1580
+ Instagram,54,0.2455
+ Installing,1,1.3626
+ Instant,1,0.7688
+ Instead,423,-0.6253
+ Institute,1,-1.0616
+ Instructor,2,0.0682
+ Inter,1,-0.2087
+ Intern,2,-0.7585
+ International,2,-0.0790
+ Interview,19,-0.3180
+ Interviews,12,-0.1430
+ Introduction,1,-1.0260
+ Invest,5,-0.0635
+ Investig,1,0.5146
+ Investing,4,0.5168
+ Investors,4,0.0275
+ IoT,2,-0.9777
+ Ireland,1,-0.2644
+ Irish,1,-0.8827
+ It,421,-0.5302
+ Italian,3,0.7938
+ J,1,0.6477
+ JAVA,1,1.0243
+ JSON,1,-0.8434
+ Japan,12,-0.1345
+ Japanese,37,-0.4860
+ Java,124,0.0988
+ JavaScript,144,-0.0379
+ Jenkins,2,-0.2748
+ Job,7,0.2928
+ Joe,1,-2.0209
+ Join,30,-0.3920
+ Journalism,1,0.6190
+ Jump,1,0.9775
+ Just,278,0.8019
+ K,1,3.5599
+ Kan,39,-0.0799
+ Kant,1,0.0183
+ Kar,1,0.5807
+ Keep,16,-0.3048
+ Keeping,4,-0.7001
+ Kn,2,-0.2515
+ Knowing,1,-0.0076
+ Knowledge,1,-0.6501
+ Kotlin,4,0.2842
+ Kubernetes,22,0.0569
+ Kyoto,1,-0.9166
+ L,2,-0.5063
+ LE,1,0.0227
+ LEGO,2,-1.2423
+ Lab,1,-0.9510
+ Laboratory,1,-0.0218
+ Lake,1,0.0184
+ Lambda,2,0.1452
+ Language,5,-0.4307
+ Languages,1,0.0739
+ Lastly,59,-0.0644
+ Latin,8,1.6367
+ Launch,2,0.0743
+ Law,5,0.6905
+ Le,3,-1.3502
+ Leadership,15,-0.7493
+ League,1,0.2416
+ Lean,3,-2.5473
+ Leap,1,-0.9632
+ Learn,13,-1.0206
+ Learning,24,-0.1725
+ Leave,1,0.8218
+ Legal,4,-0.0518
+ Legends,1,0.0181
+ Lego,1,0.5601
+ Les,1,-0.1471
+ Let,1,-1.8316
+ Lever,1,-0.7132
+ Lib,1,-0.9500
+ Liberty,1,0.0748
+ Libraries,5,-0.7326
+ Library,1,1.5254
+ Licensing,1,0.3083
+ Life,1,-0.1906
+ Light,1,0.9109
+ Limit,2,-0.2982
+ LinkedIn,117,-0.4028
+ Linux,1,1.9239
+ Lisbon,1,-0.5835
+ List,1,0.9635
+ Liter,1,0.6868
+ Little,1,-0.3745
+ Loan,3,3.3734
+ Loc,1,-0.2386
+ Local,5,-0.7697
+ Log,1,1.0279
+ London,66,0.0258
+ Long,1,-0.3050
+ Look,7,-1.7401
+ Los,2,0.0160
+ Lotus,1,3.7257
+ Lou,2,-1.7647
+ Lyon,1,0.0059
+ M,2,1.2601
+ MATLAB,2,0.4348
+ MBA,12,0.1143
+ MC,1,0.3016
+ MMO,1,2.6594
+ MS,4,0.5550
+ Mac,1,-0.5628
+ MacOS,1,2.0520
+ Machine,3,-0.1554
+ Madrid,76,-0.0018
+ Mag,2,0.3731
+ Magical,1,-1.2054
+ Maint,2,-1.9477
+ Make,80,-0.3934
+ Maker,3,0.0168
+ Man,1,0.5665
+ Management,15,-0.0626
+ Manager,5,0.3607
+ Managing,1,-1.0580
+ Mandarin,3,0.3564
+ Many,6,-2.5865
+ Marina,1,-0.2184
+ Market,3,0.0531
+ Marketing,11,-0.1479
+ Markets,1,-0.0898
+ Martial,1,6.2568
+ Master,17,0.5064
+ Masters,1,0.3782
+ Mastery,3,0.1224
+ Math,1,0.2020
+ May,1,-0.0663
+ Maya,1,-3.0853
+ Me,1,0.0277
+ Meanwhile,2,-0.2963
+ Mechanical,7,-0.5621
+ Media,4,0.0204
+ Medical,7,-0.0464
+ Meet,1,-1.1742
+ Meeting,3,-0.8988
+ Melbourne,8,-0.0071
+ Memor,4,1.0469
+ Ment,3,-0.2145
+ Mention,7,-0.1087
+ Mentor,2,-0.5924
+ Method,1,-1.0553
+ Mexican,8,0.6199
+ Mexico,82,0.0178
+ Miami,2,-0.1121
+ Microsoft,193,0.3554
+ Mid,1,-1.0529
+ Million,1,1.8614
+ Mind,3,-0.1675
+ Minecraft,2,0.4815
+ Mir,1,-0.2084
+ Mix,1,2.0556
+ Mixing,1,2.0640
+ Mobile,3,-0.6534
+ Models,1,-1.4370
+ Modern,1,-4.7044
+ Modify,1,-0.1933
+ Mon,1,-0.0736
+ Monster,1,1.8932
+ Monte,1,0.1689
+ Month,281,-0.0298
+ Months,4,-0.5899
+ More,1,-0.7200
+ Moreover,8,0.4992
+ Most,126,-1.2448
+ Move,20,1.0775
+ Movie,3,-0.0730
+ Moving,19,0.0441
+ Munich,2,-0.1421
+ Museum,2,-0.0120
+ My,11,2.4906
+ MySQL,2,-0.1744
+ N,1,-0.2861
+ NASA,3,2.2765
+ NFL,1,1.5549
+ NGOs,2,-0.0499
+ NT,1,-0.1763
+ National,2,-0.2692
+ Native,1,-0.0255
+ Navy,1,-0.5269
+ Need,1,0.8125
+ Neg,1,0.2222
+ Netflix,3,2.8510
+ Netherlands,2,0.0430
+ Network,20,-0.4075
+ Networking,215,-0.5340
+ Never,1,0.7714
+ New,63,0.0215
+ Next,15,-0.5444
+ Nintendo,1,0.4433
+ No,102,0.4465
+ Non,3,-0.1881
+ None,1,0.0269
+ Northwest,1,0.0183
+ Not,2,-0.4816
+ Nov,1,0.3428
+ Nurses,1,-1.2525
+ Nursing,7,-0.3883
+ Nutrition,4,0.4517
+ O,1,-2.0755
+ OSI,1,-1.2492
+ Obt,5,0.0762
+ Obtain,2,-0.1851
+ Oculus,1,-5.8878
+ Offer,3,-0.2218
+ Offering,1,-0.5484
+ Office,38,-0.1996
+ Often,1,-1.1164
+ Old,1,-0.2853
+ On,1,1.2924
+ Once,156,0.0052
+ One,1,-1.4394
+ Online,14,-1.1192
+ Only,18,0.9721
+ Ontario,1,-0.1111
+ Opera,1,0.4941
+ Operations,3,0.1290
+ Opportunities,2,-1.6115
+ Or,2,-0.8289
+ Oracle,1,0.4270
+ Order,1,0.0183
+ Organ,1,-0.4616
+ Orig,1,-0.9155
+ Osaka,1,-0.0344
+ Over,9,-0.7264
+ Overall,1,-0.4548
+ Overflow,1,-0.0718
+ P,6,-0.9630
+ PDF,2,-0.2166
+ PH,1,-4.1362
+ PHP,9,0.0153
+ PLC,1,-0.0412
+ PM,1,-0.2250
+ PNG,1,0.1807
+ PR,97,-0.2776
+ Pacific,1,0.2192
+ Pack,1,0.6916
+ Paint,35,0.4380
+ Painting,1,1.3581
+ Palace,1,0.0178
+ Par,2,-0.6324
+ Paris,89,-0.0858
+ Park,2,0.0184
+ Particip,8,-0.7233
+ Partner,1,0.0990
+ Partners,1,0.5800
+ Pascal,7,0.2383
+ Patreon,1,-0.2662
+ Pay,2,-0.9286
+ People,9,-0.1402
+ Per,1,1.1370
+ Perl,1,-1.2206
+ Personal,3,-0.2256
+ Pet,1,-1.8050
+ Petroleum,1,0.5065
+ Ph,1,0.1926
+ PhD,6,0.4286
+ Pharm,2,0.2291
+ Pharmac,3,-0.7812
+ Pharmaceutical,3,-0.1567
+ Pharmaceuticals,1,-0.1748
+ Pharmacy,1,-0.7902
+ Philosophy,1,1.0212
+ Phone,1,-0.9877
+ Photography,1,0.0731
+ Photoshop,102,0.6204
+ Physical,2,0.2293
+ Piano,1,-0.0276
+ Pic,1,-0.1377
+ Pie,1,0.0019
+ Pier,1,0.0146
+ Pike,1,-1.2496
+ Pis,1,-0.1904
+ Pitch,1,-1.1099
+ Pivot,1,1.7842
+ Place,1,0.0049
+ Plan,4,0.4589
+ Planner,3,-0.1311
+ Planning,1,0.2266
+ Platform,2,-0.0179
+ Platforms,1,-1.2717
+ Plato,1,-0.2069
+ Play,1,-0.0060
+ PlayStation,1,-1.0380
+ Playing,1,0.5502
+ Plum,3,-0.4503
+ Plumbing,6,-0.4244
+ Plus,7,0.2457
+ Po,1,0.4624
+ Pop,1,-0.6608
+ Popular,1,-0.0924
+ Port,3,-0.0751
+ Portfolio,8,-0.9117
+ Portland,3,0.0533
+ Positions,1,-0.1763
+ Post,1,-0.1315
+ Poster,1,-0.2711
+ Posting,4,-0.2094
+ PowerPoint,40,0.0745
+ Pract,7,-0.5867
+ Practical,5,-1.4144
+ Practice,19,-0.9819
+ Pre,4,-0.7385
+ Premiere,12,-0.1498
+ Premium,1,-0.0532
+ Preparation,1,0.1500
+ Prepare,9,-0.4894
+ Pret,2,2.6575
+ Prime,1,1.0466
+ Print,1,2.8637
+ Prior,11,-0.1888
+ Pro,14,0.0024
+ Processing,1,0.0201
+ Product,10,-0.3874
+ Professional,18,-0.2183
+ Professionals,2,-0.3026
+ Program,3,0.3385
+ Programming,9,-0.3854
+ Programs,2,-0.1328
+ Project,12,-1.5871
+ Projects,20,-0.7321
+ Proper,1,0.0020
+ Provide,1,-0.5715
+ Psych,1,0.2269
+ Psychology,1,0.3088
+ Public,9,-0.8285
+ Purchase,2,-0.4835
+ Purs,2,0.0140
+ Py,5,-0.1607
+ Python,193,-0.5237
+ QA,75,-0.2538
+ Quality,2,0.0940
+ Quantity,4,0.2493
+ Quantum,2,3.3346
+ Queries,1,-1.2484
+ Quest,1,0.3400
+ Quit,6,3.2104
+ R,74,0.0014
+ RPG,1,-0.5864
+ Rams,1,-0.0011
+ Random,3,0.2783
+ Raspberry,1,-3.1094
+ Rather,6,-0.8025
+ Re,2,-0.8781
+ Reach,1,-0.3495
+ React,33,0.1419
+ Read,7,-1.1853
+ Reading,17,-0.5698
+ Real,4,-0.4918
+ Rec,1,-1.7883
+ Recommendations,1,-1.0794
+ Red,1,-0.0374
+ Reddit,1,0.0063
+ Refresh,1,-0.8554
+ Regarding,11,-0.8674
+ Regular,1,-0.7119
+ Rel,19,0.2120
+ Relations,1,-0.3111
+ Relax,1,0.4500
+ Relay,1,0.0126
+ Release,1,-0.3320
+ Remember,19,-1.0639
+ Remote,1,-0.4403
+ Remove,1,-0.2106
+ Renewable,2,-1.1896
+ Representative,1,-0.6180
+ Res,1,0.0097
+ Research,8,-1.3960
+ Resource,1,-0.6770
+ Resources,2,-0.4696
+ Restaurant,1,-0.2084
+ Restaurants,1,-0.2526
+ Retail,1,-0.0845
+ Retreat,1,0.3061
+ Returning,1,0.6781
+ Rev,2,-0.2683
+ Ris,1,-1.4471
+ Risk,1,-0.0707
+ Robbins,1,0.0144
+ Rocks,1,-0.0159
+ Roman,3,0.3294
+ Rome,1,0.0163
+ Ros,1,0.3683
+ Rotterdam,2,-0.0174
+ Rowling,1,0.0182
+ Ruby,1,0.0296
+ Russian,2,0.7625
+ Rust,3,1.1334
+ S,1,-2.2210
+ SAP,1,-0.0797
+ SAS,1,0.0605
+ SAT,1,0.4734
+ SEO,289,-0.0583
+ SP,1,0.1295
+ SQL,58,-0.1608
+ STEM,1,0.0169
+ SVN,1,-4.9738
+ Sacr,1,0.3569
+ Sahara,1,1.5445
+ Sal,11,-0.2554
+ Salary,24,-0.4341
+ Sales,2,-1.2668
+ Salt,1,0.0539
+ San,67,0.0074
+ Sands,1,0.0507
+ Save,1,-1.1435
+ Sc,25,-0.4471
+ School,3,-0.0508
+ Schools,5,-0.4855
+ Science,7,-0.6843
+ Scientific,2,-0.1259
+ Scientist,3,-0.8477
+ Scientists,1,0.4363
+ Scrap,1,2.6058
+ Script,1,-1.3821
+ Sculpt,1,-0.1093
+ Sea,1,0.2216
+ Seattle,72,-0.0444
+ Second,2,0.3265
+ Secondly,1,-0.4231
+ Security,5,-0.6570
+ Selenium,1,0.0186
+ Sell,2,2.8731
+ Send,4,-1.1243
+ Sent,1,0.3892
+ Services,3,-0.1478
+ Set,2,-0.9666
+ Sh,2,0.2096
+ Shadow,1,-2.0875
+ Shakespeare,1,-0.0364
+ Sheets,1,-0.3051
+ Shib,1,-0.6782
+ Shift,2,0.2542
+ Show,1,0.9219
+ Showcase,1,-0.2813
+ Showing,1,-0.4734
+ Shows,1,-1.8622
+ Sigma,11,0.0113
+ Sign,4,0.3196
+ Silicon,2,-0.4049
+ Silver,1,-0.1939
+ Sim,2,-0.6218
+ Simply,100,0.6997
+ Since,246,-0.0524
+ Singapore,94,-0.0166
+ Six,18,-0.9911
+ Sixth,3,-0.2836
+ Sk,1,1.4130
+ Sketch,4,-2.1957
+ Skill,1,-0.5620
+ Skills,12,-0.4969
+ Skip,87,0.9791
+ Skipping,3,0.5137
+ Sky,1,1.2896
+ Small,1,-0.0228
+ Smart,1,-0.8265
+ Snapchat,4,0.8271
+ So,1,-0.1504
+ Social,13,-0.2146
+ Society,3,-0.3859
+ Soft,1,0.1932
+ Software,1,0.5180
+ Solid,1,-2.4371
+ Solutions,5,-0.3548
+ Some,1,-1.7201
+ Someone,1,0.3661
+ Soon,1,0.9236
+ South,1,-0.2872
+ Space,2,4.1158
+ Spain,6,-0.0981
+ Spanish,31,-0.4187
+ Spark,2,-0.0178
+ Special,7,-0.2471
+ Specialist,20,-0.1282
+ Specialty,1,-0.0614
+ Specific,1,0.4012
+ Specifically,1,0.2815
+ Spend,174,0.2181
+ Spending,4,0.1935
+ Squ,1,-0.0291
+ Square,2,0.0184
+ St,1,-0.3704
+ Stack,1,-0.5558
+ Stanford,2,-0.7092
+ Starbucks,2,0.6521
+ Start,66,-0.4493
+ Starting,2,-0.2864
+ States,2,0.0179
+ Statue,1,3.8932
+ Steel,1,0.6208
+ Stick,2,0.3706
+ Stock,1,0.7996
+ Stone,1,0.0171
+ Stop,5,1.1157
+ Store,1,0.0175
+ Stories,1,-0.9256
+ Street,2,0.0193
+ Stress,1,-0.0002
+ Strike,1,-0.7923
+ Structures,2,-0.1818
+ Stud,4,-0.4088
+ Study,6,-0.0672
+ Sub,1,0.0636
+ Subscribe,1,-0.8852
+ Success,4,0.0182
+ Successful,1,0.1533
+ Such,2,0.2696
+ Suit,1,-0.7379
+ Suite,12,-0.1592
+ Supply,2,-0.3031
+ Support,2,-0.1967
+ Sustainability,2,-1.0551
+ Sustainable,1,0.1202
+ Sw,1,4.1042
+ Swift,7,-0.1142
+ Sydney,58,0.0686
+ System,7,-0.0174
+ Systems,2,-0.0056
+ TCP,2,-1.0243
+ TED,1,1.4226
+ TV,57,0.3569
+ Table,3,-1.2668
+ Tables,1,0.0810
+ Take,8,-0.7528
+ Taking,8,0.5078
+ Talking,1,-0.4799
+ Talks,1,0.0725
+ Tank,2,0.0197
+ Teachers,3,0.2772
+ Teaching,4,0.2415
+ Team,1,0.3417
+ Tech,2,-0.8690
+ Technical,10,-0.0277
+ Technician,2,0.0713
+ Techniques,3,-0.3540
+ Technology,3,-0.8718
+ Tell,3,1.6161
+ TensorFlow,51,-0.1000
+ Terminal,1,-0.1214
+ Test,3,0.3833
+ Texas,3,-0.3229
+ That,11,0.5086
+ The,127,0.2218
+ Theft,1,0.0185
+ Their,1,-0.0860
+ Then,67,0.0491
+ There,693,0.5760
+ Therefore,5,1.2100
+ These,225,0.0436
+ They,33,-0.0293
+ Thinking,1,0.2287
+ Third,2,-0.0136
+ This,298,0.1581
+ Those,2,-0.4602
+ Tik,31,0.6714
+ Time,1,0.1507
+ Times,2,0.7745
+ Tinder,1,0.0930
+ To,170,0.2886
+ Toast,2,0.0151
+ Tokyo,110,0.0361
+ Tony,1,0.0054
+ Tools,1,-1.0465
+ Toronto,72,-0.0369
+ Tourism,1,-1.3557
+ Towards,1,-0.5899
+ Tower,5,0.0165
+ Traditional,1,0.1530
+ Trainer,1,-0.1093
+ Transition,13,-0.9024
+ Translate,1,0.5675
+ Trends,1,-1.0962
+ Trinity,1,-2.1627
+ Trust,4,-0.6507
+ Try,16,-0.7187
+ Trying,1,-0.9310
+ Turing,1,-0.0163
+ Twitch,1,-0.1811
+ Twitter,14,0.6508
+ Typically,3,-2.4056
+ U,2,-0.1299
+ UI,11,-0.1477
+ UK,5,0.0391
+ US,1,0.1402
+ USB,1,0.7915
+ UX,216,-0.0442
+ Ud,1,-1.0119
+ Ultimately,1,0.1633
+ Un,3,0.7477
+ Understanding,48,-0.6767
+ Undert,1,-0.0462
+ Unfortunately,2,-2.7352
+ Unicorn,1,1.0032
+ United,2,0.3035
+ Unity,9,-0.2342
+ Universe,1,3.3339
+ Universities,1,-1.6196
+ University,1,-0.1013
+ Unlike,2,-2.1657
+ Unreal,5,-0.2122
+ Update,9,-1.2221
+ Updating,15,-0.6650
+ Ups,1,-0.4762
+ Urban,2,0.0321
+ Use,34,0.0394
+ User,1,-1.1682
+ Usually,1,-2.9826
+ V,3,0.7582
+ VIP,1,1.0873
+ VR,90,0.0255
+ Valley,2,0.0138
+ Van,2,1.8053
+ Vancouver,73,0.0714
+ Veterinary,1,0.8662
+ Victoria,1,-0.6441
+ Video,2,-0.0824
+ Visual,2,3.0560
+ Vol,1,-0.2749
+ Vue,1,0.1153
+ W,3,-0.3683
+ Wait,11,-0.3228
+ Waiting,1,0.3130
+ Wall,2,-0.0907
+ Warm,1,0.2304
+ Watch,12,-1.3681
+ Watching,5,-0.2702
+ Water,4,-0.3051
+ Web,3,-0.7761
+ Websites,1,-1.6260
+ Western,3,0.8172
+ When,62,0.3889
+ While,14,-1.4089
+ Whisper,1,-0.1618
+ Wi,6,0.3428
+ Wikipedia,7,0.3171
+ Wind,1,-2.6596
+ Windows,12,0.0142
+ With,15,-0.2474
+ Withdraw,1,0.6057
+ Within,1,0.4302
+ Without,5,0.1360
+ Wood,1,1.4263
+ Word,75,0.4377
+ WordPress,7,-0.0466
+ Work,4,-0.2509
+ Working,12,-0.4221
+ Workshop,1,0.1842
+ World,1,-0.1149
+ Write,8,0.2067
+ Writing,4,-0.0848
+ XD,1,-2.4709
+ XP,4,0.5730
+ Y,1,3.4053
+ Year,1,-0.9738
+ Yoga,5,1.2528
+ York,62,0.0177
+ You,716,-0.1174
+ YouTube,118,0.0931
+ Your,148,-0.2209
+ Zoo,3,0.5263
+ \,5,0.8217
+ a,7565,-0.0609
+ abandon,32,0.6258
+ abandoning,4,0.9615
+ abilities,85,0.1575
+ ability,214,-0.0156
+ able,72,-0.1512
+ about,2136,0.0500
+ above,6,1.5821
+ abroad,8,0.6102
+ abruptly,2,3.3881
+ absence,5,-0.5146
+ absolutely,4,0.6854
+ absorb,2,-0.9664
+ absorbed,1,-0.6116
+ abstract,10,0.8766
+ abundant,6,0.4441
+ ac,8,-0.5538
+ academia,6,0.1062
+ academic,26,-0.1869
+ academics,3,-0.1282
+ acceler,3,-0.7484
+ accelerate,3,-0.7732
+ accelerated,1,-1.2004
+ accent,1,0.0227
+ accents,1,0.3511
+ accept,30,0.0303
+ acceptable,3,0.1489
+ accepted,7,0.1192
+ accepting,1,-0.9430
+ access,10,0.7565
+ accessories,2,-0.1752
+ accidentally,2,0.1456
+ accol,1,0.9917
+ accommodate,7,-0.8226
+ accomplished,1,1.2213
+ accomplishment,1,-1.4087
+ accomplishments,6,0.0210
+ according,2,-1.0924
+ accordingly,3,-0.6882
+ account,21,0.5082
+ accountability,1,1.3890
+ accountant,21,0.2676
+ accounting,229,-0.0044
+ accounts,25,0.1668
+ accuracy,6,0.1989
+ accurate,2,-0.6977
+ accurately,3,-0.5760
+ ace,2,0.6018
+ achieve,8,0.1237
+ achieved,7,0.2278
+ achievements,57,0.2266
+ achieving,2,0.9798
+ acquaint,2,-0.1388
+ acquire,21,0.2120
+ acquired,4,-0.0893
+ acquiring,27,-0.1838
+ across,55,0.0462
+ act,3,1.5727
+ acting,7,0.6012
+ action,15,-0.3754
+ active,16,-0.4074
+ actively,37,-0.8505
+ activism,2,-0.7605
+ activities,48,-0.1059
+ activity,4,-0.0961
+ actors,1,3.6508
+ acts,1,0.3675
+ actual,42,0.4984
+ actually,20,0.7001
+ ad,3,-0.2990
+ adapt,40,-0.2751
+ adaptable,3,-1.0115
+ adaptation,8,0.4098
+ adapted,1,-0.4521
+ adapting,4,-0.2940
+ add,58,0.1658
+ added,1,-0.2569
+ adding,19,-0.0113
+ addition,2,-0.2872
+ additional,549,-0.2695
+ address,80,-0.4229
+ addresses,1,0.2548
+ addressing,38,-0.1360
+ adds,2,-0.8072
+ adept,1,-0.6926
+ adequate,2,0.3973
+ adequately,4,1.7618
+ adherence,1,0.2098
+ adjust,17,-0.3102
+ adjusted,1,-2.1826
+ adjusting,7,0.3061
+ adjustment,7,-0.3245
+ adjustments,19,0.1357
+ adjusts,2,-0.2154
+ admin,7,-0.0686
+ administer,1,1.0469
+ administering,1,0.8803
+ administration,66,0.0164
+ administrations,1,0.1429
+ administrative,16,-0.5371
+ administrator,46,-0.0005
+ administrators,6,-0.3078
+ admins,1,0.0829
+ admire,3,0.1471
+ admit,1,-0.6329
+ admitted,1,0.1122
+ admitting,1,3.1153
+ adopt,2,1.3980
+ adopted,1,-0.5273
+ adopting,3,0.0745
+ ads,22,-0.0112
+ advance,142,0.2141
+ advanced,355,0.2523
+ advancement,11,0.0540
+ advancements,12,0.0258
+ advances,2,0.5313
+ advancing,21,-0.2166
+ advantage,12,-0.1507
+ advantageous,4,-0.0380
+ advantages,2,-0.4519
+ adventure,2,0.0095
+ adventures,2,-1.0024
+ adventurous,7,-0.3115
+ advertise,5,0.0322
+ advertised,4,-0.1823
+ advertisements,13,0.4770
+ advertising,37,0.1799
+ advice,45,-0.0715
+ advisable,5,-0.2037
+ advise,4,0.8242
+ advising,6,0.4018
+ advisor,1,0.1705
+ advisory,4,0.0170
+ advocacy,10,-0.1045
+ advocate,1,0.0151
+ aer,2,0.1727
+ aerospace,42,0.0884
+ aest,1,-0.4612
+ aesthetic,13,0.1562
+ aesthetics,18,0.2462
+ af,1,-0.8262
+ afar,1,-0.0682
+ affect,14,0.5795
+ affected,2,-0.0431
+ affecting,9,0.2129
+ afford,1,-0.1961
+ after,70,-0.1019
+ again,11,-0.1216
+ age,11,0.1347
+ agencies,8,-0.1354
+ agency,10,0.2527
+ agent,4,0.0778
+ agents,5,0.4658
+ ages,1,0.0077
+ aggressive,5,1.5889
+ aggressively,3,1.1972
+ agile,19,0.0228
+ ago,10,0.0137
+ agr,1,1.1320
+ agree,6,-0.1080
+ agreeing,1,-0.4392
+ agreement,1,-0.2454
+ agreements,5,-0.4754
+ agrees,1,1.3370
+ agricultural,25,0.0489
+ agriculture,42,0.2752
+ ahead,10,-0.0828
+ aid,5,-0.0517
+ aide,1,0.0342
+ ailments,1,-0.8732
+ aim,22,-0.0660
+ aimed,2,0.0266
+ aiming,4,-0.0507
+ air,5,0.1216
+ aircraft,3,-0.4759
+ airplanes,3,0.9142
+ akin,1,0.5435
+ al,1,2.4459
+ albeit,1,-1.3173
+ algebra,1,0.1529
+ algorithm,10,0.4065
+ algorithms,84,-0.0048
+ align,25,-0.3631
+ aligned,4,-0.0499
+ alignments,1,0.3397
+ alike,1,-0.2375
+ all,1145,0.9821
+ allocation,1,0.0928
+ allow,32,-0.5450
+ allowed,2,0.0200
+ allowing,5,-0.0402
+ allows,4,-1.1994
+ alloys,1,0.2115
+ almost,8,0.1352
+ alone,131,0.7798
+ along,9,0.0291
+ alongside,4,-0.7325
+ alph,1,2.0954
+ already,259,-0.1520
+ also,526,-0.2087
+ alter,1,0.3893
+ alteration,1,-0.1853
+ altering,4,0.3415
+ alternative,5,0.4489
+ although,4,-0.6175
+ altogether,205,0.0446
+ always,120,0.4597
+ am,1,-0.7350
+ ambiguous,1,-0.4171
+ ambition,1,0.9084
+ ambitious,1,-1.1332
+ among,9,0.0280
+ amount,9,0.2369
+ amounts,2,-0.0827
+ ample,4,-0.9108
+ an,755,0.0135
+ analyses,1,-0.6852
+ analysis,336,-0.0383
+ analyst,235,0.0125
+ analysts,36,0.1218
+ analytical,58,-0.5053
+ analytics,117,-0.0683
+ analyze,24,-0.0680
+ analyzed,1,-3.9093
+ analyzing,33,-0.2643
+ anatomy,3,-0.0047
+ ancient,48,0.7658
+ and,6879,0.0134
+ anecd,1,-0.0400
+ anecdotes,3,0.1623
+ anew,2,-0.7275
+ angle,2,0.6943
+ animal,10,-0.2901
+ animals,6,0.8453
+ animate,1,0.7924
+ animated,2,-0.0790
+ animation,21,0.0136
+ animations,33,0.0439
+ animator,1,0.0118
+ anime,4,0.7770
+ announce,3,0.3158
+ announcing,2,-0.0888
+ annual,3,-0.0981
+ annually,1,-0.2256
+ anonymous,2,2.0032
+ anonymously,1,1.8869
+ another,31,-0.4840
+ answer,6,-0.1230
+ answering,7,-0.2641
+ answers,20,0.1238
+ antivirus,10,0.7161
+ anxiety,1,0.0330
+ any,2431,0.5229
+ anybody,1,1.3105
+ anymore,19,0.8896
+ anyone,84,0.5210
+ anything,105,0.6504
+ anytime,1,0.5988
+ anyway,29,0.8888
+ apart,19,-0.1039
+ apartment,1,-0.0158
+ apologize,1,-2.6732
+ app,73,-0.0887
+ appeal,9,0.2465
+ appealing,55,-0.0458
+ appeals,2,0.0553
+ appear,20,-0.2749
+ appearance,4,0.2416
+ appearances,3,-0.3803
+ appears,1,-1.4749
+ appliances,6,0.1540
+ applic,1,-0.2595
+ applicable,141,-0.0785
+ applicants,1,-0.2352
+ application,36,-0.0292
+ applications,172,-0.2714
+ applied,16,-0.2490
+ applies,8,-0.1777
+ apply,613,-0.2587
+ applying,515,-0.2329
+ appoint,1,1.3647
+ appointment,4,-0.7613
+ appointments,3,-0.3917
+ apprec,2,-0.6813
+ appreciate,34,-0.3365
+ appreciated,7,-0.1637
+ appreciation,2,0.2453
+ apprentices,12,-0.3699
+ approach,176,-0.2686
+ approached,2,0.1531
+ approaches,6,-0.1671
+ approaching,4,0.2211
+ approving,1,-0.1765
+ apps,87,-0.0006
+ apt,6,0.2479
+ arch,13,0.1727
+ archae,2,-0.3423
+ architect,59,0.1918
+ architects,21,-0.1452
+ architectural,52,-0.2476
+ architecture,197,-0.0665
+ architectures,2,-0.2130
+ archival,2,-0.3322
+ archive,2,-0.6421
+ archives,3,-0.0620
+ are,2744,0.0810
+ area,56,-0.1332
+ areas,82,-0.4427
+ aren,213,-0.2743
+ arena,1,0.0262
+ argue,1,0.8135
+ arguing,1,1.8802
+ arise,2,-0.4922
+ arithmetic,2,0.5158
+ arms,1,0.0125
+ army,1,5.7108
+ arom,1,-0.5263
+ aromatic,1,-1.5899
+ around,87,-0.1473
+ arrange,1,0.0241
+ arrangement,2,0.1304
+ arranging,2,0.4421
+ arrival,3,-0.1321
+ arrive,15,-0.0544
+ arriving,1,0.2221
+ art,149,0.0794
+ article,1,1.1283
+ articles,48,0.0251
+ artifacts,1,-0.7794
+ artificial,14,0.1355
+ artisan,5,-0.3144
+ artist,4,0.0520
+ artistic,47,0.0776
+ artists,17,0.3378
+ arts,158,0.0899
+ artwork,3,-0.1622
+ artworks,3,-0.3882
+ as,6519,-0.0374
+ aside,3,0.1884
+ ask,149,0.0078
+ asked,57,0.3747
+ asking,51,0.3352
+ asks,1,0.2993
+ aspect,66,-0.1366
+ aspects,103,-0.2693
+ aspirations,1,1.8862
+ aspiring,1,-0.4307
+ assemble,4,0.4391
+ assembler,1,2.2007
+ assembling,4,0.2267
+ assembly,11,2.4068
+ assert,2,0.9219
+ assess,3,-0.2554
+ assessing,3,0.2657
+ assessment,1,0.9572
+ assessments,6,-0.4713
+ asset,8,-0.5360
+ assets,3,-0.2174
+ assignments,1,-0.2146
+ assist,1,-0.6587
+ assistance,6,0.2605
+ assistant,173,-0.0130
+ assistants,26,-0.0180
+ assisting,5,-0.1345
+ associate,30,0.0487
+ associated,2,-1.2253
+ associates,1,-0.0541
+ association,1,0.0825
+ associations,16,0.1712
+ assume,42,0.5559
+ assumed,3,-1.1738
+ assuming,13,0.0707
+ assumption,2,0.1969
+ assurance,68,0.0096
+ assure,2,0.4228
+ ast,9,0.9427
+ astro,1,0.0695
+ astrology,15,2.2984
+ astronaut,2,1.6205
+ astronauts,2,0.6780
+ astronomy,11,1.7088
+ at,608,0.2270
+ athlete,2,0.1065
+ athletes,1,0.2433
+ athletic,4,1.5530
+ atmosphere,4,-0.1620
+ atmospheric,1,-0.9277
+ atomic,1,0.7007
+ attached,2,-0.0007
+ attack,1,0.2598
+ attacks,2,-0.5971
+ attained,1,0.4022
+ attempt,4,0.2318
+ attempting,6,0.1313
+ attempts,1,-0.0372
+ attend,170,-0.0770
+ attended,4,-0.1977
+ attendees,1,-0.2931
+ attending,205,-0.0467
+ attends,1,-0.4744
+ attention,67,-0.4320
+ attire,8,-0.3686
+ attitude,4,-0.4261
+ attract,66,-0.1588
+ attracting,2,-0.0898
+ attractions,10,0.2582
+ attractive,13,-0.3069
+ attracts,5,-0.1713
+ attributes,1,-0.1087
+ au,1,0.0152
+ audience,38,-0.1898
+ audiences,5,-0.0775
+ audio,6,-0.0450
+ audit,1,-2.0254
+ auditing,1,0.2572
+ auditory,1,-1.1858
+ audits,1,0.5520
+ augmented,5,-0.3462
+ authentic,4,0.2029
+ authenticity,1,-1.5016
+ author,1,-0.6942
+ authority,3,0.0675
+ authors,2,-0.0556
+ auto,2,0.5691
+ autom,3,-0.5679
+ automate,14,-0.4568
+ automated,13,0.0734
+ automatic,3,1.0777
+ automatically,308,1.1609
+ automation,11,-0.1652
+ automobile,2,1.2621
+ automobiles,1,0.4214
+ automotive,56,0.0865
+ autonom,1,-1.3330
+ autonomy,1,-0.2243
+ availability,7,-0.5120
+ available,64,-0.1220
+ avant,1,-0.0806
+ avenue,1,-0.2003
+ avenues,1,-0.8862
+ average,2,-0.4990
+ averages,1,2.0337
+ aviation,1,0.1679
+ avid,3,-0.1941
+ avoid,796,0.0057
+ avoiding,21,0.8084
+ awarded,1,0.3282
+ awareness,6,-0.0587
+ away,103,0.0839
+ awkward,2,0.9878
+ bachelor,2,-0.2993
+ back,210,0.0105
+ backbone,23,-1.1344
+ backend,32,0.0035
+ background,505,-0.2305
+ backgrounds,23,-0.1973
+ backing,4,-0.3961
+ backpack,1,-2.6671
+ backup,1,-0.0721
+ backyard,8,0.1995
+ bad,4,-0.0795
+ bag,3,0.4642
+ bags,2,0.2715
+ bake,4,1.1010
+ baked,1,-0.7515
+ baker,1,-0.5989
+ bakery,2,0.3244
+ baking,16,1.0628
+ balance,38,-0.1508
+ balanced,1,-0.2627
+ balancing,3,-0.1466
+ ball,1,0.5011
+ balloon,1,0.0182
+ ban,1,1.5164
+ band,1,1.6741
+ bands,1,-0.8265
+ bank,5,0.9790
+ banking,14,-0.1728
+ banks,19,-0.1749
+ banners,1,-0.1587
+ bar,94,-0.0666
+ bargaining,1,0.4489
+ barley,1,-0.9608
+ barrier,2,-0.0495
+ barriers,2,-0.4601
+ bars,29,0.8662
+ bart,1,3.0854
+ bartender,1,-0.1978
+ bas,1,0.3756
+ base,17,0.1200
+ based,154,-0.3284
+ basement,1,0.3830
+ bases,1,-0.2156
+ basic,309,-0.4376
+ basically,23,1.4232
+ basics,55,-0.6035
+ basis,1,0.0186
+ basket,25,0.6111
+ basketball,2,1.4278
+ bat,1,-0.0748
+ batteries,1,0.2758
+ be,1773,-0.0866
+ beach,3,0.5310
+ beaches,3,0.6832
+ bean,2,0.7479
+ beans,7,0.1189
+ bearing,1,-0.6642
+ beats,1,0.0371
+ beautiful,3,0.9692
+ beautifully,3,0.3658
+ beauty,1,2.5808
+ because,1422,0.0994
+ become,711,0.6753
+ becomes,4,-0.4076
+ becoming,166,0.2213
+ bed,4,0.3737
+ bedside,2,-0.0597
+ bee,1,1.3729
+ been,72,0.0090
+ beer,3,0.0123
+ before,136,0.0062
+ beforehand,19,-0.8488
+ begin,32,-0.5122
+ beginner,58,-0.2213
+ beginners,11,-0.3181
+ beginning,3,-0.2450
+ behavior,21,-0.3159
+ behavioral,2,0.3437
+ behaviors,3,-0.0471
+ behind,6,-0.0326
+ being,165,0.1641
+ beliefs,1,0.1815
+ believe,1,-0.3478
+ believed,1,-0.6775
+ believing,1,0.1664
+ belongings,2,-0.0241
+ below,1,-0.1565
+ bench,1,1.8303
+ benchmark,1,-0.3215
+ benchmarks,4,-0.1436
+ benef,1,-1.1132
+ beneficial,131,-0.3579
+ benefit,14,0.6532
+ benefiting,1,-0.6377
+ benefits,19,0.1282
+ bespoke,1,-0.0330
+ best,1457,0.1667
+ bet,21,-0.1128
+ better,198,0.1890
+ between,21,-0.1231
+ beverage,4,0.0180
+ beyond,34,-1.0963
+ bi,251,-0.0037
+ bicycles,1,-0.2259
+ big,56,-0.0144
+ bigger,3,-0.0766
+ biggest,6,0.7945
+ bilingual,1,-0.4056
+ bill,3,0.5428
+ billboard,1,1.1702
+ billing,1,-1.0580
+ binary,1,-0.7046
+ binder,1,-4.6339
+ binding,1,0.0281
+ binge,5,1.4589
+ bio,6,-0.0420
+ biological,5,-1.5738
+ biology,38,0.0618
+ biomedical,3,-0.0309
+ bird,2,-0.8106
+ birth,1,-0.6106
+ birthday,1,1.0045
+ bit,11,-0.1435
+ black,1,-1.0718
+ blame,2,2.9528
+ blank,2,0.2431
+ blend,15,-0.7383
+ blender,1,-0.0163
+ blends,3,-0.3537
+ blindly,3,1.6631
+ block,2,0.0661
+ blockchain,22,-0.0517
+ blog,57,-0.2350
+ blogger,1,0.0169
+ bloggers,1,0.0196
+ blogging,7,-0.2049
+ blogs,33,0.0986
+ blue,15,0.0824
+ blueprint,1,-0.3218
+ board,10,-0.1043
+ boards,54,-0.0767
+ bold,6,-0.2021
+ bolster,3,0.3337
+ bonds,2,-0.0336
+ bonuses,1,0.7430
+ book,56,-0.2104
+ booked,1,-1.1526
+ booking,1,0.7104
+ books,159,-0.3181
+ bookstore,4,1.5262
+ booming,5,-0.3862
+ boost,54,0.1915
+ boosting,4,0.2459
+ boot,30,-0.2701
+ bored,11,1.6336
+ born,2,0.0593
+ borrow,1,-0.7556
+ borrowing,1,2.2763
+ boss,10,0.5376
+ bot,1,2.7714
+ both,130,-0.2374
+ bother,90,1.1089
+ bothering,15,1.3367
+ bottled,1,-0.0166
+ bottom,2,-0.0487
+ bound,6,0.4541
+ boundaries,5,0.5414
+ boutique,1,-0.0259
+ box,4,0.0185
+ boxed,1,-1.0935
+ brain,2,-0.3190
+ brainstorm,3,0.3279
+ branch,3,-0.6911
+ branching,1,-1.5925
+ brand,52,0.0732
+ branding,18,-0.1147
+ brands,7,-0.0807
+ bread,1,-1.7314
+ breadth,2,-0.2991
+ break,381,-0.0692
+ breaker,1,0.6623
+ breaking,4,0.1271
+ breaks,40,-0.2945
+ breakthrough,1,0.2248
+ breathing,1,-0.5366
+ breed,1,-0.5964
+ breeze,2,0.1706
+ brew,5,1.2509
+ brewery,2,-0.3612
+ brewing,16,0.1843
+ brick,1,-0.0177
+ brid,2,0.0080
+ bridge,5,-0.0508
+ bridges,10,-0.0962
+ brief,7,0.1680
+ bright,6,0.0447
+ brilliant,1,0.9706
+ bring,37,-0.6183
+ bringing,27,-0.8956
+ brings,1,-0.2247
+ bro,4,-0.1236
+ broad,14,-0.4213
+ broadcast,1,1.7825
+ broaden,16,-1.1507
+ broader,6,-0.3617
+ broadly,3,0.1383
+ browse,2,-0.5969
+ browsers,2,0.2804
+ browsing,13,0.0678
+ brush,12,-0.7570
+ brushed,1,-0.0441
+ brushing,9,-1.4508
+ budding,1,0.2912
+ budget,18,-0.1219
+ budgets,12,-0.8969
+ bugs,1,-0.3294
+ build,252,-0.0785
+ builder,2,0.1952
+ builders,1,0.7651
+ building,275,0.0764
+ buildings,36,0.0851
+ builds,3,-0.5315
+ built,7,0.0823
+ bulk,2,0.4948
+ bulld,1,0.5064
+ bullet,1,-0.0571
+ bulletin,1,1.0319
+ bump,15,0.1695
+ bunch,7,0.8916
+ bureaucratic,2,-0.2941
+ burn,8,-0.5295
+ burnt,1,-2.7490
+ busiest,1,1.2110
+ business,554,-0.0911
+ businesses,29,0.0125
+ businessmen,1,0.7586
+ busy,8,-0.1592
+ but,86,-0.3381
+ buttons,1,-0.2398
+ buy,59,0.6841
+ buying,40,1.1110
+ buzz,31,0.3430
+ by,1151,0.0322
+ bypass,5,1.2749
+ c,10,-0.0799
+ cable,1,1.1010
+ cables,5,0.3677
+ cad,1,-0.0019
+ caf,5,-0.2680
+ cafe,11,0.0296
+ cafes,58,-0.3385
+ caffeine,1,0.2285
+ café,11,-0.3409
+ cake,1,1.4529
+ cakes,2,1.4365
+ calcul,1,-0.2203
+ calculate,2,0.9237
+ calculations,10,0.0133
+ calculator,6,-0.7496
+ calculus,14,0.8679
+ call,19,0.6547
+ calling,18,1.1719
+ calls,16,0.1008
+ calm,4,-0.3619
+ calorie,2,-0.2484
+ cam,1,-1.4849
+ came,1,-0.2311
+ camera,11,0.0480
+ cameras,1,0.5045
+ camp,2,0.0396
+ campaign,3,0.1699
+ campaigns,31,-0.0348
+ camps,2,0.0704
+ can,1325,-0.2909
+ cancel,1,0.3317
+ candidate,27,-0.2511
+ candidates,26,-0.0879
+ canned,1,1.2810
+ cannot,11,-0.0033
+ canvas,1,0.2626
+ cap,1,-0.0681
+ capabilities,53,-0.0228
+ capability,13,0.3697
+ capable,2,0.0609
+ capacity,2,-0.3619
+ capital,4,0.0487
+ captions,1,-0.9923
+ captivating,1,-0.7829
+ captivity,1,2.2127
+ capture,2,-0.5529
+ car,15,1.0324
+ carbon,2,-0.6956
+ card,7,0.5884
+ cards,30,0.0227
+ care,170,0.4082
+ career,1269,0.0656
+ careers,48,0.3066
+ cares,2,0.5182
+ carp,14,1.0924
+ carry,3,-0.5626
+ cars,8,1.1542
+ cart,2,-0.6600
+ cartoon,3,0.8295
+ cartoons,1,-1.6044
+ case,5,0.1841
+ cases,14,0.4805
+ cash,1,0.5139
+ cashier,1,1.5647
+ casual,24,-0.5469
+ casually,17,0.2740
+ cat,3,-0.0247
+ catalog,9,0.1336
+ catalogs,3,0.0495
+ catalogue,1,0.5171
+ catch,20,0.0352
+ catching,1,-0.5715
+ catchy,14,0.0656
+ categor,4,-0.6938
+ cater,8,-0.6995
+ catering,4,-0.3440
+ caught,3,0.0222
+ caus,1,0.5838
+ cause,4,-0.5670
+ celebrities,2,1.2911
+ celebrity,7,0.9919
+ celestial,3,-1.2031
+ cell,2,0.6616
+ cells,1,-6.0077
+ center,10,0.8498
+ centered,3,-0.1997
+ centerpiece,1,-0.5733
+ centers,9,0.0216
+ central,13,0.1182
+ ceremonies,2,0.0096
+ certainly,3,-1.2531
+ certificate,34,0.1062
+ certificates,5,0.2033
+ certification,393,0.1126
+ certifications,725,-0.1002
+ certified,92,0.0533
+ certify,2,1.0474
+ chain,195,0.0013
+ chains,19,0.2969
+ chair,1,-0.2236
+ chairs,1,0.0539
+ challenge,5,0.0235
+ challenges,28,-0.1515
+ challenging,15,-1.9676
+ chance,11,-0.0075
+ chances,26,0.0104
+ change,131,-0.0114
+ changed,22,0.0397
+ changes,50,-0.0056
+ changing,31,-0.3802
+ channel,8,0.1247
+ channels,8,-0.0192
+ chants,1,1.7265
+ character,8,-0.1190
+ characters,11,0.1598
+ charge,14,0.0972
+ charging,4,1.8698
+ charisma,4,0.8798
+ charismatic,2,0.5133
+ charity,2,1.8329
+ charm,6,0.4630
+ charming,2,-0.1316
+ chart,5,-0.3211
+ charts,20,-0.0973
+ chat,12,0.1104
+ chats,3,0.8319
+ chatting,2,-0.3357
+ cheap,2,2.2987
+ cheaper,3,0.4963
+ cheapest,4,0.6394
+ cheat,3,1.1493
+ check,28,-0.8224
+ checked,1,-0.4668
+ checking,6,0.1151
+ checks,2,-0.6149
+ cheese,2,-0.3256
+ chef,79,0.1202
+ chefs,36,0.2227
+ chem,1,2.9805
+ chemical,14,0.8840
+ chemicals,5,0.0396
+ chemistry,26,-0.1711
+ chess,5,0.3680
+ children,3,-0.3624
+ chili,1,-0.3683
+ chip,1,0.1555
+ choice,13,-0.0748
+ choices,5,-0.1296
+ choose,8,-0.1841
+ choosing,3,-1.6999
+ cinema,3,0.2273
+ circ,1,-0.2625
+ circle,2,-0.3042
+ circles,2,-0.5336
+ circuit,9,-0.8234
+ circuits,6,-0.0442
+ cities,15,0.5799
+ citing,2,0.2177
+ city,123,0.0494
+ civil,151,0.0313
+ civilizations,1,0.1521
+ cl,1,0.0753
+ claim,13,2.5785
+ claiming,6,0.7753
+ claims,3,-0.4128
+ clarity,1,-0.3979
+ class,55,-0.1791
+ classes,84,-0.0274
+ classic,11,-0.4710
+ classical,5,0.1636
+ classified,4,0.3423
+ classroom,7,-0.0544
+ classrooms,1,0.6166
+ clay,1,0.0184
+ clean,2,-0.8511
+ clear,10,-0.0301
+ clearly,12,0.4941
+ cler,3,-0.4220
+ clerk,1,-0.0644
+ click,1,-0.1131
+ clicking,1,1.6590
+ client,37,-0.1045
+ clients,156,0.0639
+ climate,9,0.1293
+ climb,4,2.0826
+ climbing,2,0.8952
+ clinic,2,-0.2079
+ clinical,6,-0.3643
+ clinics,8,-0.0838
+ clip,2,1.2130
+ clips,5,-0.3358
+ clock,1,0.0184
+ clones,2,0.0614
+ cloning,2,0.4170
+ close,3,-0.3297
+ closed,3,1.6961
+ closely,39,-0.4955
+ closer,1,-1.7454
+ closest,2,-1.4462
+ closing,3,0.5538
+ clothes,5,-0.1271
+ clothing,15,0.1055
+ cloud,418,-0.0286
+ clouds,3,0.3515
+ club,27,0.0869
+ clubs,20,0.1349
+ co,2,-0.5704
+ coach,21,0.0029
+ coaches,1,0.1845
+ coaching,27,0.0072
+ coal,6,2.0051
+ coat,4,0.0050
+ coats,2,-0.2049
+ cocktail,2,1.0012
+ code,112,0.0776
+ coder,4,0.5162
+ codes,13,0.3736
+ coding,362,-0.0449
+ coffee,216,-0.2063
+ cognitive,1,0.0022
+ cold,30,0.3180
+ coll,1,0.3853
+ collaborate,5,0.0661
+ collaborating,6,0.5471
+ collaboration,12,0.1746
+ collaborations,5,0.0870
+ collaborative,2,-0.0642
+ collaborators,1,-1.1904
+ colleague,1,-0.2278
+ colleagues,12,-0.1831
+ collect,3,0.4639
+ collected,1,-0.3151
+ collecting,11,-0.0951
+ collection,18,0.4370
+ collections,4,-0.3381
+ collective,1,0.0117
+ college,16,-0.5735
+ colleges,2,-0.0304
+ collo,1,-1.9802
+ color,25,-0.3197
+ colored,2,-0.1033
+ colorful,11,0.2164
+ coloring,1,-1.3565
+ colors,20,-0.2439
+ combat,1,1.2608
+ combination,1,-0.7853
+ combine,5,-0.7498
+ combined,3,0.0889
+ combines,6,-1.0909
+ combining,3,-0.1293
+ combustion,1,0.0160
+ come,165,-0.0929
+ comeback,7,-0.1080
+ comedy,1,0.0188
+ comes,52,0.0617
+ comfort,4,-0.9769
+ comfortable,24,-0.4879
+ comic,3,0.5893
+ coming,27,-0.2978
+ comm,1,-0.0872
+ command,7,-0.2620
+ commanding,1,0.9708
+ commands,3,-0.9552
+ comment,3,1.2278
+ commentary,1,-0.2550
+ commenting,1,-1.9433
+ comments,1,0.0106
+ commercial,3,-0.2555
+ commercials,1,0.0577
+ commission,1,-0.0466
+ commissions,1,-1.5921
+ commitment,43,-0.1591
+ commitments,1,-0.0121
+ committed,12,-0.5848
+ committees,1,-0.1088
+ committing,1,0.2265
+ common,85,-0.2217
+ commonly,17,-1.1714
+ communic,1,-0.2028
+ communicate,19,-0.0477
+ communicated,1,-0.0122
+ communicating,4,0.1767
+ communication,134,-0.2426
+ communications,15,-0.3589
+ communicator,2,-0.5975
+ communities,38,-0.0783
+ community,198,-0.1129
+ comp,4,-0.2189
+ companies,554,0.0116
+ company,103,0.1459
+ comparable,15,-0.6198
+ compare,2,-0.3743
+ compared,9,-0.1571
+ comparing,1,-0.0449
+ compelling,13,-0.7983
+ compens,1,-0.1460
+ compensate,1,0.8797
+ compensation,13,-0.3912
+ compet,3,0.2227
+ compete,1,1.0280
+ competence,3,1.0463
+ competency,3,0.5783
+ competent,2,-0.1551
+ competition,7,0.2018
+ competitions,8,0.1935
+ competitive,61,-0.3844
+ competitiveness,1,-1.5676
+ competitor,1,1.1181
+ competitors,4,0.3848
+ compil,1,0.0721
+ compile,4,0.2070
+ complaints,3,0.8300
+ comple,2,-0.8995
+ complement,5,-1.0998
+ complete,29,0.4871
+ completed,5,-0.0264
+ completely,263,1.3433
+ completing,12,0.0270
+ complex,219,0.2212
+ complexes,1,-0.7053
+ complexities,5,0.4295
+ complexity,8,0.5041
+ compliance,6,-0.6403
+ complicated,15,0.7896
+ component,8,-0.4022
+ components,25,-0.1560
+ compose,2,0.5327
+ composed,3,0.0296
+ composition,3,0.2088
+ compositions,1,-0.4034
+ compost,3,0.0853
+ compounds,1,0.5332
+ compreh,2,2.1243
+ comprehension,2,0.2985
+ comprehensive,27,-0.3753
+ compression,1,-0.4010
+ compromise,1,-0.5948
+ compromising,8,-0.3667
+ computational,5,-0.6794
+ computer,148,-0.1568
+ computers,30,0.1658
+ computing,88,-0.0126
+ con,1,0.0956
+ concentrate,80,-0.4275
+ concentrating,3,-0.2158
+ concept,1,-0.2630
+ concepts,75,-0.2010
+ conceptual,1,0.0605
+ concern,23,0.1590
+ concerned,18,-0.0704
+ concerns,41,-0.3504
+ concert,1,2.5931
+ concerts,5,0.5936
+ concessions,1,-0.9751
+ concise,1,-1.6301
+ conditioning,1,0.0295
+ conditions,4,-0.4411
+ conducive,1,-0.3559
+ conduct,13,-0.1968
+ conducted,8,-0.2554
+ conducting,11,0.3050
+ confer,1,-0.0539
+ conference,3,-0.3430
+ conferences,38,0.1006
+ confidence,14,-0.4368
+ confident,18,0.0793
+ confidential,2,0.6792
+ confidentiality,1,-0.8880
+ confidently,11,-0.7234
+ configuration,1,0.9787
+ configurations,4,-0.0251
+ configure,2,1.0335
+ configuring,2,0.1067
+ conflict,6,0.0918
+ conflicts,3,-0.0648
+ confuse,9,0.0183
+ confused,1,-1.1469
+ confusing,4,-0.3342
+ confusion,2,-0.5028
+ connect,118,-0.2837
+ connected,8,-0.2403
+ connecting,32,-0.0516
+ connection,26,-0.6410
+ connections,246,-0.0883
+ connects,2,-0.2937
+ conscious,2,-0.1756
+ consequence,1,0.2957
+ consequences,1,0.4517
+ conservation,6,-0.4150
+ conserve,1,0.7031
+ consider,259,-1.5759
+ considerably,2,0.9681
+ considerations,4,0.0520
+ considered,33,-0.2798
+ considering,33,0.2639
+ considers,1,0.8138
+ consist,2,0.8151
+ consistency,5,-0.4029
+ consistent,3,-0.9181
+ consistently,1,-2.7465
+ consisting,3,0.9598
+ console,2,0.5643
+ consoles,3,0.1203
+ constant,5,-0.7955
+ constantly,8,1.1706
+ constructed,1,-0.0023
+ constructing,6,0.0240
+ construction,57,0.0265
+ constructions,1,0.7021
+ consultancy,25,0.0320
+ consultant,43,-0.0175
+ consultants,13,0.0643
+ consultation,1,-0.0313
+ consultations,3,-0.5207
+ consulting,142,-0.0233
+ consume,2,-0.7918
+ consumed,2,0.4044
+ consumer,12,-0.1686
+ consumers,3,-0.1698
+ consumption,1,-0.8675
+ contact,35,-0.1472
+ contacted,2,0.5997
+ contacting,3,0.6689
+ contacts,35,0.1375
+ contain,6,1.0454
+ container,8,-0.0939
+ containers,2,-0.0312
+ contains,1,0.3548
+ contemporary,1,-0.0557
+ content,256,-0.1243
+ contests,1,-0.5983
+ context,22,-0.1635
+ contexts,6,-0.3906
+ continual,1,2.9226
+ continually,1,-0.2643
+ continue,28,0.0018
+ continuing,7,-0.2971
+ continuous,10,-0.3570
+ continuously,13,0.0781
+ contract,3,-0.3072
+ contracts,16,-0.4800
+ contribute,38,-0.0563
+ contributes,1,-0.3303
+ contributing,2,0.2169
+ contributions,1,-0.1985
+ control,9,0.3273
+ controlled,2,-0.9926
+ controls,2,-0.7143
+ controversial,3,0.3044
+ convenience,2,0.8615
+ convenient,1,0.2203
+ conventional,5,-0.8914
+ conventions,4,-0.1222
+ conversation,29,-0.1602
+ conversations,23,-0.2448
+ convert,2,-0.0191
+ converting,1,0.5289
+ convey,1,-1.0688
+ conveying,1,-2.3371
+ convinc,1,0.5486
+ convince,20,0.3687
+ convincing,15,0.4427
+ cook,26,0.0370
+ cookbook,2,-1.7277
+ cooked,1,0.1683
+ cookie,1,4.9291
+ cooking,226,0.4338
+ cool,6,0.9155
+ cooper,1,-0.1159
+ coordin,9,0.0556
+ coordinate,1,-0.5758
+ coordinating,5,-0.5276
+ coordination,66,-0.1364
+ coordinator,84,-0.0131
+ copied,1,-0.2749
+ copies,6,-0.2558
+ copy,175,0.0068
+ copying,2,1.2680
+ copyright,1,-0.3221
+ core,87,-0.1926
+ corner,2,-0.5166
+ corners,2,0.0699
+ cornerstone,3,-0.7627
+ corporate,34,-0.0559
+ corporation,1,2.2047
+ corporations,13,0.5112
+ correlate,3,-0.4869
+ correlates,5,0.2285
+ cos,1,1.7326
+ cosmetic,1,1.9433
+ cosmetics,1,0.0577
+ cosmic,1,0.0455
+ cost,7,0.1839
+ costs,17,0.4438
+ costume,2,-0.1530
+ couch,1,0.2862
+ could,202,-1.6336
+ couldn,2,1.2230
+ council,1,-0.6907
+ counseling,6,-0.1364
+ count,10,-0.0387
+ counter,3,0.1774
+ counting,2,0.7711
+ countries,7,0.0110
+ country,13,0.3109
+ counts,8,0.1523
+ county,1,1.5160
+ couple,38,0.2030
+ coupons,1,-0.3895
+ cour,1,-0.8101
+ course,261,-0.0316
+ courses,628,-0.1472
+ coursework,1,-0.5355
+ court,4,0.1566
+ courthouse,1,-1.4808
+ courtroom,7,0.5663
+ cover,108,0.2534
+ coverage,2,-0.4145
+ covering,2,0.7477
+ covers,29,0.2350
+ coworkers,5,0.4086
+ cr,2,-0.2333
+ craft,4,-0.1158
+ crafting,12,0.4408
+ crafts,4,0.0280
+ craftsmanship,3,-0.9646
+ crash,6,0.7384
+ cray,3,1.6116
+ creat,2,-0.5318
+ create,193,-0.0512
+ created,5,0.0470
+ creates,1,0.2259
+ creating,332,-0.0605
+ creation,27,-0.0225
+ creations,2,-0.7846
+ creative,231,-0.3017
+ creatively,14,-0.2582
+ creativity,136,-0.2272
+ creators,3,-0.1044
+ creature,1,0.0386
+ creatures,1,0.1648
+ credential,4,-0.0671
+ credentials,50,-0.0889
+ credibility,29,0.0868
+ credible,5,0.0988
+ credit,1,0.6243
+ credits,1,0.0250
+ crime,1,-0.1838
+ criminal,5,0.8289
+ crises,1,0.0567
+ crisis,3,-0.3087
+ crit,1,4.0381
+ criteria,1,-0.1339
+ criterion,1,0.3120
+ critic,2,0.2697
+ critical,98,-0.2614
+ criticism,1,1.0668
+ critique,2,0.4519
+ critiques,1,1.7505
+ cro,1,0.3206
+ crochet,1,-0.5559
+ crop,3,-0.6052
+ crops,2,-0.6297
+ cross,5,-0.1550
+ crowded,4,0.0095
+ crowdfunding,2,0.4216
+ crucial,409,-0.4844
+ cruise,1,1.5157
+ crunch,2,0.5597
+ crypto,1,0.3800
+ cryptocurrencies,3,-0.0899
+ cryptocurrency,22,0.6956
+ cryptographic,1,1.4288
+ cryptography,1,0.1371
+ crystals,1,0.5022
+ cuis,8,-0.2497
+ cuisine,16,0.1507
+ culinary,276,0.0730
+ cultivate,1,-0.5235
+ cultural,20,-0.2539
+ culturally,1,-0.2838
+ culture,30,-0.0870
+ cultures,3,0.0954
+ cups,1,1.5844
+ cur,9,-0.0261
+ curator,4,0.0034
+ curiosity,2,-0.6993
+ curious,1,-0.9758
+ currency,1,1.4343
+ current,562,-0.0939
+ currently,14,-0.3329
+ currents,1,-0.2487
+ curriculum,4,-0.0043
+ curve,1,0.0193
+ custom,18,-0.3435
+ customer,354,-0.0575
+ customers,33,0.2675
+ customization,3,-0.1067
+ customize,4,-0.3557
+ customized,1,-0.5193
+ customs,3,0.9962
+ cut,75,0.0364
+ cuts,3,0.2195
+ cutting,15,0.2895
+ cyber,13,0.1935
+ cybersecurity,260,-0.0658
+ cycles,3,0.8313
+ d,1,-0.4409
+ daily,40,0.3989
+ dance,11,0.2343
+ dancer,1,0.0955
+ dancing,2,0.1807
+ dark,1,0.0176
+ dash,2,0.1396
+ data,847,-0.0315
+ database,26,0.0219
+ databases,35,-0.0425
+ datasets,5,-0.1797
+ date,3,0.0501
+ dates,8,0.1409
+ dating,1,0.4085
+ daunting,1,-1.7028
+ day,39,0.1257
+ days,21,0.1619
+ daytime,1,0.0930
+ de,3,0.2655
+ deadlines,4,-0.0791
+ deal,49,0.3970
+ dealership,2,0.2822
+ dealing,18,-0.2617
+ deals,14,0.2105
+ dealt,2,0.3170
+ debate,2,0.1707
+ debates,4,0.9655
+ debug,2,1.1861
+ decade,5,-0.0107
+ decades,2,0.2659
+ decent,1,-0.2166
+ decide,2,0.3222
+ decided,7,0.0262
+ deciding,1,-0.2037
+ decision,11,-0.1920
+ decisions,19,-0.1921
+ deck,1,-0.0055
+ declare,1,1.1161
+ decline,1,0.1659
+ declining,1,0.0729
+ decorate,1,0.2727
+ decorating,3,1.7569
+ decoration,1,1.4769
+ decorations,1,0.2898
+ decorative,1,1.0481
+ decrease,10,-0.2977
+ dedic,2,0.2653
+ dedicate,12,-0.2462
+ dedicated,12,-0.4226
+ dedication,17,0.2589
+ deep,65,0.0385
+ deepen,3,-0.5118
+ deeper,6,-0.6216
+ deeply,11,-0.5369
+ default,2,0.0674
+ defects,1,-1.6921
+ defense,2,0.1164
+ define,2,-0.3278
+ defined,1,0.0615
+ definitely,100,-0.2291
+ definitions,3,0.2356
+ deflect,1,0.6154
+ degradation,1,8.1301
+ degree,193,-0.0015
+ degrees,27,0.0398
+ del,2,-0.3561
+ delay,2,-0.1746
+ delays,1,-0.5373
+ delegate,2,0.5513
+ delete,9,1.2107
+ deleting,3,0.8129
+ deliberate,2,-0.3372
+ delicious,3,-0.5295
+ deliver,3,-0.4775
+ deliveries,1,0.1463
+ delivering,2,-0.5313
+ delivery,8,-0.1146
+ delve,4,-0.2827
+ demand,104,0.7694
+ demanded,1,-0.1028
+ demanding,12,2.2089
+ demands,13,-0.1141
+ demeanor,1,0.0903
+ demo,2,-0.1306
+ demographics,1,-0.0907
+ demonstrate,156,-0.4913
+ demonstrated,2,-0.4826
+ demonstrates,9,-0.7872
+ demonstrating,8,-0.5158
+ demonstration,3,-0.3499
+ demonstrations,1,-0.2951
+ dense,1,0.4452
+ dentist,1,0.8551
+ deny,1,6.0743
+ department,6,-0.3440
+ departments,14,0.1151
+ depend,5,-0.6763
+ dependent,4,-0.2551
+ depending,1,-1.3866
+ depends,7,-0.0568
+ depict,1,-0.1682
+ depicted,1,-0.1685
+ depicting,1,0.7108
+ deploy,1,-0.1947
+ deploying,1,-0.2551
+ deployment,4,-0.5149
+ depth,12,-0.0293
+ depths,1,-0.3257
+ derivatives,1,0.8783
+ describe,3,-0.8573
+ describing,2,-0.7794
+ description,2,-0.3359
+ descriptions,8,-0.1597
+ desert,1,-0.5981
+ deserve,3,-0.0642
+ deserves,1,0.1706
+ design,1075,-0.0254
+ designed,12,-0.0778
+ designer,72,0.0351
+ designers,28,0.3472
+ designing,187,0.6659
+ designs,50,0.0415
+ desirable,4,0.2713
+ desire,9,0.3782
+ desired,4,0.0267
+ desk,1,0.0017
+ desks,1,-0.5709
+ desktop,4,0.8554
+ desperate,12,0.9545
+ despite,11,0.5585
+ destination,1,-0.2389
+ destinations,3,0.2969
+ detach,1,-0.3842
+ detail,35,-0.0914
+ detailed,66,-0.3856
+ detailing,3,-0.0205
+ details,54,0.0517
+ deter,2,0.8010
+ determination,2,0.1968
+ determine,6,0.7193
+ detr,3,-0.4731
+ detrimental,1,-0.2771
+ dev,6,0.9414
+ develop,65,-0.2979
+ developed,14,-0.0085
+ developer,164,0.0098
+ developers,43,0.1605
+ developing,160,-0.0010
+ development,692,-0.0430
+ developments,9,0.1261
+ deviations,1,-1.5622
+ device,1,0.0180
+ devices,22,-0.2079
+ devote,1,-0.2377
+ diagn,2,2.1058
+ diagnose,4,0.5383
+ diagnostics,1,0.1970
+ diagrams,6,-0.0065
+ dial,5,1.0389
+ dialect,3,0.4069
+ dictionary,2,1.4713
+ did,12,0.0286
+ didn,34,0.6924
+ diet,28,0.2716
+ dietary,17,-0.2854
+ diets,8,0.4346
+ difference,22,0.0696
+ differences,18,-0.4113
+ different,201,-0.5242
+ differently,3,-0.0748
+ differing,1,-0.1373
+ difficult,9,-1.1960
+ difficulty,2,-0.5162
+ diffuse,1,-3.4977
+ dig,1,-1.9696
+ digging,1,-1.2398
+ digit,1,0.5549
+ digital,480,-0.0876
+ digitally,4,-0.0483
+ dil,2,-0.1444
+ dim,1,0.6062
+ din,2,2.8378
+ dining,4,-0.2135
+ dinners,2,-0.0750
+ dinosaurs,1,2.4274
+ diploma,11,0.5124
+ diplomacy,1,-1.0436
+ direct,56,-0.6185
+ directing,1,2.6025
+ direction,10,-0.2675
+ directions,3,-0.3695
+ directly,805,0.0858
+ director,6,0.4180
+ directories,3,0.0733
+ directors,4,0.1039
+ dis,4,0.4944
+ disadvantage,6,-0.0293
+ disappear,1,0.7755
+ discard,2,0.8145
+ discipline,4,-0.2381
+ disciplines,3,0.1982
+ disclose,4,-0.2478
+ disconnect,5,-1.2472
+ discounted,1,0.3093
+ discounts,2,1.3334
+ discour,1,0.7200
+ discourage,2,1.1289
+ discover,4,-0.1775
+ discovery,1,-0.4357
+ discrepancy,1,1.5729
+ discuss,30,-0.1709
+ discussed,1,-0.0851
+ discussing,75,-0.0001
+ discussion,4,-0.4311
+ discussions,14,-0.3370
+ diseases,2,1.1802
+ disguised,1,-0.8088
+ dish,4,-0.0099
+ dishes,27,-0.3137
+ disk,1,-0.0632
+ disks,1,-0.0043
+ dismiss,1,0.0678
+ dismissing,1,0.4901
+ disorders,1,0.3093
+ disp,1,2.7550
+ dispens,3,-0.0301
+ display,6,0.7156
+ displayed,1,3.4786
+ displaying,4,-0.4870
+ disregard,11,0.8694
+ disrupt,3,-0.1508
+ dist,1,0.6129
+ distance,1,0.1852
+ distinctive,2,-0.6029
+ distinguish,1,-0.5992
+ distr,3,-0.0994
+ distract,21,0.2909
+ distracted,1,-0.0556
+ distracting,6,-0.1038
+ distraction,7,-1.2900
+ distractions,11,-0.2606
+ distribute,8,0.4000
+ distributed,2,0.1198
+ distributing,3,0.0374
+ distribution,2,0.0267
+ district,1,-0.1180
+ districts,2,-0.3031
+ ditch,1,1.8208
+ dive,30,-0.0728
+ diver,3,-0.0027
+ divers,11,-0.4374
+ diverse,27,-0.8393
+ diversity,10,0.2654
+ divert,5,0.1632
+ diving,18,-0.4940
+ do,301,0.0350
+ doctor,7,0.3773
+ doctors,4,0.3383
+ document,12,-0.4215
+ documentaries,16,-0.7879
+ documentary,2,0.0136
+ documentation,15,-0.2727
+ documenting,2,-1.3604
+ documents,48,-0.1366
+ dodge,1,1.4037
+ does,34,-0.0287
+ doesn,296,0.2199
+ dog,2,1.1433
+ dogs,1,-0.1692
+ doing,76,0.0565
+ domain,3,-0.2519
+ dominant,2,0.8255
+ dominate,3,0.6921
+ dominating,1,0.1315
+ don,1198,0.0913
+ donate,1,0.8936
+ done,76,0.0147
+ dood,2,0.6672
+ door,13,0.7104
+ doors,2,-0.3234
+ doorstep,1,0.5812
+ double,4,1.0129
+ doubling,1,1.3796
+ doubt,2,0.3573
+ doubts,2,0.0430
+ down,31,0.4259
+ download,29,0.1223
+ downloading,10,0.3980
+ downloads,2,1.3540
+ downtown,3,-0.3479
+ dozens,1,-0.1280
+ draft,6,0.4101
+ drafting,15,0.1882
+ drag,1,0.0365
+ drama,6,-0.1345
+ dramas,12,0.0826
+ dramatic,1,-3.9071
+ dramatically,2,2.1531
+ drastic,1,0.8758
+ drastically,3,1.8317
+ draw,14,-0.7160
+ drawing,37,0.0490
+ drawings,5,0.2513
+ drawn,1,0.0034
+ dream,2,2.6476
+ dreaming,1,-0.3826
+ dreams,1,1.2885
+ dress,5,0.0859
+ dressed,2,0.6567
+ dressing,6,-0.1942
+ drib,1,-0.1430
+ drilling,1,0.3619
+ drink,1,0.1806
+ drinkers,1,1.2315
+ drinking,3,0.5026
+ drinks,8,0.0117
+ drive,12,0.0712
+ driven,1,-0.5522
+ driver,10,0.0660
+ drivers,2,-0.5705
+ drives,3,-0.8389
+ driving,4,1.8557
+ drone,4,-0.3526
+ drones,2,-1.0759
+ drop,16,0.0182
+ dropping,2,1.7941
+ drug,6,0.2158
+ drugs,9,0.1859
+ due,49,-0.5264
+ duel,1,-0.0950
+ duplic,1,0.1294
+ duration,1,-1.2741
+ during,248,-0.2380
+ duties,7,-0.4650
+ dwell,1,-7.9698
+ dynamic,5,-0.0225
+ dynamics,8,-0.2232
+ décor,1,0.0352
+ e,46,0.0918
+ eBay,1,2.1542
+ eBooks,2,0.9159
+ each,25,-0.0876
+ eager,12,0.2214
+ eagerly,1,1.3373
+ earlier,1,-0.4781
+ early,9,-0.5384
+ earn,41,0.2817
+ earned,2,0.3813
+ earning,18,0.4149
+ earnings,10,-0.3913
+ ease,6,0.1828
+ easier,23,0.3125
+ easiest,6,-0.2271
+ easily,154,0.4103
+ easing,1,-1.8637
+ easy,92,1.2723
+ eat,3,-0.1917
+ eating,9,0.4454
+ eats,1,0.1328
+ ebooks,1,0.0749
+ ec,1,0.0179
+ eclectic,1,0.0354
+ eclipse,1,-0.0548
+ eco,35,-0.3240
+ ecological,2,-1.3361
+ ecology,1,2.8471
+ economic,5,-0.1377
+ economics,2,0.0320
+ economy,4,-0.0992
+ ecosystem,5,0.1557
+ ecosystems,3,0.0628
+ ed,6,-0.3337
+ edge,42,0.1656
+ edible,2,-0.4123
+ edit,12,0.7471
+ edited,1,-0.2672
+ editing,284,0.0071
+ editor,19,0.1154
+ editors,8,0.0131
+ educate,1,-0.7743
+ educating,2,0.5475
+ education,481,0.0878
+ educational,49,-0.2866
+ educator,3,0.0209
+ educators,5,0.2248
+ effect,1,-1.3935
+ effective,155,0.0385
+ effectively,122,-0.1187
+ effectiveness,1,1.4454
+ effects,7,-0.0799
+ efficacy,1,1.0328
+ efficiency,9,-0.3484
+ efficient,13,-0.0761
+ efficiently,21,-0.2177
+ effort,63,0.3103
+ effortless,1,3.6374
+ effortlessly,1,1.3272
+ efforts,32,0.0324
+ eight,12,0.4252
+ either,10,0.1287
+ elaborate,10,0.7541
+ electric,103,-0.0289
+ electrical,84,-0.1988
+ electricity,7,0.5400
+ electronic,5,-0.4115
+ electronics,6,0.0357
+ element,3,-0.0829
+ elements,28,-0.4314
+ elevate,4,-0.6063
+ eligible,1,-0.2096
+ eliminate,4,-0.3470
+ eliminating,7,0.9342
+ elite,2,-0.8006
+ else,40,0.2380
+ elsewhere,1,0.6484
+ elusive,1,0.3891
+ em,1,-0.2618
+ email,41,0.0763
+ emailing,8,0.0570
+ emails,58,-0.0409
+ embrace,2,-0.3934
+ emerge,1,-0.2815
+ emerged,1,-0.2990
+ emergencies,2,-0.7633
+ emergency,1,-0.7461
+ emerging,3,0.2918
+ emissions,2,0.4295
+ emojis,2,0.5793
+ emotional,3,0.2456
+ emotionally,2,0.1782
+ emotions,4,0.0646
+ empath,1,-0.0501
+ empathy,19,0.2350
+ emphasis,7,-0.4502
+ emphasize,105,-0.8332
+ emphasizes,4,-1.1283
+ emphasizing,25,-0.6306
+ employ,1,-0.7397
+ employed,7,0.2864
+ employee,7,0.4535
+ employees,20,0.2315
+ employer,41,-0.0125
+ employers,687,0.1490
+ employment,156,0.0290
+ employs,1,0.1022
+ empowering,1,-1.2718
+ empt,1,2.1055
+ en,55,-0.1242
+ enable,3,0.0829
+ encompasses,1,2.3773
+ encounter,6,-0.1472
+ encounters,6,0.2909
+ encourage,1,-0.4031
+ encryption,4,1.2027
+ end,20,0.1509
+ endangered,1,1.3354
+ endeavor,2,-0.0339
+ endeavors,2,-0.0846
+ ending,1,-1.0174
+ endless,1,1.7881
+ endlessly,1,1.0029
+ endorse,1,-0.0555
+ endorsements,3,-1.1050
+ ends,1,-0.1698
+ energ,1,-0.2911
+ energies,1,1.1206
+ energy,122,-0.0304
+ enforce,1,2.2286
+ enforced,1,-0.1580
+ engage,65,0.3877
+ engaged,2,-0.0050
+ engagement,23,-0.0987
+ engagements,1,0.3896
+ engaging,52,0.0617
+ engine,24,0.2013
+ engineer,150,0.0515
+ engineering,678,0.0108
+ engineers,57,0.1446
+ engines,36,0.2485
+ enhance,215,-0.5037
+ enhanced,2,-0.5973
+ enhancement,2,-0.5233
+ enhances,3,-0.7020
+ enhancing,63,-0.4972
+ enjoy,5,-0.7557
+ enjoyable,1,1.9203
+ enjoyed,2,-1.0504
+ enjoying,4,-0.1418
+ enough,474,0.3928
+ enroll,65,0.1618
+ ensure,155,-0.1682
+ ensures,11,-0.0848
+ ensuring,31,-0.0498
+ entail,1,-0.3740
+ entails,1,0.1226
+ enter,27,0.2396
+ entering,13,0.1469
+ enterprise,1,0.1509
+ enterprises,1,0.0154
+ entertain,4,0.4886
+ entertaining,1,-2.0338
+ entertainment,39,0.1078
+ enthusiasm,26,-0.4083
+ enthusiast,1,-0.7717
+ enthusiastic,3,-0.3451
+ enthusiasts,4,-0.5394
+ entire,41,1.0353
+ entirely,320,0.7365
+ entities,1,0.3888
+ entrance,2,0.8209
+ entrepreneur,2,-0.2204
+ entrepreneurial,4,-0.5204
+ entrepreneurs,5,-0.4133
+ entrepreneurship,11,0.0638
+ entry,97,-0.4434
+ environment,67,-0.2366
+ environmental,201,-0.0821
+ environmentally,6,0.2742
+ environments,40,-0.3933
+ episode,1,-0.0692
+ episodes,4,0.5798
+ equ,4,0.4909
+ equal,2,0.7523
+ equally,5,0.0569
+ equations,4,0.2372
+ equip,8,0.1826
+ equipment,50,-0.0522
+ equipped,6,-0.1751
+ equity,1,-2.0039
+ equivalent,19,0.6999
+ era,1,0.3848
+ erase,2,0.2348
+ error,15,0.0209
+ especially,37,-1.4737
+ espresso,5,-0.4163
+ essays,7,-0.3087
+ essence,1,0.4845
+ essential,241,-0.3445
+ essentially,41,0.5288
+ establish,59,0.0147
+ established,10,-0.3410
+ establishing,11,-0.0398
+ establishment,1,-0.0046
+ establishments,2,-0.4010
+ estate,73,0.0186
+ estimates,1,-1.6460
+ estimating,1,1.1947
+ ethical,4,-1.2590
+ ethics,4,0.5686
+ evaluated,2,-0.1701
+ evaluating,1,-1.4311
+ evaluation,2,0.1070
+ even,181,0.4122
+ evening,1,-0.2028
+ evenings,1,-0.2100
+ event,187,-0.0678
+ events,518,-0.1012
+ eventually,50,-0.2344
+ ever,17,0.3753
+ every,133,0.8094
+ everyday,4,0.0863
+ everyone,73,0.8100
+ everything,186,0.6897
+ everywhere,32,0.6314
+ evidence,9,0.4279
+ evident,1,-0.1841
+ evolve,2,-0.1456
+ evolved,2,0.8300
+ evolving,1,-0.9554
+ exact,3,-0.4137
+ exactly,32,1.6056
+ exagger,3,1.7647
+ exaggerated,2,0.8593
+ exam,2,0.5431
+ examinations,1,0.3451
+ example,1,-0.4607
+ examples,11,-0.3500
+ exams,15,0.1558
+ exc,2,-2.7073
+ exceed,4,0.0061
+ exceeded,1,-0.0464
+ exceeds,1,0.0697
+ excel,20,0.8817
+ excellent,12,0.1492
+ excessive,2,2.3993
+ excessively,1,2.6513
+ exchange,5,0.0844
+ exchanges,1,-0.3640
+ exciting,13,0.4139
+ exclus,2,0.3983
+ exclusive,5,0.8064
+ exclusively,162,1.5985
+ excuses,1,0.5041
+ execute,2,0.6762
+ executing,1,-0.3396
+ executive,16,0.5203
+ executives,3,0.3980
+ exercise,5,0.6379
+ exercises,5,-0.0512
+ exhaustion,1,0.1508
+ exhaustive,1,0.0755
+ exhibit,1,-0.0731
+ exhibition,3,-0.1092
+ exhibitions,4,0.0715
+ exhibits,3,-0.3068
+ exist,11,0.1067
+ existing,117,-0.1112
+ exit,1,2.3349
+ exotic,3,-0.1124
+ exp,4,0.1755
+ expand,24,-0.4142
+ expanding,13,-0.2036
+ expansive,2,-1.2050
+ expect,65,0.2779
+ expectation,1,-0.1427
+ expectations,16,-0.1303
+ expected,13,-0.6392
+ expecting,1,-0.6590
+ expects,1,-1.7548
+ expense,1,-0.2648
+ expenses,4,-0.2965
+ expensive,49,0.6941
+ experience,1770,-0.0596
+ experienced,20,-0.0274
+ experiences,127,-0.3322
+ experiencing,3,-0.3232
+ experiment,4,-1.0728
+ experimental,3,-0.2246
+ experimentation,2,-0.2445
+ experimenting,15,-0.4927
+ experiments,19,0.2442
+ expert,99,0.1049
+ expertise,191,0.1075
+ experts,11,0.4476
+ explain,82,-0.1693
+ explaining,40,-0.3947
+ explanation,6,0.1404
+ explanations,1,-0.5315
+ explicitly,2,-0.0968
+ exploit,1,-0.4571
+ exploration,3,-0.0988
+ explore,18,-1.1452
+ exploring,10,-0.8613
+ expos,2,0.6344
+ exposes,1,-2.1476
+ exposure,9,-0.2128
+ express,9,-1.2418
+ expressing,6,-0.9979
+ ext,1,0.0101
+ extend,2,0.1841
+ extended,12,-0.1057
+ extending,3,-0.1900
+ extensive,70,-0.1220
+ extensively,36,0.1500
+ external,10,-0.7360
+ extr,4,1.1217
+ extra,47,-0.3377
+ extraction,1,0.3325
+ extravagant,4,1.0138
+ extremely,16,0.8456
+ eye,20,-0.1805
+ eyes,1,0.5645
+ f,21,0.3392
+ fabric,5,3.8429
+ fabrics,2,-1.7778
+ fabulous,1,0.1063
+ face,29,-0.1649
+ faced,1,0.0460
+ facilitate,2,-0.3210
+ facilities,8,0.3044
+ facility,4,-0.8577
+ facing,1,-0.8039
+ fact,9,0.6840
+ factor,18,0.2074
+ factors,6,-0.2191
+ factory,2,-0.8714
+ facts,4,-0.0368
+ factual,1,0.4283
+ fade,1,0.6900
+ fail,1,0.0235
+ failures,1,-0.1252
+ fair,1,1.3475
+ fairly,2,-2.2065
+ fake,7,1.9445
+ fall,18,0.0193
+ fals,1,2.1977
+ familiar,53,-0.6166
+ familiarity,3,-0.5646
+ family,28,-0.0174
+ famous,54,0.4549
+ fan,1,-0.0035
+ fanc,1,2.1953
+ fancy,14,0.5066
+ fans,1,-0.5117
+ fantastic,2,0.1342
+ fantasy,4,1.3820
+ far,3,0.4711
+ farm,9,0.3664
+ farmer,3,-0.5917
+ farmers,5,1.2743
+ farming,28,0.3623
+ farms,1,-0.1991
+ fashion,128,0.3211
+ fast,24,1.0143
+ faster,16,0.5478
+ fastest,7,0.1815
+ fat,1,0.4258
+ favor,1,-0.0519
+ favorite,18,0.7964
+ fax,2,2.1580
+ fearless,1,0.1615
+ feasible,2,-1.1550
+ feature,10,-0.1749
+ features,17,-0.0181
+ featuring,5,0.2491
+ fee,1,0.0319
+ feedback,24,0.1702
+ feel,57,-0.1208
+ feeling,2,-0.1110
+ feelings,2,-0.9647
+ feels,1,-0.2725
+ fees,3,0.0955
+ fellow,2,-0.2622
+ felt,3,-0.8398
+ festival,3,0.4516
+ festivals,14,0.0024
+ few,253,-0.0051
+ fewer,2,-1.1585
+ fict,1,0.2647
+ fiction,34,0.6589
+ fictional,18,0.2963
+ field,824,-0.0530
+ fields,222,-0.0255
+ fifth,10,-0.2274
+ figure,24,0.6518
+ figured,1,0.6906
+ figures,1,0.0759
+ figuring,1,1.3623
+ file,3,0.3424
+ files,10,0.1225
+ filing,2,2.5265
+ fill,19,-0.0666
+ filled,27,0.3064
+ fills,1,-0.0027
+ film,29,0.0135
+ filming,3,-0.1018
+ filmm,4,-0.3998
+ filmmakers,2,0.0789
+ films,6,-0.0007
+ filters,2,0.8536
+ final,9,0.2359
+ finally,1,0.6543
+ finance,133,-0.0043
+ finances,11,0.1630
+ financial,416,-0.0539
+ financially,5,0.1790
+ find,252,-0.1835
+ finding,70,-0.2467
+ findings,3,0.5173
+ fine,23,0.1137
+ fines,1,1.5232
+ finger,1,-0.0556
+ finish,8,-0.6709
+ fint,60,0.0082
+ fir,1,-1.5775
+ fire,2,-0.2752
+ firewall,1,-1.1758
+ firing,1,0.0316
+ firm,21,0.0832
+ firmly,1,0.2906
+ firms,105,-0.1135
+ first,272,-0.7083
+ firsthand,4,-0.4122
+ fishing,3,0.7114
+ fit,29,-0.1285
+ fitness,13,0.0496
+ fits,2,-0.2886
+ fitting,4,-0.3987
+ five,24,0.7655
+ fix,20,0.8654
+ fixed,5,0.4939
+ fixes,1,0.3431
+ fixing,21,0.1458
+ fixtures,3,-0.2404
+ flag,5,0.0178
+ flags,30,0.0184
+ flair,6,0.3149
+ flash,3,1.4043
+ flashing,1,0.6470
+ flashy,45,1.2759
+ flat,2,0.6689
+ flavors,7,0.3492
+ fleeting,1,0.0634
+ flex,1,-0.5016
+ flexibility,11,-0.4053
+ flexible,12,-0.6440
+ flight,3,-1.1737
+ flights,2,0.3562
+ floating,1,-0.4816
+ flock,3,0.9657
+ flooding,1,1.8769
+ floor,3,-0.0864
+ floppy,2,0.0368
+ flor,1,-0.1631
+ floral,3,-0.2632
+ flow,12,0.0830
+ flower,1,0.4218
+ flowing,1,0.0063
+ flows,1,0.0002
+ flu,12,-0.7672
+ fluctuations,1,-0.0912
+ fluent,9,-0.2770
+ fluid,1,0.9156
+ fly,7,-0.1290
+ flyer,1,-0.1111
+ flyers,25,0.1847
+ flying,2,1.3447
+ focal,1,-0.1482
+ focus,2611,-0.3084
+ focused,39,-0.3517
+ focuses,30,-0.4615
+ focusing,234,-0.4064
+ follow,35,-0.3006
+ follower,8,0.2273
+ followers,42,0.0218
+ following,42,-0.3078
+ follows,3,0.0124
+ font,2,0.5416
+ fonts,4,0.6685
+ food,170,-0.0087
+ foods,5,0.1859
+ foot,8,0.0118
+ footage,3,-0.0315
+ football,1,-0.1023
+ footing,1,-0.0527
+ for,4254,-0.0477
+ forced,3,5.4337
+ forcing,1,0.0269
+ fore,2,0.6615
+ forecasting,8,0.0164
+ forefront,2,-0.0327
+ foreign,4,0.2583
+ foreigners,2,0.9997
+ forensic,1,0.0353
+ forest,1,1.0291
+ forests,1,0.8349
+ forget,36,0.6070
+ forgetting,6,2.2025
+ forgot,1,0.7870
+ forks,1,0.3787
+ form,27,0.1329
+ formal,493,-0.2898
+ formally,2,-1.0601
+ format,6,-0.2914
+ formations,1,0.2871
+ formats,2,-0.2498
+ formatting,2,0.7281
+ former,5,0.1919
+ forming,2,-0.7878
+ forms,9,0.0958
+ formula,1,-0.0744
+ formulas,14,-0.2066
+ formulation,1,0.0087
+ fortune,1,3.4087
+ forum,1,-0.0253
+ forums,34,0.5107
+ forward,8,0.2636
+ fossil,9,1.1753
+ foster,2,-1.4824
+ found,25,-0.0728
+ foundation,47,-0.5840
+ foundational,12,-1.4192
+ foundations,1,0.6520
+ four,24,0.3661
+ fourth,7,-0.2075
+ frame,1,0.1199
+ framework,3,-0.0082
+ frameworks,38,-0.1716
+ franchise,1,0.5849
+ free,102,-0.2638
+ freedom,3,-0.3467
+ freel,7,0.0594
+ freelance,48,-0.1071
+ freelancer,2,0.0143
+ frequ,1,0.7557
+ frequent,10,-0.6041
+ frequently,30,-0.3155
+ fres,1,-0.2986
+ fresh,32,-0.4530
+ friend,18,0.3526
+ friendly,5,-0.5953
+ friends,48,-0.0175
+ from,1185,-0.0869
+ front,211,-0.0080
+ frontend,8,0.3759
+ frowned,1,0.0880
+ fuel,3,0.1918
+ fuels,6,-0.0377
+ fulfill,1,1.0158
+ full,151,-0.0677
+ fully,52,0.3614
+ fun,14,0.2904
+ function,5,0.2668
+ functional,2,-0.3830
+ functionalities,3,-0.4855
+ functionality,2,0.0306
+ functioning,1,-0.4067
+ functions,20,-0.1004
+ fund,4,0.1958
+ fundamental,12,-1.5506
+ fundamentally,7,0.1520
+ fundamentals,16,-0.5298
+ funded,3,0.6770
+ funding,16,0.1785
+ fundraising,2,-3.4621
+ funds,3,-0.4377
+ funky,1,1.6375
+ funny,4,0.5465
+ furniture,8,0.0853
+ further,156,0.3350
+ fusion,2,1.1340
+ future,43,-0.0216
+ futuristic,7,0.2473
+ g,1,0.1520
+ gadgets,15,0.2035
+ gain,171,-0.2667
+ gained,9,-0.3161
+ gaining,101,-0.5281
+ galleries,6,0.0297
+ gallery,5,-0.1409
+ game,278,-0.0401
+ gameplay,1,-0.2466
+ gamer,3,0.1278
+ gamers,3,0.3681
+ games,108,0.0831
+ gaming,107,0.2694
+ gap,592,-0.0259
+ gaps,77,-0.2065
+ garage,5,0.3656
+ garden,5,-0.2151
+ gardening,22,0.7047
+ gardens,1,0.3079
+ garments,1,-0.2108
+ garn,2,-0.1529
+ gas,3,0.0109
+ gastr,6,0.4098
+ gather,26,-0.1638
+ gathering,11,-0.4429
+ gatherings,21,0.2476
+ gauge,1,-3.8659
+ ge,3,0.3909
+ gear,3,-0.8917
+ gene,1,0.2796
+ general,109,-0.6486
+ generalized,1,-0.7451
+ generally,169,-0.8342
+ generate,5,-0.2953
+ generating,2,0.0091
+ generation,1,0.0374
+ generic,47,-0.0007
+ generously,1,0.1186
+ genetic,6,0.0087
+ genetically,1,1.0394
+ genre,2,-0.4781
+ genres,3,-0.1833
+ genuine,7,-0.2433
+ genuinely,1,-0.2862
+ geographical,2,0.3567
+ geography,2,-0.8972
+ geological,1,1.1299
+ geom,1,1.0005
+ gestures,1,-0.8810
+ get,501,0.2623
+ gets,7,-0.1885
+ getting,310,0.1250
+ giants,1,0.0698
+ gifs,1,0.5106
+ gig,5,-0.0237
+ gigs,9,-0.1644
+ ginger,1,-0.4964
+ give,187,-0.2589
+ given,13,-0.4631
+ gives,8,-0.2814
+ giving,20,0.8215
+ glare,1,-0.0842
+ glass,1,0.2369
+ glitter,1,-0.6567
+ global,18,-0.4992
+ globally,8,-0.3024
+ globe,1,-0.0703
+ gloss,3,-0.0808
+ glow,1,0.0221
+ go,78,0.0587
+ goal,4,0.1446
+ goals,19,0.0339
+ goes,1,-0.8754
+ goggles,2,-0.0199
+ going,30,-0.1670
+ gold,2,3.8913
+ good,270,-0.1025
+ goods,5,-0.3337
+ gossip,2,0.9870
+ got,8,1.2086
+ gourmet,7,1.0163
+ governance,1,0.0183
+ government,35,0.5274
+ governmental,2,0.4128
+ grab,7,-0.7707
+ gradual,1,-2.8657
+ gradually,4,-1.7244
+ graduate,5,-0.0026
+ grammar,9,-0.3836
+ grand,1,1.0550
+ grant,2,3.2766
+ granted,1,0.6016
+ grants,1,-0.0782
+ graph,2,0.0818
+ graphic,296,0.0463
+ graphical,1,1.3112
+ graphics,50,0.1016
+ graphs,7,0.2937
+ grasp,13,0.0930
+ great,76,0.3557
+ greater,1,-1.5472
+ greatest,1,0.5602
+ greatly,42,0.4150
+ greedy,1,0.7729
+ green,30,-0.2010
+ grey,1,-0.9380
+ grid,3,-0.4434
+ grip,1,0.3372
+ grocery,4,0.3674
+ grooming,2,0.4857
+ ground,5,-0.0428
+ groundbreaking,2,1.1791
+ grounding,1,0.8122
+ groundwork,2,-0.7252
+ group,10,-0.0456
+ groups,102,-0.1403
+ grow,11,-0.3122
+ growing,15,-0.0241
+ grows,3,-0.0916
+ growth,28,0.1359
+ guarantee,31,1.7432
+ guaranteed,9,1.3789
+ guarantees,11,2.3688
+ guard,1,0.0769
+ guess,3,0.6873
+ guessing,5,0.6386
+ guest,2,-0.0176
+ guests,2,-0.0502
+ guidance,8,0.0988
+ guide,12,-0.6254
+ guided,1,-1.6452
+ guidelines,4,0.3157
+ guides,3,-1.0245
+ guiding,2,-0.0675
+ gut,3,0.2982
+ gy,1,0.8603
+ gym,1,0.2172
+ h,2,0.5708
+ habitats,1,-0.3989
+ habits,3,-0.1678
+ hack,5,1.3292
+ hacker,3,-0.4026
+ hackers,1,1.8990
+ hacking,14,0.8856
+ hacks,1,0.3874
+ had,27,0.1553
+ half,2,1.9540
+ halfway,3,-1.9940
+ hand,25,0.1859
+ handbook,1,-1.3042
+ handed,1,1.1507
+ handheld,1,0.4274
+ handing,21,1.1761
+ handle,124,-0.0137
+ handled,12,-0.2695
+ handler,1,-0.0243
+ handles,1,-0.1970
+ handling,41,-0.1264
+ handmade,2,-0.5381
+ hands,93,-0.7547
+ handshake,3,-0.1060
+ handwriting,2,0.7964
+ handwritten,5,0.1800
+ handy,5,0.0938
+ hang,53,0.4665
+ hanging,13,0.2260
+ happen,29,0.0718
+ happened,23,0.1350
+ happening,2,0.0659
+ happens,28,0.0525
+ happy,2,-1.8029
+ hard,12,-0.4428
+ harder,2,-1.1803
+ hardest,2,0.3097
+ hardly,1,0.9419
+ hardware,72,0.1688
+ harness,1,-1.0638
+ harvest,1,0.1584
+ has,59,0.2798
+ hashtags,5,0.4654
+ hasn,14,0.3449
+ hassle,3,0.7068
+ hat,2,0.0173
+ hats,2,-0.1356
+ have,846,-0.1613
+ haven,14,0.0242
+ having,130,-0.0318
+ hazardous,1,0.7182
+ head,22,0.5984
+ headed,1,0.0110
+ headline,1,-0.7452
+ headlines,2,-0.1360
+ headphones,1,0.9011
+ headquarters,1,-0.3617
+ headset,3,0.3503
+ healing,1,0.2801
+ health,55,-0.2950
+ healthcare,241,-0.1282
+ healthier,1,-0.9465
+ healthy,12,-0.7000
+ hear,5,0.4071
+ heard,2,0.2348
+ hearing,1,0.2108
+ hearings,1,0.2314
+ heart,5,0.0193
+ heat,2,-1.0619
+ heating,1,0.0907
+ heavily,64,-0.4599
+ heavy,16,0.5503
+ hedge,1,-0.2432
+ held,3,-0.0863
+ helmet,1,-0.2507
+ help,378,-0.4529
+ helpful,63,-0.2476
+ helping,11,-0.9304
+ helps,18,-0.9247
+ herbal,4,-0.2911
+ herbs,1,1.0963
+ here,6,-0.3094
+ hesitant,1,-1.7217
+ hiatus,36,-0.2674
+ hidden,4,-0.8068
+ hide,5,2.7307
+ hides,1,0.9413
+ hier,2,0.6792
+ hierarchy,1,0.8433
+ high,239,0.3724
+ higher,85,0.1116
+ highest,15,0.4600
+ highlight,108,-1.0891
+ highlighted,2,0.9431
+ highlighting,22,-0.9495
+ highlights,11,-0.4863
+ highly,184,-0.3905
+ hiking,2,-1.2752
+ hinder,2,0.7386
+ hire,129,0.4501
+ hired,59,0.3475
+ hires,7,0.0752
+ hiring,67,0.1288
+ historical,18,-0.2144
+ histories,1,0.4312
+ history,78,0.1872
+ hit,2,0.4388
+ hobbies,35,1.3890
+ hobby,11,-0.2642
+ hold,9,0.2347
+ holding,1,-0.2316
+ holds,1,1.4969
+ holiday,4,0.6603
+ holistic,4,0.4771
+ home,102,0.0870
+ homemade,1,0.2947
+ homes,2,-0.3224
+ hon,17,-0.5946
+ hone,4,-0.6862
+ honesty,8,-0.7033
+ hope,96,1.1343
+ hopes,2,0.5831
+ hoping,28,1.0947
+ hor,4,0.0847
+ hospital,20,-0.1000
+ hospitality,51,-0.1452
+ hospitals,35,0.0178
+ host,7,-0.6888
+ hosted,3,-0.1789
+ hosting,7,-0.3717
+ hot,6,-0.3339
+ hotel,4,-0.2221
+ hotels,2,-0.1341
+ hour,3,0.3158
+ hours,43,0.1002
+ house,9,0.2345
+ household,7,0.1119
+ houses,7,0.3969
+ housing,2,0.2235
+ how,449,0.3309
+ however,1,-0.0761
+ hub,13,-0.2286
+ hubs,1,-0.4706
+ huge,6,1.4817
+ human,41,-0.0811
+ humanitarian,1,-0.0016
+ humanities,1,-1.0097
+ humanoid,1,0.5315
+ humans,4,1.5767
+ humor,3,1.3420
+ humorous,1,-0.8863
+ hundreds,1,3.1511
+ hunting,3,-0.2156
+ hurt,5,0.9065
+ husband,2,0.1703
+ hustle,3,0.1739
+ hy,1,-0.6304
+ hybrid,3,-0.8603
+ hydration,1,-1.2021
+ hydro,2,-0.5759
+ hygiene,1,-0.4679
+ hypo,1,-0.2766
+ hypothetical,3,-0.0191
+ i,2,0.1774
+ iOS,5,0.1976
+ iconic,1,0.5972
+ icons,1,0.3646
+ id,1,3.1785
+ idea,61,0.0072
+ ideal,11,0.8057
+ ideas,29,0.0359
+ identical,8,2.0808
+ identity,6,0.6511
+ if,357,-0.5273
+ ig,2,0.8030
+ ignore,108,1.7688
+ ignored,4,1.4348
+ ignoring,7,1.4806
+ illustrate,4,-0.1466
+ illustration,3,-0.1796
+ illustrations,3,-0.6453
+ im,1,0.0178
+ image,4,0.0163
+ images,13,-0.0043
+ imaginary,2,0.0722
+ imagination,4,-0.0014
+ imagine,3,0.1199
+ imagining,1,0.6311
+ immediate,17,0.4205
+ immediately,388,0.5562
+ immer,12,-0.3477
+ immersed,2,-1.2766
+ immersion,1,-0.1221
+ immersive,4,-0.3180
+ imp,2,0.3277
+ impact,55,-0.0953
+ impacted,1,-0.2192
+ impactful,6,0.0173
+ impacting,3,0.0805
+ impacts,3,-0.3343
+ impeccable,1,-0.9189
+ imperative,1,-0.3289
+ implement,3,-0.2780
+ implementations,1,-0.3225
+ implementing,5,0.1552
+ implications,2,0.5597
+ importance,8,-0.3146
+ important,655,-0.0012
+ importantly,1,0.1462
+ impose,2,0.5255
+ impossible,10,1.7320
+ impress,148,0.3037
+ impressed,35,0.0522
+ impression,20,0.0080
+ impressions,4,-0.0377
+ impressive,37,0.2182
+ improve,190,0.0634
+ improved,4,-0.3384
+ improvement,5,0.0055
+ improvements,4,-0.2941
+ improves,1,0.8589
+ improving,185,-0.2979
+ improvis,5,-0.0374
+ in,7530,-0.0389
+ inbound,1,0.0990
+ inc,1,2.0721
+ include,71,-0.1311
+ includes,15,-0.2922
+ including,48,-0.0783
+ inclusion,3,-0.0135
+ inclusive,1,-0.5975
+ income,114,-0.0582
+ inconvenient,1,0.3683
+ incorporate,11,-0.6324
+ incorporated,1,-0.4771
+ incorporates,2,-1.8540
+ incorporating,1,-0.0870
+ incorrect,1,1.1382
+ incorrectly,1,-0.2851
+ increase,58,0.1555
+ increased,2,1.5453
+ increases,6,0.2012
+ increasing,16,0.1894
+ increasingly,13,-1.2236
+ incredibly,2,0.9904
+ incub,3,-0.9808
+ indefinitely,3,2.8114
+ independence,3,0.0849
+ independent,4,0.2609
+ independently,18,-0.4200
+ index,1,-0.6213
+ indexing,1,0.0787
+ indicate,1,-0.7971
+ indicator,2,-0.5711
+ indicators,2,-0.3366
+ indices,1,0.0145
+ indirect,2,-1.4828
+ indirectly,16,-0.5346
+ indiscrim,1,1.4842
+ indispensable,2,0.0996
+ individual,19,0.2119
+ individuals,9,-0.6076
+ indoors,1,-0.2104
+ industrial,5,-0.4853
+ industries,86,-0.0449
+ industry,1064,0.0398
+ ineffective,10,0.4436
+ inevitable,2,1.6121
+ inevitably,2,-0.8351
+ inf,5,-0.2176
+ infl,1,0.6064
+ inflatable,1,-0.9498
+ influ,6,0.0715
+ influence,14,-0.0180
+ influenced,2,0.5511
+ influencers,14,0.4658
+ influences,2,-0.4698
+ influencing,3,1.1016
+ influential,12,0.3362
+ inform,14,-0.5501
+ informal,18,-0.4291
+ information,40,-0.1835
+ informational,1,-0.5710
+ informative,2,-0.0070
+ informed,3,0.0535
+ infra,3,-0.2085
+ infrastructure,38,-0.0822
+ ingredients,17,-0.3017
+ inherent,3,0.2607
+ inherently,9,0.1039
+ inhibit,1,-0.5279
+ initial,21,-0.3185
+ initially,16,-1.6167
+ initiative,9,-0.6293
+ initiatives,5,-0.5996
+ innate,13,0.4529
+ inner,1,-0.3129
+ innov,1,4.3025
+ innovate,2,-1.4076
+ innovation,21,0.0022
+ innovations,3,-0.5343
+ innovative,22,-0.4968
+ input,6,-0.2553
+ inputs,1,-2.6753
+ inquiries,3,-0.3330
+ ins,3,0.3505
+ inserting,1,0.3405
+ inside,3,0.0675
+ insider,4,0.1748
+ insiders,2,-0.0906
+ insight,14,-0.0947
+ insights,84,-0.1939
+ insist,10,0.9255
+ insisting,2,4.6145
+ inspections,1,-0.4992
+ inspiration,14,-0.3947
+ inspirational,2,-0.0712
+ inspire,7,-1.3441
+ inspired,9,-0.3492
+ install,12,0.1820
+ installation,5,-0.0949
+ installations,3,0.2235
+ installing,6,0.7868
+ instance,1,0.1025
+ instant,8,1.1162
+ instantaneous,1,0.9687
+ instantly,11,2.0007
+ instead,389,-0.1930
+ instinct,2,0.4137
+ instincts,8,0.0246
+ institution,1,0.3504
+ institutions,18,0.1034
+ instruct,1,-0.2549
+ instruction,2,1.0561
+ instructions,1,-0.2444
+ instructor,13,0.0690
+ instructors,1,-1.3370
+ instrument,4,0.0180
+ instrumental,1,0.0349
+ instruments,4,0.0002
+ insurance,29,0.2303
+ intact,3,-0.2373
+ intake,1,-0.1068
+ integr,1,-0.5250
+ integral,5,-0.7040
+ integrate,29,-0.4107
+ integrated,3,0.0197
+ integrates,2,-0.5938
+ integrating,10,0.1283
+ integration,9,-1.1449
+ integrity,1,0.1848
+ intellectual,1,0.3426
+ intelligence,19,0.1211
+ intens,2,0.4449
+ intense,3,-1.0078
+ intensive,1,-0.6556
+ intention,2,0.6458
+ intentions,1,0.7903
+ inter,2,-0.5204
+ interact,17,-0.3405
+ interacting,14,0.7129
+ interaction,32,-0.1452
+ interactions,40,0.0654
+ interactive,16,-1.0091
+ interacts,1,-1.2321
+ interchange,1,0.3251
+ interchangeable,12,1.1985
+ interest,89,-0.2236
+ interested,112,0.0764
+ interesting,16,-0.9316
+ interests,23,-0.2364
+ interface,13,0.0606
+ interfaces,37,-0.1710
+ interfere,1,1.5440
+ interior,21,0.4115
+ interiors,1,-0.7783
+ intermitt,1,-0.0279
+ intern,18,-0.4882
+ internal,6,-0.5414
+ internally,3,-0.5730
+ international,31,-0.0553
+ internationally,2,0.2727
+ internet,36,0.1369
+ internship,6,-0.0508
+ interpersonal,13,-0.3113
+ interpret,4,-1.2063
+ interpretation,4,-0.1191
+ interpretations,2,-0.3649
+ interpreting,3,-0.4912
+ interruption,1,-0.0957
+ interruptions,1,-0.3383
+ intersect,1,0.6211
+ intersects,1,-1.2968
+ intertwined,1,3.2166
+ intervention,3,-1.0395
+ interview,247,0.0610
+ interviewer,34,-0.1708
+ interviewing,10,-0.1944
+ interviews,701,-0.0100
+ into,1635,0.0043
+ intric,3,0.0183
+ intricate,11,0.0054
+ intrigue,5,-0.9806
+ intriguing,2,-1.0294
+ intro,1,-0.3634
+ introduce,25,-0.8395
+ introducing,6,-0.7213
+ introduction,5,0.1797
+ introductory,14,-0.9781
+ intrusive,1,0.0068
+ intuit,4,-0.1598
+ intuition,31,0.7494
+ intuitive,28,-0.2117
+ invaluable,6,-0.0744
+ invent,10,2.0682
+ inventions,1,0.0015
+ inventory,12,-0.8450
+ invest,39,0.4002
+ invested,1,-0.4344
+ investigative,2,-0.0425
+ investing,16,0.2242
+ investment,7,0.7180
+ investments,3,0.0995
+ investor,2,0.1680
+ investors,10,0.2292
+ invisible,1,1.4656
+ invitation,2,0.7012
+ invitations,6,-0.3092
+ invite,3,0.1899
+ invited,1,0.0472
+ invites,1,0.0161
+ inviting,1,-0.8532
+ involve,115,-0.1455
+ involved,21,-0.1631
+ involvement,6,-0.1101
+ involves,86,-0.3035
+ involving,11,-0.1156
+ irrelevant,55,0.9195
+ irrespective,2,0.9594
+ irrigation,2,-1.1189
+ is,3593,0.1793
+ island,1,0.4728
+ isn,284,0.0211
+ isol,1,2.5823
+ isolate,1,2.4036
+ isolated,3,0.3774
+ isolation,12,-0.0196
+ issue,6,-0.2088
+ issues,51,-0.0828
+ it,2843,-0.0959
+ item,2,-0.6885
+ items,4,-0.2714
+ its,60,-0.3042
+ itself,51,-0.0010
+ j,35,0.3613
+ jQuery,2,0.0797
+ jack,1,1.2292
+ jams,1,-0.1721
+ jar,1,-0.0091
+ jets,1,0.0390
+ job,1302,0.1135
+ jobs,700,0.1132
+ join,65,-0.2869
+ joining,56,-0.2183
+ jokes,3,0.8632
+ journalism,7,-0.2781
+ journalist,1,-0.0116
+ journals,8,-0.2262
+ journey,11,-0.4871
+ journeys,2,-0.5437
+ judge,1,-0.4365
+ judges,1,1.9989
+ juices,1,-0.0772
+ jump,18,0.6940
+ jumping,3,0.8169
+ juni,1,1.0655
+ junior,3,-0.9595
+ just,1460,1.1733
+ justice,1,-0.9514
+ justification,5,0.0108
+ justify,4,0.0576
+ kar,4,2.4975
+ keen,4,-0.6993
+ keep,131,-0.0047
+ keeping,59,0.5457
+ keeps,2,-0.0635
+ key,109,-0.4909
+ keyboard,1,-0.6096
+ keyword,8,-0.3485
+ keywords,19,-0.2109
+ kind,15,0.1566
+ kindergarten,1,0.1712
+ kinds,5,-0.4794
+ kit,1,-0.2382
+ kitchen,25,-0.0607
+ kitchens,2,-0.0857
+ kits,4,0.0213
+ knack,2,0.4396
+ knew,2,0.3027
+ knife,3,1.1110
+ knit,1,0.2273
+ knitting,27,1.0099
+ knocking,1,1.1916
+ know,217,0.1578
+ knowing,39,0.0019
+ knowledge,393,0.2273
+ knowledgeable,1,0.3641
+ known,48,-0.6419
+ knows,15,-0.0136
+ komb,1,-1.9084
+ l,1,-0.0886
+ lab,161,0.0083
+ label,4,-0.0601
+ labeled,4,-0.3997
+ labels,3,0.1414
+ labor,7,0.2105
+ laboratories,5,0.0356
+ laboratory,43,-0.5368
+ labs,17,0.0696
+ lack,27,0.3486
+ lacking,1,0.0867
+ lacks,1,1.3762
+ ladder,3,-0.0754
+ laid,3,1.5285
+ lam,1,-0.6590
+ land,37,0.7753
+ landed,1,0.0486
+ landing,6,0.1209
+ landmarks,3,-0.7049
+ landscape,16,-0.3039
+ landscapes,5,-0.4837
+ landscaping,10,-0.2548
+ language,163,-0.0337
+ languages,383,-0.0346
+ lap,1,-0.1020
+ laptop,7,-0.5764
+ large,107,0.2521
+ largely,30,-0.5711
+ larger,3,-0.8636
+ largest,3,-0.3109
+ last,35,0.3571
+ lasting,2,0.2251
+ lat,20,-0.5291
+ late,1,1.2114
+ later,16,-0.2425
+ lateral,1,-1.2465
+ latest,54,-0.1593
+ laugh,1,0.0185
+ launch,12,0.3828
+ launched,3,-0.1125
+ launching,6,0.5706
+ laundry,1,-0.0915
+ law,104,0.0587
+ laws,19,0.3100
+ lawsuits,1,1.7489
+ lawyer,8,-0.1896
+ lawyers,8,0.5265
+ lay,2,-3.1089
+ layout,4,0.3611
+ layouts,7,0.0286
+ laz,1,3.9474
+ lead,78,0.1068
+ leader,13,0.0659
+ leaders,19,0.2030
+ leadership,138,-0.0702
+ leading,13,0.4395
+ leads,13,-0.1042
+ league,2,-0.1304
+ leagues,1,-0.9403
+ leaks,3,-0.4765
+ lean,2,-0.5500
+ leap,2,0.7326
+ learn,560,0.0113
+ learned,48,-0.2746
+ learner,3,0.0046
+ learners,1,0.2789
+ learning,1231,0.0248
+ leasing,1,2.0354
+ least,12,-0.0891
+ leave,21,-0.0800
+ leaves,1,-0.2487
+ leaving,7,-0.4244
+ lect,1,1.4744
+ lecturer,1,0.0105
+ left,6,0.6171
+ leftover,1,-1.4999
+ legacy,3,-0.4038
+ legal,429,-0.0823
+ legally,1,-0.6841
+ legislation,1,-0.1598
+ legitimate,4,0.0774
+ leisure,4,0.9789
+ len,5,0.6870
+ lending,3,-0.5157
+ lengthy,10,0.7056
+ lens,1,-0.3213
+ less,97,-0.7157
+ lesser,2,0.2193
+ lesson,1,0.6626
+ lessons,2,-0.5138
+ let,25,-0.0684
+ letter,17,0.0116
+ letters,5,0.0308
+ letting,4,1.3995
+ level,146,-0.1904
+ levels,13,0.0543
+ lever,1,1.5309
+ leverage,34,-1.1634
+ leveraging,9,-1.4116
+ libr,26,-0.0486
+ librarian,71,-0.0094
+ libraries,39,-0.0292
+ library,100,-0.1567
+ licens,3,0.4132
+ license,39,0.0678
+ licensed,4,-0.0248
+ licenses,15,0.5982
+ licensing,12,0.2798
+ lie,2,1.4858
+ lies,1,-0.3940
+ life,30,-0.0093
+ lifestyle,11,0.0517
+ light,2,-0.1229
+ lighting,5,-0.1346
+ lights,1,-0.1632
+ like,1134,0.0152
+ likely,119,-1.5317
+ likes,7,0.1444
+ liking,1,-0.3957
+ limit,9,0.1312
+ limited,7,-1.2420
+ limiting,1,0.3701
+ line,13,0.2604
+ lines,9,0.1359
+ lingu,1,0.6059
+ linguistic,1,0.2837
+ link,4,-0.1940
+ linked,5,-0.3268
+ linking,2,-0.1910
+ liquids,1,0.4796
+ list,42,0.2808
+ listed,5,-0.0990
+ listen,1,1.3789
+ listeners,3,0.0220
+ listening,3,0.5521
+ listing,18,0.2378
+ listings,8,-0.2821
+ lists,8,-0.0661
+ lit,1,1.1657
+ literacy,4,0.1902
+ literary,6,-0.1896
+ literature,22,-0.0003
+ little,33,-0.6184
+ live,10,-0.3091
+ lives,1,0.2048
+ living,10,0.0835
+ load,1,-1.2061
+ loads,1,0.1882
+ loan,82,0.4057
+ loans,8,0.5243
+ local,473,-0.2598
+ locally,12,-0.3099
+ locals,4,-0.2492
+ location,30,-0.0922
+ locations,8,-0.2016
+ logic,13,-0.1242
+ logical,4,-2.2317
+ login,1,-0.1707
+ logistics,67,-0.1854
+ logo,11,0.1408
+ logos,13,0.3024
+ logs,1,0.0186
+ lonely,1,0.2465
+ long,212,0.1553
+ longer,29,0.0370
+ longevity,1,-0.5599
+ look,332,-0.8511
+ looking,109,-0.4840
+ looks,17,0.1269
+ looming,1,-2.1799
+ looph,1,0.1615
+ loose,1,-0.1812
+ loosely,1,-0.4757
+ lose,5,-0.1627
+ losing,14,0.2372
+ loss,3,-0.2042
+ lost,4,2.2874
+ lot,111,0.0812
+ lots,29,0.2127
+ lottery,4,0.1742
+ loud,2,2.9024
+ louder,2,2.3511
+ love,31,0.2764
+ loves,4,0.5037
+ low,16,0.2285
+ lower,27,0.0705
+ lowering,3,-0.2235
+ luck,18,0.9374
+ lucky,2,0.4330
+ lucrative,8,0.6172
+ lunch,2,0.9207
+ lunches,1,0.2072
+ luxury,11,0.9337
+ m,2,0.2505
+ machine,108,0.1673
+ machinery,27,0.0248
+ machines,18,0.0377
+ macros,4,1.2750
+ made,17,0.6838
+ magazine,1,-0.0620
+ magazines,31,0.1997
+ magic,3,1.0146
+ magical,1,-0.4953
+ magically,2,2.2947
+ mail,8,0.2010
+ mailed,1,0.4169
+ mailing,5,1.5745
+ main,124,0.0391
+ mainly,238,-0.0721
+ mainstream,1,-0.1997
+ maintain,175,-0.3717
+ maintained,3,-0.4298
+ maintaining,102,-0.5850
+ maintenance,8,0.3216
+ major,37,0.3814
+ majority,7,0.1355
+ majors,1,0.2245
+ make,658,0.3175
+ makes,19,0.2329
+ making,171,0.5613
+ malls,2,0.7243
+ malware,1,0.9314
+ manage,128,-0.1394
+ managed,8,-0.4893
+ management,903,-0.0127
+ manager,173,0.1317
+ managerial,21,0.0145
+ managers,67,0.0989
+ managing,148,-0.0829
+ mandated,1,-1.4491
+ mandatory,6,0.5975
+ manga,1,0.7189
+ manipulate,2,0.4689
+ manipulated,1,0.0448
+ manipulation,6,0.5442
+ manner,3,0.0073
+ manners,1,0.1140
+ manual,17,0.3816
+ manually,8,0.5444
+ manuals,13,0.1286
+ manufacturing,42,0.0087
+ many,354,-0.1595
+ map,1,0.1732
+ maps,1,-0.1174
+ marine,17,0.9439
+ mark,2,-0.2580
+ market,188,0.1170
+ marketers,5,-0.1895
+ marketing,479,-0.0020
+ marketplace,3,0.8500
+ markets,25,0.1496
+ marsh,1,0.0639
+ martial,2,2.6476
+ mass,33,1.1484
+ massage,4,0.2697
+ masse,1,0.0193
+ massive,6,1.9169
+ massively,2,6.4435
+ master,81,-0.0343
+ mastered,16,0.0532
+ mastering,271,0.0980
+ masterpiece,1,0.3233
+ mastery,3,1.6704
+ mat,1,2.4637
+ match,42,0.1604
+ matched,2,0.3401
+ matches,5,-0.4263
+ matching,4,0.1758
+ material,3,-0.2082
+ materials,29,-0.2012
+ math,23,0.0896
+ mathematical,8,0.2202
+ mathematics,14,-0.0259
+ matter,74,0.4567
+ matters,36,0.1571
+ maximize,5,-0.2701
+ maximizing,5,1.2966
+ maximum,5,0.8079
+ may,40,-1.7023
+ maybe,14,-1.1356
+ meal,4,-0.4320
+ meals,20,-0.0525
+ mean,7,0.8868
+ meaning,2,0.1928
+ meaningful,11,-0.3043
+ means,51,0.5745
+ meant,2,0.5203
+ measurable,1,-1.0199
+ measure,4,-0.2955
+ measured,1,0.0027
+ measurement,1,-0.1617
+ measurements,3,-0.2111
+ mechanic,1,-0.5583
+ mechanical,172,0.0493
+ mechanics,18,0.1605
+ mechanisms,1,-0.0851
+ med,4,-0.3497
+ media,661,0.0238
+ median,1,-2.8041
+ medical,183,-0.0683
+ medication,7,0.6289
+ medications,12,0.1049
+ medicinal,1,-0.5404
+ medicine,15,0.7887
+ medicines,4,0.1505
+ medieval,7,2.2564
+ meditation,9,-0.4082
+ mediums,2,-0.7210
+ meet,178,-0.3079
+ meeting,36,0.0631
+ meetings,50,0.0956
+ meets,1,0.2370
+ meetup,2,-0.0351
+ mem,1,0.1520
+ member,1,-0.1265
+ members,11,-0.0165
+ meme,1,0.4854
+ memes,24,0.9701
+ memor,195,0.6435
+ memorable,1,-0.5507
+ memory,2,0.9355
+ ment,2,0.2118
+ mental,7,-0.0086
+ mentally,1,-0.3452
+ mention,185,-0.0887
+ mentioned,3,0.4379
+ mentioning,387,0.0251
+ mentions,2,0.2076
+ mentor,49,-0.1632
+ mentoring,6,-0.1798
+ mentors,12,0.2172
+ menu,1,-1.7601
+ menus,2,0.1957
+ merch,1,-0.0163
+ merchandise,1,-0.4158
+ merely,2,0.5905
+ merge,2,-1.2712
+ merging,1,-1.6325
+ merit,2,-1.2466
+ message,14,0.1963
+ messages,14,0.3122
+ messaging,4,0.4089
+ met,1,0.0271
+ metal,1,-0.9349
+ metals,1,-0.0890
+ metaph,1,-1.1662
+ metaphor,2,-0.2224
+ meteor,7,0.7061
+ meters,1,0.2705
+ method,18,-0.1886
+ methodologies,40,-0.0913
+ methodology,3,-0.0856
+ methods,60,-0.0315
+ metric,2,-0.3355
+ metrics,8,-0.4295
+ mic,6,0.5704
+ micro,2,0.5997
+ microbi,1,-0.5501
+ microphone,1,-0.6494
+ microwave,2,0.8002
+ mid,2,0.4106
+ might,463,-1.7120
+ migrations,1,0.6123
+ millions,1,4.1570
+ mim,1,0.3662
+ mime,1,0.8128
+ mimic,6,0.2178
+ mind,32,0.1410
+ mindful,2,-1.0227
+ mindfulness,8,-0.2175
+ minds,5,0.7040
+ mindset,10,-0.0997
+ mines,1,2.3034
+ mini,4,-1.0373
+ miniature,1,-0.1739
+ minim,1,-2.4412
+ minimal,11,-0.0888
+ minimize,4,-0.0178
+ minimized,1,-0.9860
+ minimum,2,0.5430
+ mining,7,0.4013
+ minor,6,0.3027
+ minute,2,0.5241
+ mirror,1,0.0395
+ mirrors,1,0.2444
+ mis,2,-0.3507
+ misinformation,2,0.0355
+ misleading,2,1.0440
+ mismatch,1,1.8006
+ miss,2,0.1181
+ missed,1,-0.0669
+ missing,5,0.2278
+ mission,12,0.2513
+ mistaken,1,0.5980
+ mistakes,4,0.1203
+ mix,8,-0.0628
+ mixed,1,0.9935
+ mixing,4,0.2261
+ mobile,152,-0.0702
+ mobility,1,0.0150
+ mock,8,-0.3681
+ mod,1,-0.2060
+ model,12,-0.6319
+ modeling,55,-0.0238
+ models,47,-0.0878
+ modem,1,-0.1223
+ modern,97,0.2975
+ modification,3,0.0408
+ modifications,1,0.0168
+ modified,1,0.0402
+ modify,2,1.5740
+ modifying,2,1.2419
+ mods,2,0.0729
+ modules,1,1.5704
+ molecular,7,-1.1411
+ moment,2,0.1020
+ moments,1,-0.6474
+ money,40,0.2240
+ monitor,2,-0.6246
+ monitoring,1,0.8290
+ month,125,-0.1124
+ monthly,1,-0.0209
+ months,326,0.0018
+ morale,2,0.8164
+ more,756,-0.1412
+ mortgage,1,0.1417
+ most,1044,-0.3404
+ mostly,348,-0.0431
+ motion,1,0.0062
+ motivate,1,-1.0769
+ motivation,4,-1.4084
+ motivational,14,-0.0706
+ motivations,1,0.3335
+ motorcycle,1,0.8076
+ mountain,1,1.8559
+ mouth,21,0.0162
+ move,286,0.0184
+ moved,2,-0.5627
+ movement,1,0.2836
+ movements,2,-0.3485
+ moves,1,0.0020
+ movie,3,0.6174
+ movies,36,0.6010
+ moving,88,0.1828
+ much,522,-0.3326
+ mult,1,0.1204
+ multi,2,-0.1662
+ multid,1,-0.7321
+ multimedia,5,-0.4685
+ multinational,4,0.5133
+ multiplayer,5,-0.0852
+ multiple,19,0.1471
+ multiplication,1,2.6438
+ multit,14,0.0340
+ mundane,1,1.8022
+ mur,1,1.0154
+ mural,1,-0.3467
+ museum,5,-0.5040
+ museums,4,-0.4654
+ music,23,0.2977
+ musical,6,0.0473
+ musicians,2,0.1812
+ must,7,0.5758
+ myst,2,0.4866
+ myster,1,1.3445
+ mysteries,1,-0.2108
+ mysterious,6,-0.0826
+ mystery,5,0.3833
+ mystical,1,1.0648
+ mythology,1,1.4269
+ name,17,0.0805
+ named,1,-1.0580
+ names,18,0.0157
+ nap,1,0.0994
+ narrative,12,-0.4917
+ narratives,5,-0.5507
+ narrow,1,-0.3852
+ national,6,0.2888
+ nationwide,1,0.0624
+ natural,36,-0.2371
+ naturally,256,-0.0230
+ nature,17,-0.1629
+ navigate,1,-0.6105
+ navigating,1,-0.3815
+ near,2,-1.0423
+ nearby,1,-1.5705
+ nearly,2,0.0371
+ necessarily,6,-3.2057
+ necessary,655,0.0362
+ necessity,1,-0.1026
+ need,2601,0.0542
+ needed,233,-0.1311
+ needing,121,-0.3684
+ needs,46,-0.1276
+ negative,19,-0.3069
+ negatively,12,-0.2412
+ neglect,2,0.9606
+ negligible,1,2.3793
+ negot,1,-2.5632
+ negotiate,42,-0.2658
+ negotiated,1,0.4950
+ negotiating,22,-0.0006
+ negotiation,58,-0.1039
+ negotiations,16,0.0391
+ neighborhood,3,1.9917
+ neighborhoods,3,-0.1757
+ neighbors,3,-0.2677
+ neither,1,2.3674
+ neon,1,3.1160
+ nerves,1,0.1086
+ net,1,0.0183
+ network,496,0.0578
+ networking,1205,0.0106
+ networks,70,-0.0420
+ neu,1,-0.6836
+ neural,6,-0.2199
+ neuro,1,1.6646
+ neuroscience,1,0.0296
+ neutrality,1,-0.6913
+ never,45,0.8076
+ new,605,-0.0856
+ newcomers,10,-0.0727
+ newer,5,-0.2954
+ newest,1,0.7680
+ news,15,-0.2601
+ newsletter,2,0.1676
+ newsletters,1,-1.0886
+ newspaper,8,-0.0829
+ newspapers,3,0.0305
+ next,104,0.2222
+ nice,8,0.1479
+ nicer,1,-0.4949
+ niche,25,-0.2107
+ night,7,0.7088
+ nightlife,1,3.4029
+ nights,5,0.1373
+ nine,2,-0.6843
+ ninja,1,-0.1535
+ no,1148,0.1913
+ nobody,3,1.8670
+ noise,2,0.2873
+ nom,7,0.0173
+ non,60,0.1093
+ nonexistent,1,1.7252
+ nonprofit,17,0.0208
+ nonprofits,3,-0.4442
+ normal,2,-0.0774
+ normally,1,0.6359
+ norms,2,-0.0365
+ not,1314,-0.2819
+ notable,3,0.1242
+ notes,8,-0.0060
+ nothing,44,0.8994
+ notice,111,0.1177
+ noticeable,1,-0.2450
+ noticed,29,-0.2308
+ notices,4,-0.3787
+ noticing,1,0.5416
+ notifications,3,0.0991
+ nov,1,0.6876
+ novel,8,0.2581
+ novelist,3,0.2239
+ novels,30,0.5894
+ now,66,-0.0353
+ nowadays,10,-0.3520
+ nuances,6,-0.1880
+ nuclear,5,4.3416
+ number,30,0.2957
+ numbers,36,-0.2904
+ numerical,5,-0.0355
+ numerous,3,1.5241
+ nurse,26,0.1354
+ nurses,14,0.2384
+ nursing,115,-0.0164
+ nutrition,197,-0.0934
+ nutritional,21,-0.0039
+ o,1,0.9465
+ objectives,1,0.4608
+ obligations,1,0.6359
+ obscure,1,-0.3422
+ observation,2,-0.2426
+ observe,3,-0.4902
+ observer,1,-0.5057
+ observing,6,-1.1034
+ obsolete,21,1.0685
+ obstacle,1,-2.9592
+ obstacles,1,-0.4150
+ obtain,20,-0.4302
+ obtained,4,0.0893
+ obtaining,58,-0.3085
+ obviously,1,0.2000
+ occasionally,13,0.0548
+ occur,1,0.4820
+ occurred,1,1.0526
+ occurrence,1,-0.3973
+ occurrences,1,2.3384
+ occurs,1,-0.1530
+ ocean,3,0.2890
+ of,2339,0.0360
+ off,55,0.0847
+ offer,201,-0.0144
+ offered,17,0.2464
+ offering,61,0.1103
+ offerings,3,-0.2176
+ offers,79,0.1393
+ office,50,0.0312
+ officer,61,0.0047
+ officers,7,0.0653
+ offices,19,0.0038
+ official,14,-0.3801
+ officially,2,1.5235
+ officials,2,1.2739
+ offline,8,0.0509
+ often,239,-1.3988
+ oil,10,0.4010
+ oils,1,0.0708
+ okay,1,1.1010
+ old,31,0.0790
+ older,13,0.3260
+ omit,7,0.4727
+ on,5287,-0.1189
+ once,128,-0.2709
+ one,110,0.0339
+ ones,21,-0.0985
+ ongoing,2,-0.5745
+ online,817,-0.2311
+ only,703,1.4241
+ onto,2,0.6873
+ open,52,-0.0618
+ opening,18,0.6360
+ openings,26,-0.3730
+ opens,2,-0.3180
+ operate,26,0.0269
+ operates,5,-0.1611
+ operating,15,0.5074
+ operation,5,-0.0856
+ operational,3,-0.1680
+ operations,172,-0.0989
+ operator,1,-0.2441
+ opinions,14,0.3429
+ opportun,1,-0.2674
+ opportunities,266,-0.1735
+ opportunity,5,-0.7374
+ opposed,1,0.5667
+ opt,3,-0.7834
+ optimization,11,-0.0401
+ optimize,8,-0.6850
+ optimizing,6,-0.0729
+ option,21,-0.4353
+ optional,15,0.2789
+ options,9,-0.0895
+ or,3385,-0.2075
+ orchest,3,-0.0451
+ order,17,0.4393
+ orders,3,-0.0698
+ organ,4,-0.7916
+ organic,13,-0.0214
+ organisms,1,0.1891
+ organization,14,-0.8057
+ organizational,14,-0.8421
+ organizations,37,0.0210
+ organize,11,-0.6249
+ organized,8,-0.5799
+ organizing,52,-0.4324
+ orig,7,0.1644
+ original,5,-0.4677
+ originate,1,-1.3663
+ originated,1,-0.5378
+ origins,1,-0.0479
+ orn,1,0.8680
+ os,2,3.7286
+ other,152,-0.1480
+ others,54,0.1828
+ otherwise,2,0.3448
+ out,492,0.0009
+ outcome,1,-0.2327
+ outcomes,4,0.2772
+ outdated,68,0.6603
+ outdoor,4,0.0254
+ outdoors,2,-0.5224
+ outfit,3,-0.2906
+ outfits,3,0.3750
+ outlet,4,-0.0458
+ outlook,1,-0.5120
+ output,3,-0.1465
+ outputs,2,-0.5088
+ outreach,7,-0.2872
+ outs,3,0.2328
+ outside,32,0.0421
+ outweigh,3,-0.2676
+ over,200,0.2827
+ overall,5,-0.1092
+ overcome,3,0.3429
+ overdue,1,1.3036
+ overhaul,2,-3.1458
+ overhe,2,0.0930
+ overlap,13,-0.5502
+ overlapping,2,-0.6244
+ overlaps,2,-0.0602
+ overload,1,-0.0914
+ overlook,13,0.5262
+ overlooked,2,-0.1875
+ overlooking,1,0.1556
+ overly,3,-0.2445
+ overnight,5,1.9575
+ overrides,1,0.6372
+ overs,2,-1.1519
+ overseas,1,0.0873
+ oversee,1,-1.9498
+ overseeing,1,1.0081
+ overshadow,2,0.6111
+ oversight,3,0.7175
+ overwhelm,3,-0.0195
+ overwhelmed,3,-0.3647
+ overwhelming,4,-0.6685
+ owe,1,-4.1077
+ own,145,0.0310
+ owner,1,0.4177
+ owners,1,0.5803
+ owning,3,1.1325
+ p,1,-0.6083
+ pa,1,-0.2163
+ pace,3,-0.0983
+ pacing,1,-0.9316
+ pack,3,0.4002
+ package,5,-0.1625
+ packages,4,0.3306
+ packaging,3,-0.0912
+ packing,2,0.4528
+ page,14,0.0901
+ pages,17,0.0878
+ paid,14,0.1288
+ paint,5,1.9885
+ painting,37,0.7030
+ paintings,4,0.3281
+ paints,1,-0.1028
+ pal,1,0.0078
+ panel,6,-0.2604
+ panels,6,0.0091
+ paper,21,-0.0236
+ papers,14,-0.0278
+ paperwork,8,-0.1499
+ par,111,-0.0810
+ park,1,0.7019
+ parked,1,-0.8523
+ parking,1,2.0257
+ parks,15,0.5586
+ parody,1,-1.0695
+ part,82,-0.2394
+ participant,1,0.1670
+ participants,1,-1.3435
+ participate,13,-0.2109
+ participating,13,-0.2976
+ participation,1,-0.1395
+ particle,1,0.5390
+ particular,23,-0.2213
+ particularly,19,-0.6659
+ parties,20,1.1891
+ partner,3,0.2698
+ partnering,1,0.3442
+ partners,1,-0.1343
+ partnerships,6,0.0768
+ parts,8,0.0633
+ party,8,1.2355
+ pass,6,-0.8719
+ passing,8,0.6647
+ passion,44,-0.5888
+ passionate,8,-0.6599
+ passive,1,-0.0346
+ password,1,0.0852
+ past,186,0.0515
+ paste,1,0.0196
+ pastry,6,-0.1419
+ patents,1,0.2571
+ path,20,-0.1782
+ paths,6,-0.1269
+ pathway,1,-0.4348
+ pathways,2,-0.0059
+ patience,5,-1.4560
+ patient,24,-0.2514
+ patients,6,-0.1531
+ patrons,4,-0.1031
+ pattern,2,-0.8283
+ patterns,28,-0.0930
+ pause,4,-0.4085
+ pay,250,0.0758
+ paycheck,2,1.3708
+ paying,14,0.6922
+ payment,1,-0.0970
+ payroll,1,1.1623
+ pays,20,0.3413
+ peak,2,0.5609
+ ped,1,-0.0390
+ peers,5,0.2142
+ pen,3,-0.4308
+ pencil,1,-0.3101
+ pencils,3,-0.2822
+ people,421,-0.0215
+ peppers,1,-0.0394
+ perceived,3,-0.9876
+ perceptions,2,-0.7757
+ perfect,65,0.4190
+ perfected,1,0.3346
+ perfection,1,1.1185
+ perfectly,23,1.1001
+ perform,12,0.3621
+ performance,17,-0.1850
+ performances,1,-0.2819
+ performed,1,-0.6348
+ performing,2,-0.1262
+ performs,1,-0.2541
+ perhaps,17,-1.0306
+ period,17,-0.1485
+ periodic,4,-0.0896
+ periods,3,-0.0907
+ perks,1,-0.4435
+ permission,3,-0.8332
+ permits,2,1.0278
+ persistence,1,-0.4236
+ person,56,-0.0064
+ persona,1,0.5557
+ personal,239,-0.1351
+ personalities,1,0.3059
+ personality,18,0.3469
+ personalized,4,-0.2182
+ personally,9,-0.1139
+ personnel,2,0.0691
+ perspective,36,-0.2969
+ perspectives,18,-0.4658
+ persuasion,1,-0.5617
+ persuasive,9,-0.0793
+ pesticide,1,2.3132
+ pet,6,0.2689
+ petroleum,3,1.0914
+ pets,1,-0.0288
+ pharmac,23,-0.0380
+ pharmaceutical,108,0.0002
+ pharmacies,6,-0.0002
+ pharmacist,67,0.0701
+ pharmacy,120,-0.1281
+ phase,1,0.0153
+ philosophers,1,-0.1186
+ philosophy,6,0.8274
+ phone,22,0.2557
+ phones,6,0.0513
+ photo,5,0.2735
+ photographer,5,-0.0997
+ photographers,2,-0.3354
+ photographs,1,1.2325
+ photography,17,0.0103
+ photos,16,-0.0506
+ phrases,2,-0.1997
+ physical,71,0.0525
+ physically,6,-0.1842
+ physics,34,0.1526
+ piano,2,-0.6196
+ pick,41,-0.0059
+ picked,11,0.0697
+ picking,3,-0.5490
+ picnic,2,-0.2979
+ picture,3,-0.0061
+ pictures,18,0.3108
+ pie,2,0.2138
+ piece,3,-0.4199
+ pieces,7,-0.5794
+ pigeon,1,-0.2860
+ pil,1,0.0423
+ pill,2,2.5169
+ pillows,1,-0.6640
+ pills,1,0.0083
+ pilot,7,0.0204
+ pilots,1,-0.2192
+ pin,1,1.5521
+ pinnacle,2,1.0336
+ pioneering,1,0.8942
+ pip,1,0.2673
+ pipe,3,0.7673
+ pipeline,2,-0.6978
+ pipelines,4,-0.1211
+ pipes,7,0.2683
+ pir,1,3.7798
+ pirate,3,0.6954
+ pitch,7,-0.5143
+ pitches,2,-0.1897
+ pitching,1,1.0143
+ pitfalls,1,0.9146
+ pivot,16,-1.0291
+ pivotal,2,-0.4567
+ pizza,1,5.1351
+ pizzas,1,0.1073
+ pl,1,-0.5094
+ place,41,0.0378
+ placement,1,-1.0304
+ placements,1,-0.0749
+ places,29,-0.3064
+ placing,1,0.5566
+ plain,2,0.9485
+ plan,88,-0.0302
+ plane,2,-0.3663
+ planes,2,0.5004
+ planet,1,0.1652
+ planets,1,0.9974
+ planned,3,0.1191
+ planner,14,0.0194
+ planners,12,-0.0745
+ planning,224,-0.0529
+ plans,23,-0.0611
+ plant,15,-0.0505
+ plantation,1,-0.2759
+ planting,6,0.6106
+ plants,12,-0.2107
+ plastic,2,0.3862
+ platform,39,-0.0439
+ platforms,269,-0.3955
+ play,34,-0.1912
+ played,1,0.0411
+ player,3,0.1529
+ players,6,0.0702
+ playing,26,0.8186
+ plays,2,-0.5703
+ pleasing,1,0.0489
+ plentiful,2,-0.3170
+ plenty,25,-0.3149
+ plot,2,-0.3092
+ plots,1,-3.2383
+ plotting,1,2.5989
+ plugins,1,-1.1302
+ plum,17,0.3199
+ plumber,27,0.0375
+ plumbing,165,0.0608
+ plus,3,0.1589
+ plut,1,1.4759
+ po,1,-0.1218
+ pocket,1,0.2635
+ podcast,14,0.0267
+ podcasts,2,-0.0737
+ poems,3,-0.1446
+ poetic,1,-0.0902
+ poetry,16,0.6998
+ point,31,0.5489
+ pointless,1,4.5263
+ points,1,0.0180
+ policies,15,0.3564
+ policy,20,0.1577
+ policymakers,1,0.2501
+ polished,1,-0.5553
+ polishing,2,-0.3813
+ politely,1,-0.9260
+ political,2,-0.4260
+ politics,4,0.0955
+ pollutants,1,-0.2560
+ poly,1,-2.0300
+ polyester,1,-0.2955
+ pools,1,0.0121
+ poorly,3,0.2832
+ pop,1,0.0581
+ pops,2,-0.3134
+ popular,147,-0.2130
+ popularity,4,0.7142
+ port,1,-1.1845
+ portal,2,-0.0657
+ portals,21,-0.1306
+ portfolio,595,-0.0817
+ portfolios,21,-0.1660
+ portion,1,-0.1613
+ portraits,2,-0.3615
+ ports,1,0.1977
+ pose,1,-1.3563
+ position,249,-0.0466
+ positions,370,-0.1250
+ positive,1,1.4329
+ positively,1,0.1504
+ possess,1,0.3599
+ possible,336,0.0127
+ possibly,11,-1.8167
+ post,52,0.2105
+ postal,1,-0.1336
+ posted,7,-0.4310
+ posters,10,-0.0449
+ posting,75,0.5261
+ postings,21,-0.2025
+ postpone,1,0.1312
+ posts,33,0.2654
+ pot,3,1.0104
+ potential,286,-0.1696
+ pottery,18,0.4623
+ pour,1,0.3105
+ pouring,1,1.1095
+ power,9,0.4130
+ powerful,5,-0.9941
+ pr,1,0.8257
+ practical,113,-0.4053
+ practically,4,1.3801
+ practice,128,-0.4388
+ practices,79,-0.0716
+ practicing,74,-0.3347
+ praise,1,-0.2674
+ praising,1,0.3889
+ pre,4,-0.3802
+ precise,2,-0.4254
+ precisely,1,2.2939
+ precision,14,-0.6158
+ predict,18,0.6661
+ predicted,1,0.2254
+ predicting,4,0.6353
+ predictions,1,-0.9908
+ predicts,2,0.3020
+ predominantly,6,-0.4053
+ prefer,58,0.0183
+ preferences,11,-0.2015
+ preferred,5,0.5838
+ prefers,2,0.2226
+ premium,2,-0.0398
+ prep,5,-0.3454
+ prepar,1,-1.5616
+ preparation,218,0.0474
+ preparations,9,0.0947
+ prepare,215,-0.1404
+ prepared,21,-0.1803
+ prepares,3,0.1374
+ preparing,30,-0.3114
+ prerequisite,1,-0.3908
+ prerequisites,3,0.1682
+ prescribe,2,1.8898
+ prescription,2,2.3435
+ prescriptions,6,1.1056
+ presence,88,-0.0728
+ present,15,-0.3763
+ presentation,29,-0.1556
+ presentations,43,-0.2632
+ presented,2,-0.1612
+ presenting,14,-0.9031
+ preservation,1,0.0182
+ press,5,0.4399
+ pressed,1,-0.3180
+ pressing,1,1.2248
+ pressure,8,0.0421
+ prestige,2,1.2955
+ prestigious,5,0.4598
+ pretend,32,2.5293
+ pretending,2,-1.2858
+ pretty,23,0.2491
+ prevalent,1,0.1165
+ prevent,10,0.0913
+ prevented,1,0.6558
+ prevents,2,0.6130
+ previous,239,-0.1087
+ previously,1,1.3639
+ price,3,0.1150
+ prices,12,0.4263
+ pricing,3,-0.0335
+ primarily,352,-0.3900
+ primary,142,-0.1317
+ prime,1,0.4334
+ principal,2,0.0400
+ principles,81,-0.2263
+ print,23,0.5609
+ printed,11,0.4021
+ printer,2,0.8307
+ printers,2,1.1038
+ printing,5,0.5297
+ prior,114,-0.2212
+ priorit,3,-0.9915
+ priorities,1,-0.6687
+ prioritize,64,-0.1136
+ priority,13,-0.0906
+ privacy,3,0.5338
+ private,13,0.4632
+ pro,3,-0.0284
+ proactive,8,0.0457
+ probably,90,-1.7979
+ problem,35,-0.6515
+ problems,17,0.2116
+ procedure,1,-0.8717
+ procedures,15,-0.0408
+ proceed,1,0.4042
+ process,36,-0.3474
+ processes,56,-0.3429
+ processing,12,-0.0282
+ processor,1,-0.0316
+ processors,1,0.0939
+ procurement,2,-0.7082
+ produce,8,0.0647
+ producer,2,-0.4794
+ producers,2,-0.5218
+ produces,1,-0.0586
+ producing,5,0.2246
+ product,219,-0.0225
+ production,36,-0.2415
+ productions,2,0.0304
+ productive,8,0.2057
+ productivity,22,0.0517
+ products,74,-0.0712
+ profession,19,0.1137
+ professional,362,0.0004
+ professionalism,1,0.2661
+ professionally,7,0.0597
+ professionals,222,-0.1045
+ professions,16,-0.1400
+ professor,1,0.0999
+ proficiency,35,-0.0439
+ proficient,62,-0.5182
+ profile,69,-0.1441
+ profiles,25,-0.2265
+ profitable,3,0.0448
+ profits,5,0.6766
+ program,61,-0.0352
+ programmed,2,-1.6878
+ programmer,3,-0.1499
+ programmers,3,-0.1007
+ programming,508,-0.0807
+ programs,89,-0.1982
+ progress,3,-0.9061
+ progression,10,-0.2797
+ progressively,1,-1.5793
+ prohibits,1,0.1673
+ project,437,-0.1414
+ projection,1,0.9558
+ projections,1,-0.1630
+ projects,460,-0.2951
+ prolonged,2,0.7990
+ prominent,2,-1.0955
+ prominently,2,0.4925
+ promise,1,0.0850
+ promising,1,0.7341
+ promote,18,-0.0528
+ promoted,1,0.2368
+ promotes,1,-0.0153
+ promoting,10,0.7651
+ promotion,7,0.1650
+ promotional,5,-0.3561
+ promotions,6,1.1745
+ proof,3,0.7662
+ propel,1,0.2870
+ proper,3,-0.6232
+ properly,1,0.3939
+ properties,4,-0.4239
+ property,8,-0.5845
+ proposals,3,0.0364
+ proposition,1,0.0058
+ proprietary,3,0.6250
+ prospective,4,0.2440
+ prospects,28,0.0021
+ prot,2,-0.5450
+ protect,3,0.0908
+ protecting,1,0.5086
+ protection,3,-0.5131
+ protest,1,2.7894
+ protocols,9,-0.2985
+ prototype,4,-0.5998
+ prototypes,2,-0.4643
+ prove,19,0.3784
+ proven,2,-0.7491
+ proves,1,1.2689
+ provide,231,-0.2834
+ provided,4,-0.3435
+ provider,3,-0.0996
+ providers,3,0.1976
+ provides,15,-0.3053
+ providing,15,-0.0800
+ proving,2,-0.0992
+ prowess,10,0.5534
+ proximity,3,-0.6623
+ psychiat,1,0.5076
+ psychiatrist,1,1.2063
+ psychological,25,-0.1388
+ psychologist,30,0.1109
+ psychologists,5,0.5191
+ psychology,186,0.0350
+ pub,4,1.0080
+ public,184,0.0287
+ publications,2,-0.4607
+ publicity,1,0.1746
+ publicly,5,-0.1658
+ publish,4,-0.1753
+ published,3,-0.5682
+ publishers,3,0.3357
+ publishing,6,0.2564
+ pubs,9,1.1264
+ purchase,17,0.4975
+ purchasing,13,0.0553
+ pure,2,-0.7186
+ purely,45,0.6017
+ purpose,7,0.1990
+ purposes,9,0.1739
+ pursue,41,-0.2249
+ pursued,1,-0.2313
+ pursuing,31,-0.3928
+ push,6,0.2725
+ pushing,1,0.0895
+ put,15,0.5209
+ putting,8,0.5256
+ puzzles,1,0.4848
+ py,2,-1.3177
+ qualification,22,0.3591
+ qualifications,188,0.0247
+ qualified,22,0.4209
+ qualifies,14,0.3484
+ qualify,75,0.2427
+ qualitative,1,-0.2798
+ qualities,2,0.5978
+ quality,122,-0.0333
+ quantify,1,-1.3498
+ quantities,1,-0.7351
+ quantity,19,0.2445
+ quantum,38,1.1379
+ queries,5,0.0224
+ question,8,-0.2597
+ questioned,4,0.1439
+ questions,69,0.0435
+ quests,1,0.3816
+ quick,39,0.3241
+ quicker,1,0.0380
+ quickest,12,-0.2555
+ quickly,146,0.1839
+ quiet,3,0.7717
+ quit,122,0.9503
+ quite,39,-2.0997
+ quitting,15,1.6273
+ quiz,3,-0.2302
+ quizzes,6,0.9784
+ quote,1,2.2719
+ quotes,11,0.0934
+ r,1,0.8463
+ racing,1,3.1325
+ rad,1,-0.1038
+ radar,1,-0.2492
+ radio,4,0.2139
+ raids,1,0.7208
+ rain,2,-0.3353
+ raise,97,-0.7988
+ raising,1,-0.1709
+ ran,1,1.8365
+ random,181,1.2224
+ randomly,100,1.4063
+ range,11,-0.1540
+ ranges,1,-0.0956
+ rank,4,-0.3732
+ ranking,4,0.1154
+ rankings,10,0.0128
+ ranks,2,0.0620
+ rapid,2,0.7834
+ rapidly,7,-0.9441
+ rare,6,-0.1641
+ rarely,56,-0.0434
+ rate,7,0.0896
+ rates,20,-0.2255
+ rather,164,-0.4876
+ ratings,1,0.1525
+ rationale,1,0.4074
+ raw,1,0.0236
+ re,46,-0.2168
+ reach,69,-0.4756
+ reaches,2,0.0044
+ reaching,24,-0.5540
+ react,3,-0.4369
+ reactions,1,0.0855
+ reactor,3,-0.0059
+ read,87,0.1130
+ reader,1,-0.0483
+ readers,1,-0.7114
+ readily,2,1.6891
+ readiness,6,0.4666
+ reading,163,-0.2044
+ reads,1,-0.2658
+ ready,56,-0.1523
+ real,180,0.1083
+ realistic,7,-0.2072
+ realities,1,1.7552
+ reality,46,0.3755
+ realized,1,-2.0713
+ really,493,-0.1398
+ realm,4,0.0210
+ reason,7,-0.0484
+ reasons,12,-0.4790
+ rebuild,9,-0.1266
+ rebuilding,3,-0.2686
+ rec,6,0.4624
+ recalling,1,1.2954
+ receive,6,0.2044
+ received,1,-0.0213
+ receiving,1,0.1813
+ recent,19,-0.5584
+ receptive,1,-0.7650
+ recharge,1,-2.7176
+ recipe,5,-0.1827
+ recipes,43,-0.1285
+ recognition,4,0.1965
+ recognize,24,-0.5059
+ recognized,43,0.1112
+ recognizing,1,0.0937
+ recommend,49,0.0950
+ recommendations,2,-0.1745
+ recommended,17,-0.1939
+ recommending,2,0.3311
+ reconnect,13,-0.3421
+ record,4,-0.2218
+ recording,4,-0.0708
+ records,7,-0.1761
+ recreate,3,0.3694
+ recruiters,26,0.3279
+ recruitment,2,-1.2060
+ recycled,4,-3.2672
+ recycling,1,-2.2433
+ red,35,0.5303
+ rede,1,2.4672
+ redefine,1,0.2469
+ redesign,9,0.2607
+ redirect,7,-1.6603
+ reduce,7,-0.0546
+ reduces,2,-0.3656
+ reducing,11,0.5361
+ reduction,6,-0.1919
+ redundant,4,0.1822
+ reel,2,-0.0111
+ ref,1,-1.3076
+ refer,1,-0.1621
+ refere,1,2.9091
+ reference,1,-0.1323
+ references,9,-0.3852
+ referrals,5,-0.6213
+ referring,1,1.7244
+ refine,6,-1.0122
+ refined,1,0.2429
+ refining,4,-1.1259
+ reflect,18,-0.1469
+ reflects,3,-1.4369
+ refrain,3,-0.5010
+ refresh,15,-0.7066
+ refreshed,2,-0.6392
+ refreshing,1,-3.4633
+ refuse,3,2.6864
+ reg,1,-0.3553
+ regain,2,0.4196
+ regard,9,0.7642
+ regarded,15,-0.1017
+ regarding,3,-0.4117
+ regardless,171,0.4702
+ region,5,-0.2867
+ regions,3,-0.1686
+ register,2,-2.0672
+ registered,2,-1.3700
+ registration,3,0.3701
+ registrations,2,-0.1241
+ regular,15,0.0833
+ regularly,25,-0.3854
+ regulation,1,0.8370
+ regulations,37,0.3485
+ rehabilitation,1,-0.4455
+ rehe,5,-0.5221
+ rein,5,-0.5837
+ reint,8,-0.3031
+ rel,4,-0.0868
+ relate,22,-0.5788
+ related,202,-0.3012
+ relates,11,-0.4192
+ relating,1,0.1503
+ relation,2,0.0411
+ relations,91,0.0167
+ relationship,9,0.0864
+ relationships,16,0.1185
+ relatively,1,-2.4282
+ relax,15,-0.3422
+ relaxation,6,-1.3281
+ relaxed,12,0.2660
+ relaxing,3,-0.3342
+ released,1,1.8462
+ releases,6,0.1997
+ relevance,34,0.2525
+ relevant,331,0.0572
+ reliability,3,0.3433
+ reliable,10,-0.6383
+ reliant,5,-0.2319
+ relies,36,-0.0268
+ reloc,16,-0.2125
+ relocate,4,0.0624
+ relocation,6,-0.3018
+ rely,293,0.2052
+ relying,29,-0.0977
+ remain,16,-0.4412
+ remainder,1,0.6293
+ remained,1,0.1037
+ remaining,4,0.5184
+ remains,9,-0.1071
+ remedy,1,0.3909
+ remember,22,-0.2423
+ reminding,1,-1.5761
+ remote,73,-0.0755
+ remotely,16,-0.2020
+ remove,9,0.3756
+ removes,1,-0.8350
+ removing,3,-0.1425
+ rename,1,2.3504
+ renaming,2,0.8561
+ rendering,2,-0.4623
+ renegot,1,0.1288
+ renewable,82,0.0329
+ renewables,1,0.2438
+ renovation,1,0.0361
+ renovations,2,0.1818
+ renowned,3,1.0629
+ rent,3,0.2641
+ rep,4,-0.1367
+ repair,37,0.2821
+ repaired,1,-0.1301
+ repairing,2,0.7516
+ repairs,7,-0.0630
+ repeat,1,3.7187
+ repeatedly,2,-0.3099
+ repetitive,1,0.2938
+ replace,15,1.8912
+ replaced,3,-0.0183
+ replaces,1,0.4694
+ replacing,3,4.0982
+ replica,1,-2.1360
+ replicate,4,0.3706
+ reply,1,1.1023
+ report,2,0.3634
+ reportedly,1,-1.8798
+ reporting,2,-0.3563
+ reports,29,-0.2734
+ repositories,1,0.0215
+ represent,5,0.2608
+ representation,4,-0.2705
+ representations,2,-0.7868
+ representative,9,-0.0758
+ representatives,1,-0.1009
+ reputable,3,0.0651
+ reputation,11,0.1329
+ reputed,1,-1.0724
+ request,15,-0.1925
+ requests,41,0.0696
+ require,325,0.0090
+ required,73,0.0536
+ requirement,27,0.1743
+ requirements,33,-0.0017
+ requires,61,0.0419
+ requiring,10,-0.4629
+ res,2,0.0877
+ rescue,1,-0.4275
+ research,488,0.0103
+ researched,2,0.6533
+ researcher,19,0.0678
+ researchers,4,-0.5056
+ researching,40,-0.1417
+ resemble,1,0.5106
+ reset,1,0.0375
+ residential,1,-0.2822
+ residents,1,1.0156
+ resign,5,-0.7361
+ resilience,2,-0.0017
+ resilient,1,0.4009
+ resolution,5,0.0161
+ resolve,1,0.3248
+ resolved,1,0.3072
+ resolving,1,0.6513
+ resorts,2,0.2392
+ resource,8,-0.5596
+ resources,48,-0.2354
+ respect,6,-0.5891
+ respected,6,-0.1490
+ respectively,1,-0.7325
+ respond,7,-0.0139
+ responding,1,-1.5287
+ responds,1,-0.4835
+ response,5,-0.1484
+ responses,16,-0.7311
+ responsibilities,29,-0.3261
+ responsibility,9,-0.1300
+ responsible,4,0.1301
+ responsive,1,1.1051
+ rest,16,0.0681
+ restart,3,-0.4328
+ restarting,1,0.5527
+ restaur,1,-0.0197
+ restaurant,37,-0.1590
+ restaurants,28,-0.0367
+ restoration,2,-0.2868
+ restore,1,0.7540
+ restoring,1,-0.1027
+ restrict,4,0.3607
+ restrictions,1,-0.0025
+ result,10,0.0544
+ results,15,0.0612
+ resume,576,-0.0175
+ resumes,41,0.0431
+ resurgence,1,-0.2881
+ ret,1,-1.7362
+ retail,16,-0.1371
+ retailers,1,0.0173
+ retain,1,-0.7607
+ retired,1,0.4147
+ retirement,1,0.4890
+ retreat,12,0.6861
+ retro,2,0.1999
+ return,8,-0.2893
+ returned,1,-1.4209
+ returning,6,-0.5753
+ rev,10,-0.4821
+ reveal,3,1.3822
+ revenue,2,-0.0567
+ review,2,0.3795
+ reviewing,4,-0.1637
+ reviews,6,0.4042
+ revis,2,-0.7921
+ revive,1,-0.3375
+ revolutionary,1,-1.2357
+ revolves,8,0.2798
+ revolving,1,0.5360
+ rew,1,0.1153
+ rewarded,1,2.1749
+ rewarding,2,-1.0784
+ rewards,1,0.7651
+ rewrite,10,-0.0744
+ rewriting,2,0.3082
+ rewritten,1,-1.4132
+ rhythm,2,-0.3120
+ rich,5,-0.4357
+ right,136,0.3395
+ rigid,1,-0.1929
+ rigorous,2,-1.1331
+ rigs,1,0.0725
+ rise,1,-0.0824
+ rising,1,0.1863
+ risk,38,0.1374
+ risks,12,0.0192
+ ro,1,1.2564
+ road,2,1.7083
+ roadmap,7,-0.1011
+ roads,2,0.2509
+ roaming,1,1.1558
+ robot,9,0.9257
+ robotic,1,0.0792
+ robotics,7,-0.1698
+ robots,15,0.6486
+ robust,6,-0.5034
+ rocket,4,1.6124
+ rocks,2,1.4459
+ role,975,-0.0650
+ roles,627,-0.1969
+ rolling,1,1.1117
+ room,6,-0.3167
+ rooted,1,-0.2016
+ roots,3,0.2195
+ ropes,1,0.2701
+ rotation,1,-0.0092
+ round,1,-1.1788
+ route,1,-0.3840
+ router,2,-0.2195
+ routers,1,-1.1953
+ routes,4,-0.1979
+ routine,5,-0.0577
+ routines,5,-0.4978
+ routing,1,-0.9477
+ ruin,2,0.0651
+ rulers,1,0.5419
+ rules,8,-0.2965
+ run,17,0.1372
+ running,13,0.4499
+ runs,5,0.5763
+ runway,2,0.3663
+ rural,3,0.1214
+ rush,2,-1.7395
+ rusty,1,11.4732
+ ré,2,0.6306
+ s,8,-0.9450
+ sacrificing,2,-0.7349
+ safe,2,-0.1802
+ safely,1,0.3132
+ safety,9,-0.9594
+ sailing,1,0.7585
+ salaries,81,-0.0558
+ salary,698,-0.0411
+ sales,241,-0.0160
+ same,343,0.1126
+ sample,1,-0.2889
+ samples,23,-0.1687
+ sand,1,1.1337
+ sandwiches,1,1.3675
+ satellite,2,0.6354
+ satisfaction,4,-0.8501
+ satisfied,1,-1.3813
+ satisfying,1,-0.0535
+ saturated,3,-0.3571
+ sauce,1,0.0164
+ save,13,0.2085
+ saves,1,0.1717
+ saving,3,-1.0961
+ savings,8,0.1488
+ say,89,-0.0109
+ saying,14,0.1804
+ says,3,-0.0040
+ sc,13,0.0812
+ scale,5,-0.1886
+ scales,6,-0.0936
+ scandals,1,1.0477
+ scanners,1,0.9995
+ scans,2,-0.0154
+ scar,1,-1.6677
+ scare,1,5.0856
+ scattered,1,-1.3283
+ scenario,3,-0.0965
+ scenarios,18,-0.4377
+ scene,49,-0.0482
+ scenery,1,0.2713
+ scenes,1,-0.8523
+ schedule,11,-0.0276
+ scheduled,5,-0.2436
+ schedules,9,-0.2215
+ scheduling,8,-0.5339
+ schem,2,0.0563
+ schemas,1,-0.1375
+ scheme,2,-0.0897
+ schemes,2,-0.0328
+ school,52,-0.0542
+ schooling,2,-0.4496
+ schools,45,-0.0421
+ sci,1,2.4502
+ science,366,0.0415
+ sciences,12,-0.3853
+ scientific,134,0.0514
+ scientist,57,0.2018
+ scientists,36,0.0673
+ scope,2,0.0130
+ scores,1,0.5192
+ scout,1,0.3632
+ scr,11,0.6616
+ scrap,2,-4.1042
+ scratch,118,0.0134
+ screen,4,0.2438
+ screens,1,0.0309
+ screenshots,6,0.8155
+ screw,1,0.2508
+ script,6,-0.2239
+ scripted,1,1.0783
+ scripting,11,0.0352
+ scripts,17,-0.0559
+ scrolling,1,-0.8004
+ scrutiny,2,0.1225
+ sculpt,2,-0.8912
+ sculpture,6,-0.2420
+ sculptures,1,-1.2536
+ se,2,-0.1200
+ sea,1,3.0039
+ seafood,1,0.1557
+ seamless,12,0.5434
+ seamlessly,9,0.9118
+ search,67,-0.1689
+ searches,7,-0.0843
+ searching,5,-0.0140
+ season,1,0.0352
+ seasoned,6,0.9784
+ seasons,1,0.3235
+ second,11,-0.2977
+ secondary,10,-0.1162
+ secret,26,1.3417
+ secretary,1,0.1586
+ secretive,3,1.3379
+ secretly,1,1.7833
+ secrets,1,1.1664
+ section,3,0.2580
+ sections,1,-0.2769
+ sector,170,0.0060
+ sectors,19,-0.1879
+ secure,71,0.1136
+ secured,10,-0.1962
+ securing,20,0.2978
+ security,38,-0.0366
+ see,109,-0.2270
+ seed,2,-0.3482
+ seeds,1,-0.1219
+ seeing,4,0.1180
+ seek,38,-0.1499
+ seeking,29,-0.4847
+ seem,41,-0.0785
+ seems,5,0.0239
+ seen,29,-0.3753
+ segments,1,-0.5374
+ seldom,1,-0.3226
+ select,1,0.1774
+ selection,1,-0.2877
+ self,37,-0.1209
+ selfie,1,-2.5390
+ selfies,8,1.1706
+ sell,26,0.6496
+ seller,1,-0.5980
+ selling,41,0.8351
+ sells,1,0.0490
+ seminar,10,0.1160
+ seminars,19,-0.0256
+ send,106,0.6594
+ sending,77,0.4800
+ senior,68,0.7250
+ sensational,1,0.5647
+ sense,70,-0.0013
+ senses,1,-1.5075
+ sensitive,2,-0.0765
+ sensory,1,-1.9309
+ sent,2,1.1184
+ sentences,2,-0.0511
+ separate,6,-1.3051
+ separately,2,-2.5512
+ sequence,1,-0.5221
+ sequences,2,-0.0783
+ sequencing,3,0.2148
+ series,10,0.6123
+ serious,15,0.3713
+ seriously,5,0.0425
+ seriousness,1,0.5310
+ serve,10,0.0670
+ server,37,0.1417
+ servers,14,0.2897
+ serves,3,0.3324
+ service,192,0.0187
+ services,93,-0.1002
+ serving,1,1.4329
+ sessions,6,-0.0849
+ set,107,-0.0478
+ setbacks,1,-0.2025
+ sets,11,-0.0347
+ setting,71,-0.0867
+ settings,31,-0.1049
+ settle,3,-0.6463
+ settled,7,-1.0882
+ settling,1,-1.0123
+ setup,14,-0.5081
+ setups,3,-0.5320
+ seven,1,0.2682
+ several,9,-0.5773
+ sew,2,0.3161
+ sewing,4,0.1844
+ shadow,6,-0.4794
+ shape,2,-0.4195
+ share,20,-0.8357
+ shared,4,0.1682
+ shares,3,-0.3688
+ sharing,11,-0.5644
+ sharp,3,-0.5393
+ sharpen,5,-0.1002
+ sheer,1,1.8225
+ sheets,1,-0.0551
+ shel,2,0.4640
+ shell,1,-0.9678
+ shelves,2,0.0787
+ shift,66,-0.2857
+ shifting,9,0.0690
+ shifts,1,1.1521
+ shine,2,-0.0702
+ shipments,1,-2.9585
+ shipping,2,-0.8947
+ shock,1,1.7792
+ shocking,1,2.0131
+ shooting,1,0.0120
+ shop,17,0.0460
+ shopping,6,0.3994
+ shops,60,0.0011
+ short,49,-0.1331
+ shortcut,1,-0.0103
+ shortcuts,6,1.3284
+ shorter,1,0.4932
+ shortest,1,0.0340
+ shot,2,0.1150
+ should,3003,0.0683
+ shouldn,39,-0.2684
+ show,215,-0.0118
+ showcase,146,-0.2263
+ showcases,6,-0.3586
+ showcasing,33,-0.2418
+ showing,34,0.0123
+ shown,2,-1.1165
+ shows,134,-0.0662
+ sid,1,1.1626
+ side,29,-0.1840
+ sight,1,-0.8819
+ sign,22,0.6833
+ signal,2,-0.8106
+ signals,1,-0.3048
+ significance,1,1.7150
+ significant,73,0.0048
+ significantly,84,-0.3072
+ signing,4,-0.0156
+ signs,2,0.5153
+ silently,1,0.6684
+ sim,1,-0.3151
+ similar,182,-0.2198
+ similarity,1,-0.7567
+ similarly,6,-1.2020
+ simple,78,-0.2384
+ simpler,1,-0.6512
+ simplest,1,0.0213
+ simplicity,2,-0.6351
+ simplify,2,0.0700
+ simplistic,1,0.0816
+ simply,543,0.9018
+ simulate,8,-0.3697
+ simulated,1,-2.0110
+ simulation,3,-0.2621
+ simulations,9,-1.0933
+ simultaneous,1,-0.1565
+ simultaneously,2,1.1728
+ since,1234,-0.0802
+ singing,3,1.1044
+ single,25,0.5011
+ sit,1,1.8520
+ site,15,-0.0934
+ sites,35,-0.0063
+ sitting,1,0.2242
+ situation,3,0.4324
+ situations,6,0.1359
+ six,239,0.1210
+ sixth,9,-0.0482
+ size,2,0.1348
+ skeptical,1,0.4149
+ sketch,13,-0.5713
+ sketches,12,-0.3089
+ skill,204,0.0964
+ skilled,13,-0.1073
+ skills,2950,0.0403
+ skim,4,0.7612
+ skip,65,1.0848
+ skipped,4,3.0429
+ skipping,4,2.2079
+ sky,1,1.1064
+ skys,13,1.5198
+ sl,1,2.0400
+ slam,1,0.7098
+ slang,1,0.2946
+ slate,1,0.0186
+ sleep,3,0.6025
+ slide,1,0.3597
+ slides,2,-0.0998
+ slideshow,1,-0.1680
+ slightly,2,-0.7661
+ slogans,7,0.0582
+ slow,2,-0.2735
+ slowly,2,-1.0449
+ small,53,-0.5422
+ smaller,8,-0.0792
+ smart,9,-0.2674
+ smarter,1,-0.6736
+ smartphone,15,-0.2316
+ smartphones,3,-0.3110
+ smiling,1,4.4907
+ smooth,27,-0.0279
+ smoother,3,-1.4267
+ smoothly,43,-0.4689
+ snake,2,1.2867
+ snapshot,1,0.3240
+ snippets,2,0.1361
+ so,787,0.2598
+ soak,1,-0.0168
+ social,664,0.0634
+ societies,1,-0.2193
+ soda,1,-0.0147
+ soft,17,-0.3354
+ software,628,-0.0591
+ soil,2,-0.3435
+ sol,1,2.4156
+ solar,19,-0.5180
+ sold,2,-0.1794
+ solder,1,1.2403
+ solely,730,0.9229
+ solid,19,-0.0900
+ solitary,5,0.3554
+ solo,4,-0.0269
+ solution,1,-0.1884
+ solutions,40,-0.2984
+ solve,7,0.5584
+ solved,3,0.2379
+ solving,4,0.3874
+ som,1,-0.1655
+ some,188,-0.3109
+ somehow,12,2.0830
+ someone,108,-0.1834
+ something,39,-0.0517
+ sometimes,2,-1.4004
+ somewhat,6,-1.2728
+ somewhere,2,0.3694
+ songs,1,0.3085
+ soon,20,-0.1259
+ sooner,1,-1.0703
+ sophisticated,5,0.0376
+ sort,2,0.7681
+ sorted,1,-0.9687
+ sorting,1,-0.1720
+ sorts,2,-0.0718
+ sou,1,-0.3847
+ sought,17,0.1642
+ sound,20,-0.0964
+ sounds,14,-0.1005
+ source,8,0.0272
+ sourced,1,0.3288
+ sources,4,-0.1392
+ space,22,-0.1331
+ spaces,9,-0.1196
+ spam,5,2.0186
+ spare,10,-0.1978
+ sparing,1,0.2125
+ sparse,1,-3.3732
+ spatial,1,0.5683
+ speak,75,-0.1583
+ speaker,7,0.1805
+ speakers,2,0.0424
+ speaking,85,0.0442
+ speaks,14,-0.0515
+ special,47,-0.5880
+ specialist,52,-0.0310
+ specialists,8,-0.2362
+ specialization,11,-0.2070
+ specialize,17,0.5932
+ specialized,56,-0.7051
+ specializes,3,0.1654
+ specializing,8,-0.5049
+ specialty,4,-0.1602
+ species,2,0.1008
+ specific,552,-0.8334
+ specifically,76,-0.7630
+ specification,2,-0.7442
+ specifications,5,0.2190
+ specifics,21,-0.3614
+ specifying,1,-1.1075
+ speculation,1,4.6127
+ speculative,1,-0.1938
+ speeches,1,0.2185
+ speed,23,0.2118
+ spell,1,2.8289
+ spend,200,0.5386
+ spending,80,-0.2879
+ spent,11,0.1982
+ spices,2,0.8296
+ spicy,1,-0.6107
+ spirit,3,0.2008
+ spirits,1,-0.2841
+ spiritual,2,-0.6192
+ spiritually,1,0.8618
+ splice,1,1.1773
+ spoken,8,0.1621
+ spont,3,-0.0592
+ spontaneous,7,0.0361
+ spontaneously,2,-0.1863
+ spor,3,0.5761
+ sport,1,0.3719
+ sporting,1,-0.0737
+ sports,82,0.1298
+ spot,24,0.1476
+ spotlight,1,-2.1187
+ spots,16,-0.1941
+ spread,8,-0.3417
+ spreading,1,0.6688
+ spreads,43,0.2561
+ spreadsheet,42,0.0267
+ springs,1,-0.3237
+ sprink,1,2.4904
+ st,6,0.6467
+ stability,24,-0.0842
+ stable,15,-0.3106
+ stack,2,-0.2720
+ stacking,1,3.7183
+ stadiums,1,0.4481
+ staff,13,-0.1823
+ staffing,1,-2.8090
+ stage,11,-0.0236
+ stages,3,-0.2940
+ stagn,1,-0.2128
+ stake,1,-0.4675
+ stakeholders,2,0.1663
+ stamina,3,-0.3690
+ stamp,1,0.6467
+ stamps,1,0.3024
+ stance,1,-0.0734
+ stand,86,-0.0120
+ standard,27,-0.4683
+ standardized,4,-0.4716
+ standards,23,0.1362
+ standing,6,0.0302
+ standout,5,-0.0826
+ stands,3,-0.5521
+ star,4,0.2954
+ stars,2,0.4147
+ start,1252,-0.2364
+ started,42,-0.2897
+ starter,5,-0.5844
+ starters,1,-0.0021
+ starting,66,-0.5400
+ starts,1,-0.9155
+ startup,31,-0.0013
+ startups,18,-0.0827
+ state,11,0.2080
+ stated,1,0.4818
+ statements,5,0.1898
+ states,3,-0.1859
+ static,11,-0.0778
+ stating,11,-0.0908
+ statistical,17,-0.4779
+ statistics,19,-0.2554
+ status,2,0.0299
+ stay,61,0.0384
+ staying,9,0.0377
+ stays,3,0.7387
+ steady,6,-0.2132
+ stealing,1,1.4395
+ steer,9,-1.2543
+ stemming,1,0.7836
+ step,97,-0.2000
+ steps,22,-0.4702
+ stereotype,1,0.4800
+ stick,42,-0.2357
+ sticking,10,0.4306
+ sticks,5,0.1834
+ sticky,2,-1.1406
+ still,29,-0.0503
+ stock,28,1.0087
+ stocked,1,-0.1696
+ stocking,1,-1.6568
+ stocks,4,0.2331
+ stop,45,1.1414
+ stopped,1,1.1577
+ stopping,2,0.2333
+ storage,3,0.5593
+ store,14,0.1079
+ stores,6,0.3693
+ stories,29,-0.0770
+ story,29,0.0479
+ storyboard,2,0.0794
+ storyline,1,0.0410
+ storytelling,50,-0.6038
+ straight,23,0.2665
+ straightforward,60,-0.4803
+ strangers,16,0.6914
+ strateg,7,0.0827
+ strategic,42,0.0133
+ strategically,1,-0.4517
+ strategies,124,-0.1422
+ strategist,45,0.0369
+ strategy,239,-0.1168
+ stream,1,-1.0189
+ streaming,3,-0.1999
+ streamline,1,-0.4764
+ streams,2,-0.1533
+ street,14,0.1713
+ streets,4,0.9708
+ strength,3,0.3394
+ strengthen,6,-0.2320
+ strengthening,3,-0.9858
+ stress,31,-0.0685
+ stressed,1,-1.5605
+ stressful,14,-0.4437
+ stretching,1,-1.6696
+ strict,11,-0.5896
+ strictly,12,-0.0227
+ strike,3,0.2596
+ strikes,1,-0.2444
+ striking,7,0.0067
+ strips,1,0.0452
+ strong,162,-0.4558
+ stronger,4,-0.0645
+ strongly,2,-0.4431
+ structural,7,-0.1011
+ structure,11,-0.4308
+ structured,42,-0.3972
+ structures,20,-0.6556
+ student,1,0.0126
+ students,12,0.1027
+ studied,3,0.7564
+ studies,22,-0.0734
+ studio,5,-0.0790
+ studios,8,0.0430
+ study,67,0.1753
+ studying,58,0.0051
+ stuff,1,0.6686
+ stuffing,5,0.2834
+ stumbling,1,0.7811
+ stunning,3,0.2247
+ style,39,0.0445
+ styled,1,-0.8528
+ styles,15,-0.1907
+ styling,12,-0.1455
+ stylish,3,0.2792
+ sub,1,-0.1052
+ subconscious,1,-2.3620
+ subcontract,1,-1.7658
+ subject,24,0.0441
+ subjective,1,0.1124
+ subjects,15,-0.0497
+ submission,1,-0.7745
+ submit,10,-0.0695
+ submitting,11,-0.1733
+ subscribe,1,-1.3518
+ subscribers,1,-1.0596
+ subscribing,3,-1.4791
+ subsequent,1,1.3418
+ substances,2,-1.0520
+ substantial,10,-0.3576
+ substantially,4,1.4892
+ substitute,6,2.5440
+ subtract,1,0.0182
+ subway,1,0.2878
+ succeed,81,0.9299
+ succeeding,1,-0.3476
+ success,192,0.1680
+ successes,4,0.8187
+ successful,118,0.4088
+ successfully,67,0.1814
+ such,119,-0.1111
+ suddenly,1,-0.0058
+ suff,1,2.1827
+ suffice,100,0.0702
+ sufficient,231,0.1562
+ sufficiently,5,1.5484
+ sugar,3,1.5265
+ suggest,40,0.4068
+ suggesting,1,-0.8816
+ suggestions,1,-1.7410
+ suit,11,-0.1360
+ suitability,4,0.5482
+ suitable,6,-0.1298
+ suite,1,-0.4740
+ suited,7,-0.1139
+ suits,5,0.4195
+ summar,1,-0.8803
+ summary,1,-0.4416
+ summer,1,-0.7003
+ sunglasses,1,2.2028
+ sunlight,1,0.4150
+ super,3,1.0774
+ superheroes,1,1.8880
+ superior,1,1.2475
+ supermarket,1,0.3988
+ supervision,1,-2.2777
+ supplement,2,0.0062
+ supplements,5,0.1569
+ suppliers,2,-0.8174
+ supplies,4,-0.2757
+ supply,206,-0.0486
+ support,149,-0.0440
+ supporting,1,0.1320
+ supportive,1,-0.6483
+ supposedly,3,0.7330
+ sure,216,0.0491
+ surely,33,0.6316
+ surface,1,1.8192
+ surfing,3,0.0790
+ surgeon,1,2.8457
+ surgeries,2,1.1767
+ surgical,1,1.2095
+ surpass,2,1.1007
+ surprise,2,0.4114
+ surprising,2,0.4813
+ surprisingly,28,-0.4334
+ surveillance,2,-0.0239
+ survey,1,-4.4767
+ surveys,2,-2.5462
+ survival,2,2.0400
+ survive,1,0.1954
+ sushi,7,0.5704
+ suspicious,2,1.0950
+ sustain,2,-0.0536
+ sustainability,59,-0.0241
+ sustainable,80,-0.0991
+ swapping,1,0.8249
+ swe,1,0.6724
+ sweat,1,-1.7519
+ sweet,1,7.1283
+ swift,1,-0.7591
+ swimming,2,-0.2105
+ switch,358,0.4016
+ switching,35,0.3395
+ sym,1,0.1369
+ symbols,2,-0.1048
+ syndrome,1,0.0184
+ syntax,3,-0.4088
+ system,32,0.0457
+ systematic,1,-0.5735
+ systematically,1,0.2430
+ systems,114,-0.1437
+ t,1,1.4466
+ table,7,-0.1316
+ tables,5,1.6070
+ tablet,1,-0.0570
+ tackle,5,-0.0180
+ tackled,1,-0.1164
+ taco,1,-0.4754
+ tacos,2,0.3174
+ tactic,2,-0.4097
+ tactics,16,0.5253
+ tactile,1,-0.5155
+ tag,2,-1.3199
+ tags,2,-0.7362
+ tail,36,0.0009
+ tailor,7,0.2408
+ tailored,15,-0.4203
+ take,221,0.0881
+ taken,5,0.0564
+ takes,7,0.6891
+ taking,276,-0.0465
+ talent,34,0.1116
+ talented,2,-0.5061
+ talents,7,0.6470
+ tales,1,0.0994
+ talk,38,-0.0075
+ talking,71,0.2979
+ tang,1,-3.7646
+ tangible,2,-0.5598
+ tap,4,-0.5394
+ tape,1,0.2055
+ tapes,2,-0.0429
+ tapping,1,-0.5551
+ taps,1,-0.5937
+ target,7,-0.2600
+ targeted,2,0.0087
+ targeting,5,-0.3748
+ targets,3,0.2682
+ task,16,0.0710
+ tasked,1,0.0618
+ tasks,157,-0.1748
+ taste,11,0.3461
+ tasting,1,0.0591
+ taught,12,-0.1456
+ tax,9,-0.0429
+ taxable,1,1.0653
+ taxation,1,1.8371
+ taxes,4,0.3159
+ te,2,2.6304
+ tea,3,-0.1139
+ teach,69,0.5456
+ teacher,16,0.0177
+ teachers,11,0.2293
+ teaches,9,0.0407
+ teaching,157,-0.0077
+ team,75,-0.0276
+ teams,46,-0.0205
+ teamwork,5,-1.5160
+ tech,800,-0.0373
+ techn,1,-0.8758
+ technical,660,-0.3716
+ technician,93,0.0071
+ technicians,9,-0.1191
+ technique,2,-0.1355
+ techniques,191,0.0670
+ technological,13,-0.3910
+ technologies,110,-0.0870
+ technology,251,0.0573
+ tedious,1,-0.1678
+ tele,11,-0.4232
+ telecom,4,-0.2771
+ telecommunications,48,0.0137
+ telephone,1,1.0298
+ teleport,1,0.9398
+ telesc,1,-0.2345
+ television,9,1.4958
+ tell,116,0.9449
+ telling,16,1.3257
+ temperature,2,0.0101
+ template,3,-0.0357
+ templates,7,0.4664
+ temporary,5,-0.5704
+ ten,2,2.1619
+ tend,25,-0.6762
+ tends,4,-1.3407
+ tension,1,-0.1627
+ tenure,4,-0.3993
+ term,4,-0.0289
+ termin,4,0.1799
+ terminology,19,-0.3530
+ terms,108,-0.2079
+ territories,2,0.1202
+ test,12,0.0558
+ tester,17,0.1477
+ testers,2,-0.0663
+ testimonials,3,-0.4857
+ testing,73,-0.0184
+ tests,8,0.0819
+ text,17,-0.0907
+ textbook,2,0.1062
+ textbooks,18,0.2855
+ textile,2,0.0480
+ texts,1,-0.0341
+ than,491,0.0571
+ that,1388,0.1167
+ the,6671,0.1659
+ theater,9,0.7396
+ theaters,1,0.4520
+ their,241,-0.0246
+ them,332,0.0047
+ theme,3,0.3027
+ themed,1,0.2792
+ themes,9,-0.2509
+ themselves,28,0.0560
+ then,63,-0.0135
+ theoretical,30,-0.0632
+ theories,19,0.2995
+ theory,31,0.1582
+ therapeutic,1,-0.3066
+ therapist,4,0.2988
+ therapists,3,0.0221
+ therapy,8,-0.3178
+ there,511,0.3933
+ thereby,1,0.2594
+ therefore,1,0.7683
+ therm,4,-0.3575
+ these,818,-0.0329
+ thesis,2,0.6736
+ they,1550,0.0590
+ thick,1,1.7802
+ thing,79,0.2589
+ things,62,-0.0251
+ think,31,0.0266
+ thinker,1,-0.0247
+ thinkers,1,-0.2840
+ thinking,26,-0.3041
+ thinks,1,3.7518
+ thinly,1,-0.0994
+ third,12,-0.2861
+ this,838,-0.0077
+ thorough,2,0.3831
+ thoroughly,13,0.0145
+ those,144,-0.1123
+ though,17,0.2514
+ thought,7,-0.2044
+ thoughts,5,-0.8182
+ thousands,1,2.2836
+ threads,1,0.0334
+ threaten,1,5.7204
+ threats,11,-0.0503
+ three,54,0.1176
+ thrift,1,1.0798
+ thrill,1,-0.3525
+ thriller,2,0.5064
+ thrive,2,-0.0784
+ through,196,-0.5016
+ throughout,4,0.1566
+ throw,3,0.7936
+ throwing,1,3.1101
+ thus,3,0.8696
+ tic,1,-0.8382
+ ticket,3,0.1292
+ tied,4,-0.4810
+ ties,2,0.3994
+ time,560,-0.1054
+ timeless,1,-0.8515
+ timeline,4,-1.7304
+ timelines,2,-0.5674
+ times,12,-0.0683
+ timing,6,-0.4190
+ tink,5,-0.1752
+ tip,1,1.2381
+ tips,19,-0.1094
+ tire,1,0.5566
+ tired,20,-0.1919
+ title,47,0.1179
+ titles,23,0.1086
+ to,11970,0.0628
+ today,49,0.0611
+ together,10,0.0577
+ too,195,-0.8731
+ took,91,-0.0898
+ tool,86,-0.1748
+ toolbox,1,-0.6163
+ toolkit,2,-0.1346
+ tools,320,-0.2081
+ tooth,1,-0.0991
+ top,57,0.7757
+ topic,26,-0.0038
+ topics,69,-0.0904
+ totally,1,0.8137
+ touch,7,-0.2260
+ touching,3,0.1164
+ tour,2,-0.1193
+ tourism,12,0.0153
+ tourist,32,0.8613
+ tourists,4,-0.0479
+ tournaments,6,0.1932
+ tours,5,-0.0465
+ toward,2,-0.2448
+ towards,11,-0.2023
+ town,5,0.9815
+ tr,3,0.3189
+ traces,1,0.0558
+ track,10,-0.3809
+ tracking,1,-2.5532
+ tracks,2,-0.0372
+ tractor,2,-5.0758
+ trade,13,-0.5548
+ traders,1,0.8072
+ trades,6,-0.1743
+ trading,11,0.3479
+ traditional,159,-0.5740
+ traffic,11,0.4214
+ trailers,2,-1.7668
+ train,56,-0.0721
+ trained,3,-0.7667
+ trainer,4,0.0814
+ training,679,0.1075
+ trait,1,-0.6109
+ traits,1,-0.6837
+ trajectory,1,-0.1530
+ trans,1,-1.0792
+ transactions,5,0.1028
+ transcription,1,0.6847
+ transf,9,0.1872
+ transfer,192,-0.0834
+ transferred,2,0.0617
+ transferring,3,0.3944
+ transfers,1,0.0961
+ transform,2,0.1174
+ transformation,1,0.0051
+ transforming,2,-0.6261
+ transit,1,0.7885
+ transition,1309,-0.4031
+ transitioning,142,-0.3019
+ transitions,8,-0.1194
+ translate,161,0.0229
+ translates,38,-0.0479
+ translation,2,0.2920
+ translators,1,1.5116
+ transport,2,-0.3071
+ transportation,4,-0.6981
+ transported,1,-0.2987
+ transporting,2,-0.0985
+ travel,63,-0.1520
+ travelers,3,-0.4742
+ traveling,29,-0.0924
+ travelling,2,0.7008
+ travels,3,-0.0442
+ treat,4,0.0710
+ treated,1,0.6295
+ treating,2,0.5496
+ tree,1,-0.0467
+ trees,6,0.0978
+ trek,1,-0.3981
+ trend,15,-0.2217
+ trending,11,-0.3241
+ trends,184,-0.0880
+ trendy,19,-0.2308
+ trial,17,0.2928
+ trials,3,0.2526
+ trick,2,-0.4586
+ tricks,7,0.5755
+ tricky,2,-2.8356
+ tried,1,0.0845
+ trip,1,0.1524
+ triple,1,-0.9471
+ trips,4,-0.0758
+ trivia,7,0.1233
+ trivial,2,1.6553
+ tropical,1,3.7463
+ troub,6,-0.6352
+ trouble,2,-0.2037
+ troubleshooting,10,-0.3526
+ truck,2,0.1320
+ trucks,3,0.2610
+ true,9,-0.1548
+ truly,15,-0.4716
+ trust,8,1.4605
+ trusted,1,-0.5344
+ trusting,1,-0.4877
+ trustworthy,1,1.7502
+ try,207,-0.5178
+ trying,48,-0.1153
+ tul,1,-0.3293
+ tuning,1,-0.1639
+ tunnels,1,0.1932
+ turbine,2,-0.0732
+ turbines,2,0.0958
+ turn,5,1.0405
+ turning,2,0.5816
+ tutorial,6,0.1382
+ tutorials,84,-0.5868
+ tutoring,2,0.1462
+ tweak,1,-0.3998
+ tweaking,2,0.9640
+ tweeting,1,1.6534
+ tweets,1,0.5284
+ twice,2,2.3795
+ twist,3,-0.0509
+ two,68,0.0231
+ typ,4,1.3162
+ type,21,0.0802
+ types,35,-0.1164
+ typical,7,-0.2863
+ typically,148,-1.4307
+ typing,18,0.5304
+ ultimate,2,2.9471
+ ultimately,2,0.8545
+ un,44,0.7952
+ unauthorized,1,2.3009
+ unchanged,5,0.4286
+ uncomfortable,1,-0.6896
+ uncommon,2,-2.2226
+ uncomp,1,-0.7277
+ unconventional,6,-0.8997
+ und,1,2.6955
+ under,12,-0.6244
+ undercover,5,2.1164
+ undercut,1,0.9820
+ undergo,1,-1.5688
+ undergraduate,1,-1.1648
+ underground,1,-0.1722
+ underlying,1,0.2094
+ undermine,2,0.3920
+ underscore,1,-1.0911
+ understand,271,-0.1322
+ understanding,400,-0.2730
+ understands,1,-0.1273
+ understood,3,-0.5706
+ undertake,2,-0.9730
+ undertaken,1,0.1108
+ undertaking,1,-0.4888
+ underwater,23,1.4456
+ undisclosed,2,1.0298
+ unemployed,1,0.1901
+ unemployment,1,-0.1448
+ unexpected,9,-1.5725
+ unexpectedly,1,-0.0377
+ unfinished,1,-0.5919
+ unfortunately,1,-0.7721
+ unhealthy,1,4.3608
+ uniform,1,1.1377
+ uniformly,1,1.4314
+ uniforms,2,1.0483
+ uninterrupted,1,0.4674
+ unique,94,-0.7064
+ uniquely,2,-0.7494
+ uniqueness,1,0.3793
+ universal,20,-0.1953
+ universally,32,0.0485
+ universe,1,-0.3318
+ universities,3,-0.5692
+ university,14,-0.4385
+ unknown,1,0.1927
+ unless,52,-2.6522
+ unlikely,27,-1.0863
+ unlimited,2,0.9961
+ unload,1,-0.0138
+ unnecessary,227,0.8260
+ unnoticed,1,0.1619
+ unpaid,6,0.2290
+ unpl,1,0.1087
+ unpredictable,2,0.4665
+ unreachable,1,0.9055
+ unrealistic,4,0.3808
+ unrecognized,1,2.6244
+ unrelated,188,0.6812
+ unreliable,20,0.3416
+ uns,2,0.4948
+ unst,1,0.9401
+ unsure,1,-1.3756
+ unsustainable,1,0.8379
+ until,123,-0.4572
+ untouched,1,0.6855
+ unusual,4,-2.4626
+ unw,2,1.5790
+ unwanted,1,0.5348
+ unwilling,1,-0.6077
+ up,455,0.1113
+ upcoming,1,-0.5150
+ update,167,-0.3152
+ updated,21,-0.4831
+ updates,30,-0.0558
+ updating,110,-0.1099
+ upfront,4,-0.1733
+ upgrade,9,-0.1067
+ upgrades,1,0.1451
+ upgrading,4,0.2361
+ upload,9,0.3419
+ uploaded,1,0.0942
+ uploading,2,0.1694
+ upon,6,-0.4022
+ upper,3,-0.2265
+ upscale,1,-0.6713
+ uptime,2,0.8768
+ urban,57,-0.0532
+ us,1,-1.1569
+ usability,2,0.3833
+ usage,4,-0.3926
+ use,289,-0.1171
+ used,253,-0.0064
+ useful,116,0.6423
+ useless,2,1.3774
+ user,76,-0.1820
+ users,11,0.3660
+ uses,15,-0.3385
+ using,353,0.0255
+ usual,2,-0.3337
+ usually,245,-1.1018
+ utilize,4,0.0257
+ utilized,1,0.2145
+ utilizing,1,-0.6524
+ v,2,0.0442
+ vacancies,2,0.1864
+ vacation,69,0.2686
+ vacations,4,0.6666
+ vague,17,0.3628
+ vaguely,2,0.9998
+ val,1,-0.0037
+ valid,3,0.0624
+ validate,3,-0.1704
+ validation,2,-0.4158
+ valuable,59,-0.1766
+ value,176,-0.0841
+ valued,78,-0.0187
+ values,30,-0.3988
+ variant,1,-0.2593
+ variation,1,0.0429
+ varied,3,-0.3748
+ variety,3,0.1347
+ various,30,-1.2218
+ vary,5,-0.2751
+ vast,2,-3.0453
+ vastly,5,-0.1413
+ vector,1,1.5760
+ vegetable,1,0.1802
+ vegetables,1,-1.3263
+ vehicle,1,-0.2886
+ vehicles,4,-0.3592
+ vendor,1,0.0493
+ vendors,2,-0.4475
+ vent,1,-0.6043
+ venture,9,0.0236
+ ventures,2,-0.3137
+ venue,1,-0.5486
+ venues,3,-0.0455
+ ver,2,1.2368
+ verbal,4,-0.1855
+ verbally,1,-0.0827
+ verified,1,-0.0526
+ verify,1,-1.7211
+ vers,1,0.0115
+ versatile,13,-1.0743
+ versatility,15,-0.1711
+ version,7,0.5871
+ versions,4,0.0677
+ very,197,-0.3727
+ veterinary,7,0.8210
+ via,6,0.1434
+ viability,2,0.2618
+ viable,2,-0.2379
+ vibe,1,0.9371
+ vibes,2,0.7673
+ vibrant,6,-0.5333
+ video,369,0.1091
+ videos,137,0.3793
+ view,6,0.0136
+ viewed,1,-1.0057
+ viewer,1,-0.2095
+ viewing,1,-0.2618
+ vin,1,0.0186
+ vinegar,1,-0.2467
+ vintage,2,-0.0047
+ viral,37,0.5064
+ virtual,62,-0.1089
+ virtually,5,0.5916
+ virtue,1,0.8409
+ virus,1,0.1187
+ viruses,2,0.4290
+ visibility,11,-0.4708
+ visible,2,-0.8325
+ vision,5,-0.1374
+ visions,1,-0.5647
+ visit,42,-1.1668
+ visited,1,0.0320
+ visiting,42,-0.9933
+ visitor,2,2.5420
+ visitors,3,-0.1928
+ visits,4,-0.2017
+ visual,53,-0.3214
+ visualization,46,-0.1700
+ visualize,7,-0.8093
+ visually,53,-0.5710
+ visuals,9,-0.4028
+ vital,28,0.3078
+ vitamins,1,-0.1179
+ vocabulary,5,-0.2522
+ voices,1,-1.0822
+ volatile,1,-0.5641
+ volume,5,-0.1904
+ voluntarily,1,-1.2182
+ volunteer,20,-0.6424
+ volunteering,14,-0.9923
+ volunteers,1,-0.1209
+ vulnerabilities,2,0.4189
+ wage,3,0.3826
+ wages,1,0.5282
+ wait,181,0.0177
+ waiter,1,-0.6393
+ waiting,18,0.3779
+ walk,40,0.1456
+ walking,18,0.1947
+ wall,2,-0.0414
+ wandering,1,-0.5197
+ want,148,0.2281
+ wanted,6,-0.6531
+ wanting,4,0.3193
+ wants,3,0.0956
+ wardrobe,15,0.5301
+ warehouse,3,-0.2729
+ warehouses,2,-0.5916
+ warming,1,0.1293
+ warrant,1,-1.0584
+ wary,1,-0.1779
+ was,61,-0.1570
+ washing,1,-0.1645
+ wasn,9,-0.1134
+ waste,55,0.1835
+ wasted,1,0.4196
+ wastes,1,2.6205
+ wasting,4,0.1944
+ watch,85,0.5846
+ watched,3,0.0183
+ watching,131,0.2061
+ water,17,0.3015
+ waterfall,1,0.7522
+ waves,3,0.3998
+ way,603,0.1237
+ ways,22,0.1431
+ weakness,2,0.2831
+ wealthiest,1,0.6816
+ wear,5,-0.1453
+ wearing,7,1.5396
+ weather,17,-0.5883
+ weaving,27,0.0803
+ web,115,-0.2592
+ webinar,1,-0.0496
+ webpage,3,0.2842
+ website,96,0.0086
+ websites,98,0.0345
+ weddings,5,0.2231
+ week,10,0.2483
+ weekend,17,1.0384
+ weekends,10,-0.2482
+ weekly,6,-0.1622
+ weeks,19,0.4098
+ welcome,2,0.3812
+ welcomes,1,-0.0535
+ welcoming,2,-1.3632
+ weld,1,1.0668
+ welding,5,0.7321
+ well,137,-0.3895
+ wellness,29,-0.4969
+ went,1,-0.0547
+ were,137,0.0244
+ weren,6,0.6536
+ wet,1,-2.7460
+ what,214,-0.0419
+ whatever,14,0.3777
+ whatsoever,1,1.3208
+ when,110,-0.3727
+ whenever,15,0.7987
+ where,141,-0.2102
+ wherever,6,0.1351
+ whether,12,-0.2685
+ which,478,-0.1764
+ whichever,1,0.4627
+ while,164,-0.7783
+ white,3,-0.3114
+ who,138,-0.0344
+ whole,4,0.0131
+ why,5,-0.1093
+ wide,6,-0.4472
+ widely,58,-0.8311
+ widen,1,-0.4750
+ wider,1,-0.0207
+ widest,1,-0.5039
+ wifi,1,0.9065
+ wildlife,1,0.1964
+ will,2909,0.3395
+ willing,42,0.1789
+ willingness,19,-0.4626
+ win,2,1.8600
+ wind,10,0.6518
+ window,1,-0.3908
+ wine,2,-0.0790
+ wing,15,1.3599
+ winning,3,1.8570
+ winnings,2,-0.2803
+ wire,6,0.1821
+ wires,3,0.6486
+ wiring,11,0.9304
+ wisdom,2,0.4849
+ wise,1,-0.3591
+ wisely,1,-0.8456
+ wish,1,-0.7245
+ with,1641,-0.0101
+ within,97,-0.5664
+ without,1357,1.0128
+ witty,1,1.2163
+ wizard,1,-1.0086
+ won,377,0.2323
+ wood,2,-0.1860
+ woodworking,6,1.4364
+ wool,1,-0.0750
+ word,60,-0.0649
+ words,2,-0.4934
+ work,916,0.0132
+ worked,47,0.3012
+ workers,2,0.3671
+ workflow,4,-0.1490
+ workflows,4,-0.5259
+ workforce,22,0.1147
+ working,381,0.1296
+ workings,2,-0.2579
+ workload,2,-0.3701
+ workplace,7,0.2601
+ workplaces,2,0.8964
+ works,23,0.0616
+ workshop,12,-0.2274
+ workshops,61,-0.3079
+ workspace,2,-2.0133
+ world,79,0.2156
+ worldwide,8,0.0935
+ worried,1,0.2653
+ worry,469,-0.0219
+ worrying,107,-0.6960
+ worth,20,1.3390
+ worthwhile,3,2.0974
+ would,263,-0.4702
+ wouldn,7,-0.6981
+ wrench,4,-0.0523
+ write,85,0.1655
+ writer,24,-0.0464
+ writers,13,-0.0197
+ writing,424,0.0242
+ written,13,-0.2931
+ year,30,0.5652
+ years,115,0.0363
+ yes,1,0.2419
+ yet,8,-0.4134
+ yield,4,-0.3368
+ yielding,1,0.3766
+ yields,1,-0.7812
+ yoga,34,0.2771
+ you,7696,-0.0964
+ young,1,-0.3583
+ your,7460,-0.0639
+ yours,1,0.1020
+ yourself,148,-0.0059
+ z,1,0.3276
+ zero,3,0.7381
+ zo,4,0.7924
+ zone,4,-0.1081
+ zones,2,0.0993
+ zoning,2,0.4247
+ zoo,3,1.1277
+ –,19,0.2988
+ —,7,0.2558
+ ‘,3,-0.3591
+!,7,-0.1272
+!',1,0.2972
+#,1,-1.5926
+%,5,0.0167
+&D,2,0.0179
+',142,-0.0117
+"',",11,-0.1150
+'.,9,-0.3803
+'d,12,-0.4848
+'ll,313,0.0683
+'re,373,-0.1298
+'s,2665,0.0713
+'t,2136,0.0365
+'ve,177,0.1783
+),36,0.0387
+"),",5,0.0224
+).,6,-0.2129
+):,19,-0.0097
++,15,0.0152
+++,70,0.0423
+"++,",7,0.1701
+++.,18,0.0351
+"+,",2,0.3058
++.,4,-0.2735
+",",14348,0.0513
+",'",6,0.0961
+-,55,0.1168
+-D,2,0.2044
+-Fi,6,0.0181
+-G,1,-0.2051
+-X,1,-1.3569
+-after,2,0.1258
+-all,4,0.0374
+-and,4,-0.1146
+-app,1,-0.7846
+-art,1,0.0176
+-as,1,-0.2714
+-ass,1,0.0025
+-b,2,0.1561
+-back,2,0.0164
+-based,42,-0.2472
+-be,1,0.0179
+-being,5,0.0156
+-bit,1,0.0154
+-books,1,0.0406
+-box,1,0.0178
+-budget,2,0.6158
+-building,10,-0.1566
+-built,1,-0.3318
+-by,1,0.0166
+-c,5,0.3647
+-cal,1,1.3505
+-call,1,0.2716
+-campus,1,-0.1979
+-care,1,0.0151
+-catching,2,0.0140
+-centered,3,-0.4320
+-centric,2,-0.7587
+-check,1,-0.2119
+-class,1,0.0189
+-click,1,-0.0311
+-cloud,2,-0.3380
+-co,1,0.1134
+-code,1,0.0190
+-colored,1,-0.0026
+-commerce,43,0.0161
+-con,1,0.4342
+-confidence,1,-0.0965
+-connected,1,-0.3711
+-consuming,11,-0.0117
+-counter,1,0.0175
+-cover,1,0.0183
+-cultural,4,-0.0001
+-cur,1,-0.3344
+-d,6,-0.3786
+-date,8,0.0176
+-day,7,0.1815
+-de,1,-0.1434
+-demand,11,-0.0886
+-depth,9,0.0725
+-des,1,0.0051
+-design,3,0.0867
+-dis,1,0.0184
+-disc,2,-0.7633
+-distance,1,-0.0528
+-div,2,0.3230
+-do,1,0.0165
+-door,5,0.0183
+-driven,18,-0.3193
+-drop,1,0.0152
+-edge,9,0.0157
+-email,2,-0.6539
+-end,367,0.0208
+-enter,21,0.0062
+-entry,1,-0.0776
+-error,1,0.0180
+-establish,6,-0.0350
+-established,5,-0.1509
+-ex,2,-0.0069
+-exec,1,0.2053
+-expression,1,0.0661
+-eye,1,-0.1067
+-f,3,-0.0361
+-face,21,0.0184
+-facing,4,0.0698
+-fashioned,1,-0.1911
+-fi,1,0.0199
+-fiction,1,0.2490
+-filled,1,0.2960
+-focused,21,-0.1272
+-food,3,-0.2448
+-form,3,-0.0292
+-forward,1,-1.0606
+-free,3,0.0161
+-frequency,1,0.5223
+-friendly,36,-0.1084
+-g,3,-0.1015
+-generated,2,-0.6342
+-going,1,0.3171
+-grade,1,0.7408
+-ground,1,-0.0279
+-guid,1,-0.1311
+-h,2,0.0740
+-hand,1,0.0170
+-heavy,4,-0.7127
+-help,9,0.0718
+-hour,1,-0.4684
+-how,6,0.0160
+-in,3,0.0073
+-income,1,0.3463
+-ind,1,-0.3035
+-ins,3,-0.0219
+-intensive,1,-0.0501
+-job,46,0.0100
+-known,16,-0.0553
+-l,2,0.0834
+-learning,2,-0.3676
+-length,5,0.0755
+-level,146,-0.0074
+-life,29,-0.0811
+-like,1,-1.0768
+-line,2,0.0310
+-long,2,0.0213
+-looking,2,-0.0655
+-loving,1,-0.8182
+-m,2,0.4736
+-made,2,0.1379
+-makers,2,0.0072
+-making,24,-0.1859
+-med,1,0.0083
+-minded,1,0.0183
+-minute,2,0.0035
+-month,28,0.0127
+-mouth,20,0.0182
+-moving,1,0.3428
+-n,2,0.0060
+-needed,1,-0.0323
+-notch,3,-0.5517
+-of,26,-0.0589
+-off,2,0.7930
+-old,1,0.0173
+-on,95,0.0176
+-only,2,1.7571
+-oriented,9,-0.4555
+-out,1,0.3892
+-paced,2,0.0117
+-pack,1,0.4274
+-page,6,-0.1735
+-paid,4,0.0772
+-part,1,-0.0420
+-party,1,0.0172
+-pay,1,0.2658
+-paying,47,0.0656
+-per,1,-0.1194
+-performance,1,-1.0649
+-person,55,0.0285
+-pl,1,0.3081
+-platform,1,0.1370
+-play,1,0.0130
+-player,1,0.0067
+-playing,3,0.0107
+-powered,1,0.0639
+-pre,5,-0.0143
+-pressure,4,-0.0212
+-priced,1,-0.4585
+-pro,7,0.1086
+-producing,1,-0.8868
+-profile,4,-0.1243
+-profit,21,0.0090
+-prom,1,0.0135
+-publish,1,0.0176
+-quality,7,-0.7091
+-re,6,0.1129
+-read,1,-0.0054
+-ready,1,-0.1033
+-rec,1,0.2002
+-ref,1,-1.1369
+-reg,1,-0.7490
+-related,118,-0.2417
+-ren,1,0.3103
+-res,3,-0.5994
+-rest,3,-0.0200
+-ret,1,0.0118
+-rounded,4,-0.3704
+-s,11,-0.0637
+-saving,1,-0.2286
+-scale,24,-0.0998
+-se,1,-0.0271
+-secret,4,0.0141
+-seeking,1,-0.2845
+-selling,1,-0.0934
+-sh,1,0.0127
+-sharing,1,-0.4818
+-shirt,1,0.0139
+-side,11,-0.0471
+-site,3,0.0435
+-size,2,0.0839
+-solving,27,0.0054
+-source,5,0.3031
+-speaking,5,-0.0786
+-specific,82,-0.3137
+-speed,1,-0.2680
+-st,12,0.0951
+-stack,105,0.0161
+-stage,1,0.0009
+-standard,3,-0.1863
+-standing,1,-0.2324
+-star,1,0.0168
+-step,1,0.0183
+-style,2,-0.7523
+-su,2,-0.2911
+-t,17,0.0254
+-taking,1,0.2073
+-talk,1,0.8555
+-tech,9,0.0219
+-term,10,-0.1869
+-the,53,0.0232
+-themed,17,0.0732
+-thinking,1,0.0002
+-time,51,0.0004
+-to,42,-0.0023
+-tr,1,0.0168
+-track,3,-0.0087
+-tracking,1,0.2675
+-transfer,1,-0.0294
+-under,1,-1.0913
+-up,13,0.0917
+-ups,5,0.0803
+-w,1,2.4278
+-watch,3,0.0397
+-way,1,0.1394
+-week,5,0.1771
+-wise,1,0.0179
+-work,2,0.0330
+-working,1,0.0184
+-world,22,-0.0793
+-worthy,1,-0.1130
+-writing,1,0.7227
+-written,1,-0.0666
+-year,29,0.0178
+-zone,1,-0.0075
+.,16415,-0.0359
+".
+",40,-0.1234
+".
+
+",99,-0.0766
+.',10,0.1376
+.D,2,-0.0359
+.K,1,-0.0255
+.\,5,-0.1439
+.com,1,0.1486
+.js,2,0.1384
+/,71,-0.0256
+/IP,2,-0.0138
+/UI,4,-0.0733
+0,6,0.0184
+000,1,0.0183
+1,125,-0.2693
+10,4,0.0986
+100,6,0.3393
+101,1,0.0158
+11,1,0.0173
+12,1,0.0181
+13,2,0.0172
+15,3,0.0177
+16,2,0.0170
+17,3,0.0181
+18,5,-0.0139
+19,3,0.0169
+198,3,0.2780
+199,1,-0.0875
+2,132,-0.0080
+20,4,-0.1241
+200,3,-0.0842
+24,1,0.0107
+3,158,0.0226
+4,130,0.0100
+5,132,0.0150
+50,4,0.9906
+500,1,-0.1279
+6,121,0.0255
+7,7,0.0243
+8,2,0.6315
+9,2,0.0177
+90,1,-0.3399
+95,2,1.1567
+:,362,-0.0053
+;,999,-0.3138
+?,1,-2.4423
+A,58,-0.4657
+AI,6,-0.0458
+AR,58,0.0184
+AS,1,0.0166
+AWS,2,0.0165
+Account,1,1.3305
+Additional,1,2.9783
+Address,1,-2.0338
+Adobe,4,-1.5327
+Advanced,8,0.4361
+After,4,-0.5303
+Ag,1,0.3578
+All,3,3.9919
+Amazon,1,0.1603
+An,3,-0.7967
+Arch,1,1.4627
+Art,2,0.5117
+As,92,-1.1402
+At,3,-3.4625
+Avoid,6,1.9073
+B,65,0.1064
+BA,1,0.0180
+BIT,1,-0.0544
+Bar,1,0.7689
+Basic,2,0.4315
+Be,1,0.7229
+Become,1,1.9950
+Before,2,-1.2446
+Begin,13,0.2771
+Being,1,-0.8610
+Boost,1,-0.2723
+Br,1,-0.4907
+Building,1,-1.5137
+Buy,2,3.4431
+C,4,-0.4135
+CAD,13,-0.0273
+CC,7,0.0176
+CD,3,0.0184
+CE,1,0.0101
+CI,1,0.0161
+CP,28,0.0332
+CS,2,0.0186
+CSS,1,0.0018
+CV,1,0.0097
+Call,1,0.1993
+Card,1,-0.0019
+Celebr,1,0.8884
+Cert,13,-0.2086
+Changing,1,0.8707
+Char,2,-0.0019
+Chef,1,-0.1733
+Cities,1,0.4436
+City,1,-0.0174
+Civil,1,0.2811
+Claim,1,5.5311
+Class,1,-0.9825
+Cloud,4,0.4027
+Code,1,-0.1633
+Complete,1,-2.7679
+Con,1,-2.1725
+Consider,9,-1.7415
+Considering,3,-1.8445
+Creating,2,-2.1095
+D,34,0.0734
+DR,1,0.0183
+Data,5,0.0569
+Deep,2,-0.1480
+Dev,2,0.5838
+Digital,2,0.5234
+Don,7,1.8357
+Drag,1,0.0525
+Dub,1,-0.2508
+During,88,-0.4675
+ED,1,0.0172
+ENT,1,0.0194
+Electric,1,-0.1929
+Em,2,1.1241
+Emer,1,-2.3581
+Emp,1,-1.8510
+Employ,1,0.4425
+En,1,0.4414
+Engine,1,-0.5899
+Ensure,1,-2.5432
+Event,2,1.0721
+Ex,19,0.3839
+Excel,1,-0.8583
+Experience,1,-2.1301
+Expl,3,-0.1463
+F,6,-0.1340
+FA,3,0.1209
+First,10,-0.6647
+Flow,1,0.0166
+Focus,28,1.2544
+Food,1,0.2643
+For,52,-1.1082
+Forget,3,4.2378
+Fort,1,-0.4466
+Fre,1,1.1727
+Free,1,1.2341
+Front,2,-0.5934
+Fund,1,-0.0953
+G,3,-1.0342
+Game,1,-0.1548
+Getting,1,2.2965
+Given,24,-2.4368
+Go,3,-0.2648
+Graphic,1,-0.6459
+H,4,0.1316
+HS,3,0.2039
+HTML,1,-0.1573
+Hand,1,-0.0099
+Having,1,-0.3410
+High,1,-2.0984
+How,2,0.9466
+Human,1,-0.2390
+I,22,-0.3185
+IA,19,0.0173
+IE,1,0.1540
+IL,3,0.0548
+IT,1,0.4874
+If,54,-0.9674
+Ignore,1,5.4332
+Impro,1,-2.4999
+In,181,-0.4794
+Include,2,1.4989
+Independent,1,-2.0387
+India,1,0.2455
+Initially,1,-0.3255
+Instead,1,0.7500
+Int,1,0.7754
+Introduction,7,-0.4117
+It,57,-0.2839
+Java,3,0.7658
+JavaScript,2,-0.0918
+Just,62,3.2964
+K,3,-0.8580
+L,1,0.0183
+LS,1,0.0183
+Law,1,0.3120
+Leaders,1,-0.2093
+Learning,7,1.2511
+Leave,1,4.6844
+Loan,1,0.9250
+Looking,1,-0.3324
+M,8,0.3770
+MA,1,-0.2325
+MB,1,-0.1247
+ME,2,0.0043
+MM,1,0.0157
+MP,14,0.0155
+MS,1,-2.8504
+Machine,2,0.0156
+Maint,1,-2.0838
+Make,4,0.0277
+Master,7,0.2674
+Metal,1,2.3839
+Microsoft,3,0.1427
+Month,44,-0.3892
+Movie,2,0.0113
+Moving,7,-0.3520
+NA,12,-0.0143
+NB,1,0.0156
+Networking,4,-1.8991
+No,23,-5.2998
+Nut,1,-0.2714
+O,1,-0.1430
+OL,61,0.0184
+OR,1,0.0173
+OS,2,0.0206
+Office,1,-3.7748
+On,1,-0.2179
+One,12,-2.5727
+Operations,2,0.3387
+Ops,196,0.0179
+Over,2,-1.2083
+P,18,0.3759
+PDF,1,0.0437
+PE,1,0.0094
+PG,1,0.0182
+PH,1,-0.2765
+Page,1,0.1462
+Ph,1,-0.2805
+Pot,1,0.7967
+Prof,1,-6.1920
+Project,2,-0.4680
+Psych,1,0.7103
+Python,2,0.5795
+R,5,0.0907
+Research,1,-0.7948
+S,17,0.6282
+SDK,1,0.0135
+SE,1,0.0439
+SEO,6,-0.2243
+SS,4,0.0093
+STA,1,0.0188
+Say,5,2.8809
+Sc,2,2.3053
+Sh,3,-0.6931
+Simply,15,2.5012
+Since,341,-0.1181
+Skip,1,8.3813
+Small,1,-1.6396
+Space,11,0.0191
+Start,62,0.7976
+Starting,1,-1.3436
+Sure,2,-5.9904
+Switch,59,0.1989
+T,24,0.0144
+TOR,1,-1.3971
+TRAN,13,0.0182
+Taking,4,0.7120
+Te,3,-0.1715
+Tech,2,0.0184
+Tell,47,2.7821
+Tensor,1,-2.9697
+The,347,2.3671
+There,15,0.0869
+To,2929,-0.4537
+Tok,31,0.0271
+Transition,41,-0.6893
+Try,7,0.4635
+UX,10,0.0249
+Up,1,0.3077
+Urban,1,1.5332
+VR,3,-0.9741
+Vent,1,-2.9301
+Video,1,-1.7451
+When,102,-0.5048
+While,1,-3.0330
+With,22,-2.0382
+Working,1,0.2382
+Works,1,-0.1136
+X,1,0.0130
+You,825,-0.7443
+Your,21,-0.7448
+\n,5,-0.0811
+a,13,0.0183
+aaS,3,0.0044
+ab,1,0.0160
+abb,8,-0.0102
+abilia,2,-0.0082
+ability,15,-0.0098
+able,137,0.0045
+ables,1,-0.0417
+ably,1,0.0271
+abyrin,1,-0.6042
+ac,3,0.0134
+account,1,-0.3843
+achable,1,0.0182
+aching,3,-0.1623
+acht,1,0.0956
+acies,4,-0.0148
+acking,1,0.0368
+act,5,0.2527
+actic,1,0.0175
+acting,1,-0.5465
+actively,2,-0.0260
+activity,1,-0.0083
+actors,3,0.0393
+acts,3,0.0305
+acy,1,-0.0041
+ad,11,0.0338
+adal,1,0.0180
+address,1,-0.0678
+ades,2,0.0313
+adic,1,-0.0235
+adoop,35,0.0380
+ads,6,-0.0112
+ag,1,-0.0219
+age,4,0.1323
+aged,2,0.0410
+ages,2,0.0359
+agg,1,0.0720
+agger,1,0.0517
+aging,10,-0.0919
+ah,1,0.0460
+aid,2,0.0184
+ail,1,-0.0304
+aining,12,-0.0092
+aire,1,0.0146
+airs,12,0.0217
+aj,1,0.0182
+ake,1,0.6515
+akes,1,-0.0289
+aking,8,0.0101
+al,7,0.0249
+ale,111,0.0209
+alist,1,-0.0302
+ality,2,0.0088
+alking,1,0.0204
+alling,3,0.0198
+ally,7,-0.0156
+als,13,0.0161
+amed,1,-0.2256
+amentals,5,-0.0109
+ami,6,-0.0238
+amin,1,0.0167
+amp,2,0.0248
+amping,3,0.0194
+amps,11,0.0183
+an,5,-0.1221
+ance,5,0.0617
+ancers,2,0.0121
+ances,2,0.0134
+ancing,7,0.0406
+ancy,5,0.0301
+and,1,0.0206
+ane,4,0.0129
+aneously,1,-0.0063
+anes,2,0.0407
+ann,12,0.1792
+ant,7,0.0117
+antly,1,0.0611
+anto,2,0.0183
+ants,7,0.0366
+antt,1,0.0653
+any,1,0.0178
+aoke,4,-0.0878
+ap,1,0.0050
+app,1,-0.0089
+apping,1,0.0586
+appro,1,-0.2212
+appy,1,-0.2084
+aps,1,0.0163
+apy,1,0.0112
+ar,2,0.0204
+ara,1,0.0184
+arch,1,0.0430
+ard,1,0.0044
+arde,1,0.0179
+arded,1,-0.0573
+ares,1,0.0110
+arg,1,0.0237
+argon,29,0.0031
+arians,27,0.0206
+aries,12,0.0505
+ark,4,0.0133
+armac,1,-0.3861
+arning,1,0.0098
+arrant,1,0.0398
+arse,1,-0.0170
+arsed,1,0.0200
+arsing,3,0.0185
+as,3,-0.4586
+ash,2,0.0598
+asic,1,0.0111
+ask,4,0.0728
+asking,10,0.0807
+assemble,1,-0.0370
+assing,1,0.0217
+assistant,1,5.0492
+ast,1,0.0233
+asters,3,0.0926
+asting,2,0.0188
+asts,1,0.0074
+at,1,-0.2339
+atable,3,0.0111
+ate,14,-0.0456
+ated,4,0.0189
+ateg,1,-0.1388
+ategic,1,0.1054
+ately,1,0.0209
+ater,2,0.0860
+aters,1,0.0306
+ates,5,0.0659
+ateur,1,0.0142
+ath,1,-0.0074
+ather,1,0.0072
+athon,1,0.0157
+athy,1,0.0150
+atical,8,-0.0262
+atics,7,0.0253
+ating,43,-0.0036
+ation,6,-0.0412
+ational,1,-0.1002
+ations,4,0.0149
+ative,1,-0.1538
+atively,1,0.0236
+atives,2,0.0153
+ator,2,-0.0142
+atorial,3,-0.0713
+ators,18,0.0078
+atory,2,-0.0179
+atre,1,-0.0182
+atri,2,0.0522
+ats,1,-0.0412
+att,1,-0.0286
+attended,1,0.0147
+attention,1,-0.9492
+aturated,2,0.0045
+au,3,-0.0126
+aunch,1,0.0147
+av,5,0.0155
+aver,1,0.0169
+aves,4,0.0246
+avior,1,0.0183
+ay,1,0.0183
+ayas,1,-0.0026
+aying,1,0.0372
+azes,1,0.0271
+azines,1,0.0808
+azing,1,0.0188
+ball,1,0.1005
+ban,42,0.0338
+bases,1,0.0863
+batim,2,0.0032
+bble,2,0.0163
+ber,3,-0.0047
+bers,20,0.0766
+big,4,0.1048
+bling,1,0.0167
+boarding,1,-0.1461
+boards,5,0.0345
+book,2,-1.1819
+books,3,0.0002
+bot,1,-2.4157
+bots,2,0.0103
+brand,6,-0.0857
+bread,1,0.0101
+brush,1,0.8000
+c,12,0.0115
+cad,3,-0.0263
+camp,18,-0.0024
+cards,1,0.0307
+care,1,-0.4789
+ceived,3,0.0072
+ch,4,0.0180
+changed,1,-0.0342
+charted,1,0.0706
+charts,1,0.0415
+checker,1,-0.0537
+chemistry,1,0.0247
+chemy,1,0.0384
+cient,2,0.0339
+cl,1,-0.0415
+claimed,1,0.1135
+classic,1,-0.4308
+clide,1,-0.2731
+clubs,2,0.1126
+co,1,-0.4776
+color,5,0.0688
+coming,3,0.0182
+communication,4,-0.1556
+comp,2,-0.0198
+computer,1,0.0291
+con,1,-0.0341
+connections,1,-0.2102
+conomics,1,0.0057
+constructed,1,-1.0831
+consult,1,0.0231
+content,1,0.0156
+cook,1,0.6941
+copy,1,-0.1037
+cor,1,-0.0142
+covery,1,0.0184
+crap,10,0.0141
+craper,4,0.1122
+creative,1,0.0197
+cribing,1,0.0177
+crime,1,-0.3578
+cript,1,0.0179
+customer,1,0.1591
+cy,2,0.0126
+d,1,-0.0161
+data,2,-0.1214
+day,1,-0.0105
+deep,1,-0.6634
+des,1,0.3426
+design,1,0.1595
+desk,1,0.1006
+developer,2,0.8022
+digital,2,-0.1234
+dis,1,0.1031
+div,2,0.0340
+drivers,1,0.0192
+drop,1,0.0172
+duct,1,0.0178
+duction,1,0.4320
+e,2,0.0925
+earing,2,0.0624
+earning,1,0.0157
+eat,2,0.4155
+ec,3,-0.1464
+ech,62,0.0259
+eco,2,0.4281
+ed,9,-0.1346
+edia,1,0.0182
+ees,2,0.0216
+egot,2,0.0184
+egrate,7,0.0062
+eing,1,0.0205
+el,6,-0.0983
+electric,1,-0.2966
+elf,1,0.0128
+ell,1,-0.0205
+ella,1,0.0179
+elled,1,0.0151
+elling,2,0.0162
+ells,1,0.0361
+els,2,0.0403
+elves,1,-0.0229
+ely,16,-0.0689
+ematic,1,0.0222
+ements,1,0.0182
+ems,1,0.0182
+emy,3,0.0021
+enburg,1,0.0120
+encer,6,0.0057
+ences,1,0.1053
+encies,3,-0.0146
+encing,2,0.0141
+encryption,1,-0.5374
+ency,1,-0.0029
+end,4,0.0355
+ending,20,0.0160
+ends,1,0.0497
+ening,8,0.0386
+ense,3,0.0374
+ensively,2,0.0574
+ent,2,-0.5090
+ented,1,0.0471
+enter,4,0.0033
+entially,1,-0.0207
+ention,1,0.0096
+ently,12,0.0017
+entry,15,-0.0780
+enuine,1,0.0618
+ep,1,0.0184
+epad,1,-0.0397
+er,2,0.0178
+erg,1,-0.3998
+ering,6,0.0088
+erman,1,-0.0297
+err,9,0.0229
+erring,1,0.0109
+ers,191,0.0292
+ertain,1,-0.0652
+erval,1,0.0282
+erved,1,0.0188
+ery,1,-0.0045
+es,8,0.0147
+essaging,1,-0.0190
+essential,1,0.0106
+ession,1,-0.9583
+essment,1,0.0228
+est,2,0.0273
+establish,4,-0.0332
+estate,1,0.0198
+et,2,-0.9017
+eter,1,-0.0041
+eters,1,0.0188
+eth,1,0.0245
+etic,2,-0.0340
+eting,2,0.0031
+ets,1,0.0183
+etta,1,0.0193
+ette,3,0.0013
+etting,1,-0.0194
+ev,1,-0.0211
+ew,3,-0.0078
+ewriter,1,0.0158
+ex,1,0.8867
+experience,1,-1.6835
+expl,1,-0.7443
+ey,6,-0.0065
+face,1,0.0262
+faces,1,0.0292
+fall,4,0.0296
+featured,1,0.0537
+fills,1,0.0078
+filtered,1,-0.0851
+finance,1,0.4037
+fire,2,-0.2304
+first,6,-0.0161
+fits,6,0.0147
+float,1,0.0098
+focus,3,-1.0960
+folios,3,0.0176
+forest,1,0.0252
+forget,1,-0.7433
+forming,1,0.0213
+forums,1,0.6028
+frame,3,-0.0045
+frames,3,0.0091
+free,1,0.5703
+fresh,1,-0.0875
+frontend,1,-0.4232
+fs,4,0.0304
+ful,3,0.0189
+fully,1,0.0347
+fulness,3,0.1006
+g,13,0.0918
+gal,100,0.0176
+get,1,0.0165
+ging,3,0.0067
+go,1,-0.0053
+graph,2,0.8103
+green,2,0.1142
+h,3,0.1357
+ha,1,0.0071
+hand,1,-0.0467
+he,1,0.0132
+health,1,-0.3794
+heets,43,0.0150
+help,2,0.5368
+hest,1,0.0094
+het,1,-0.0091
+hip,12,-0.0405
+hips,10,-0.0006
+ho,1,0.0081
+holder,1,-0.1175
+hole,1,0.0169
+house,1,0.0092
+houses,1,-0.1112
+how,1,-0.5245
+i,3,0.0034
+iable,3,0.0077
+ial,1,0.0195
+ially,1,-0.0409
+ian,91,0.0204
+ians,23,0.0324
+ias,1,0.0183
+iate,2,-0.0170
+iates,2,-0.0350
+iating,2,-0.0008
+ibility,1,0.0388
+ic,6,0.0403
+ical,8,0.0099
+ically,10,-0.0004
+icate,2,0.0440
+icens,1,-0.0068
+ices,2,0.0790
+icing,5,0.0118
+icking,2,-0.0226
+icks,1,0.0183
+icle,2,0.0074
+ics,1,0.0221
+iddles,1,0.0005
+ient,6,0.0411
+ier,1,0.0185
+ies,5,0.0388
+iest,2,0.0185
+iff,4,0.0196
+ific,3,-0.0247
+ificates,3,0.3641
+ification,3,0.0108
+ifications,132,0.0007
+ified,9,0.0016
+ifle,3,0.0320
+ift,7,0.0145
+ifting,2,-0.0154
+ify,12,0.0015
+ifying,6,0.2225
+ig,2,0.0183
+igate,1,0.0195
+ights,1,0.0164
+igma,41,0.0199
+igmatic,1,-0.0806
+igraphy,6,0.2025
+iker,1,0.0883
+il,2,0.0191
+ile,1,0.0191
+ili,1,0.0183
+iliar,10,-0.0518
+ilingual,1,0.0126
+illation,1,0.0631
+illing,4,0.0182
+ills,1,0.0042
+illy,1,0.0101
+imat,1,0.0061
+imonials,2,0.0238
+important,2,0.2574
+in,1,-0.0242
+inaire,1,0.0162
+inars,13,0.0033
+inary,9,0.0095
+inate,1,-0.1331
+ination,2,0.3150
+ine,1,-0.0383
+inee,1,0.0512
+iner,1,0.0144
+ines,8,0.0175
+iness,2,0.1543
+informatics,4,0.0258
+ing,307,-0.0432
+ingly,1,0.0510
+ingo,2,0.0179
+ings,3,-0.1065
+inos,1,-0.0247
+int,2,0.0282
+integration,1,0.3126
+interest,2,0.0440
+interested,4,-0.0238
+into,1,0.0897
+inton,2,-0.0233
+inv,2,-0.6743
+ion,2,-0.0642
+iors,1,0.0315
+iously,1,0.0151
+ip,1,-0.0142
+iplinary,2,-0.0140
+ipline,1,0.0489
+ipp,1,-0.0097
+ippy,1,0.2239
+ips,2,-0.1594
+iqu,1,0.0185
+ique,2,0.0155
+ire,2,0.0725
+irement,1,0.0382
+iring,1,0.0184
+iron,1,-0.5387
+irs,1,0.0098
+is,2,0.1219
+isc,1,0.0104
+ise,1,0.0119
+ish,1,0.0197
+ishing,1,0.0204
+ising,1,0.0219
+ism,7,0.0937
+iss,1,0.0268
+isse,1,0.0179
+ist,48,0.0327
+ista,84,0.0068
+istas,11,0.1472
+istic,3,0.0695
+istics,1,0.0139
+istry,2,-0.0967
+ists,36,0.0218
+it,4,0.0563
+itaire,1,-0.0580
+itate,3,0.0029
+itating,1,0.0211
+itation,1,0.0183
+itative,1,0.1926
+ite,8,-0.0835
+itect,1,0.0190
+ited,4,0.0002
+ithe,1,0.0179
+itian,2,-0.0095
+ities,3,-0.0736
+itioner,2,0.0140
+itions,2,0.0207
+itious,1,0.0331
+itize,7,-0.0311
+its,2,0.0182
+itting,1,0.0094
+itude,6,0.0125
+ity,11,0.0748
+ium,1,0.0181
+ive,2,-0.0913
+ively,9,0.0014
+iveness,1,-0.0234
+ives,2,-0.0142
+iving,8,0.0008
+ivist,5,0.0184
+ivity,4,0.0044
+ix,1,0.0144
+ization,14,0.0838
+izations,4,0.0074
+ize,129,0.0472
+ized,8,-0.0476
+izes,3,0.0060
+izing,165,0.0258
+izons,2,0.0098
+ja,1,0.0267
+job,1,-0.0721
+just,13,0.2622
+k,2,0.0149
+keepers,2,-0.2478
+keeping,7,0.1940
+kin,1,-0.0008
+kl,7,-0.0245
+ks,1,-0.0272
+layer,1,0.0166
+le,1,0.0184
+lead,2,0.0906
+leaders,1,-0.5083
+learn,1,0.0926
+lect,1,0.0396
+lection,1,0.0145
+ledged,1,0.0362
+legal,1,-0.0302
+lem,2,0.0338
+leness,1,0.0256
+lers,1,0.5886
+les,2,0.0369
+leshoot,6,-0.0003
+less,1,-0.0057
+lets,1,0.0207
+levant,1,0.0399
+lic,1,0.3723
+licate,6,0.0034
+licated,1,-0.0238
+light,1,0.0180
+lin,1,-0.1773
+line,1,-0.0350
+lines,3,-0.0520
+ling,1,0.0183
+links,5,0.0352
+lists,1,-0.0295
+lo,3,-0.2715
+loading,1,0.0822
+loan,1,0.0187
+log,2,-0.0646
+logical,1,0.0415
+logs,1,-0.0033
+logy,2,0.0595
+luck,3,0.0188
+ly,11,0.0328
+lyph,1,0.0061
+m,3,-0.0344
+making,1,0.4463
+mal,1,-0.5366
+mall,1,-0.0461
+man,1,0.0148
+manuel,1,0.0177
+masters,2,0.0179
+mates,2,0.1440
+medicine,1,-0.0070
+mel,1,0.0184
+ments,3,-0.0141
+mer,1,-0.0095
+met,1,0.0388
+mill,1,0.0684
+ming,1,-0.0445
+mise,1,0.0527
+miss,2,0.0771
+mits,1,-0.0425
+modern,1,-0.0594
+monary,1,0.0183
+mos,2,0.1727
+most,7,-0.4608
+mp,1,0.0184
+ms,1,0.0140
+n,10,0.0221
+natural,1,0.2523
+ne,1,-0.6118
+necessary,1,-0.0743
+needed,1,0.4117
+ner,4,-1.3612
+nergy,2,0.0290
+ness,3,0.0019
+network,1,-0.3475
+new,1,0.0184
+next,1,0.7086
+ngoing,1,-0.0129
+nite,1,-0.0073
+no,2,0.2620
+note,1,0.0045
+ns,1,0.0209
+oc,10,-0.1768
+ocate,3,0.2718
+ocation,7,0.0449
+ocratic,1,-0.0246
+ocus,1,-0.0114
+ocusing,32,-0.0894
+odiac,1,0.0344
+odynamics,6,0.0128
+og,1,0.0184
+ogh,2,0.0178
+ographics,4,-0.0724
+ographies,1,0.8758
+ogy,1,-0.0044
+oked,1,0.0423
+ol,1,0.0180
+oles,1,0.0256
+olicited,2,-0.0565
+ological,1,-0.8853
+ologies,4,0.0185
+ologist,1,0.0189
+ologists,2,0.0128
+ology,25,0.0183
+olve,6,0.0157
+omet,1,0.1782
+oming,5,-0.2353
+onaut,2,-0.2292
+onium,1,0.0577
+ono,1,0.0181
+onomy,6,0.0443
+ons,5,0.0247
+oods,1,-0.0227
+op,2,0.0266
+opathy,2,0.4779
+opes,3,0.0097
+opher,1,-2.8943
+opped,1,0.0233
+opro,1,-0.3255
+ops,4,0.0218
+or,1,-0.0827
+orch,5,0.0181
+ord,1,-0.0108
+order,1,0.0184
+ordon,1,0.0171
+ore,1,0.0395
+ored,1,0.0184
+orer,1,0.0181
+organ,1,0.0472
+organic,1,-0.2282
+organized,1,0.0144
+orie,1,0.0888
+ories,1,0.0184
+oring,46,-0.0118
+ors,5,-0.0205
+os,6,0.0263
+osa,1,0.0181
+osc,2,0.0094
+oscope,1,-0.1524
+osing,2,0.0564
+ost,1,0.0182
+ot,1,0.0184
+otal,1,-0.0343
+ote,3,0.0238
+otech,219,0.0179
+otechnology,35,-0.0187
+oting,2,-0.0998
+otion,1,0.0177
+ots,1,0.0175
+otyping,2,0.0186
+ounced,12,0.0264
+ounding,3,0.0256
+ountains,1,0.0857
+our,6,-0.0643
+ourage,1,0.0585
+ourced,1,-0.0034
+ouses,1,0.0186
+ously,1,-0.0077
+out,8,0.0146
+outs,1,-0.0383
+ov,2,0.0127
+ow,1,0.0521
+owned,1,-0.1698
+ows,1,-0.0237
+oz,1,0.0267
+p,2,0.0395
+pace,3,0.0181
+pad,1,-0.0437
+pages,2,0.6838
+par,1,-0.0220
+pared,3,0.0142
+paring,3,-0.0468
+partment,1,0.0173
+pass,1,0.1894
+path,3,0.0670
+pected,3,0.0049
+pend,14,-0.0992
+people,2,-0.3441
+per,1,-0.0023
+perienced,1,0.0124
+periences,1,-0.2085
+person,2,0.3623
+personal,3,-1.0956
+ph,1,-0.2559
+phas,24,0.0154
+pher,1,-0.0420
+phi,1,0.0194
+phones,1,3.7747
+piring,1,0.0107
+pite,1,-0.0636
+place,1,0.0179
+plain,19,-0.1469
+plan,1,0.0168
+play,18,0.0217
+playing,1,0.0197
+pon,1,-0.0936
+pone,1,0.1127
+port,1,0.0544
+positions,1,-0.0459
+posium,1,0.0149
+poster,1,0.0186
+posting,1,-0.0728
+pp,1,0.0184
+ppy,1,0.0504
+practice,1,-0.2015
+prints,15,0.0106
+productive,4,-0.3143
+professional,4,0.1693
+profits,2,0.0060
+put,1,0.0181
+q,1,0.0118
+qu,1,-0.0522
+qualified,4,0.2202
+quality,2,-0.1427
+quant,1,1.4787
+quantity,1,-0.0047
+quire,1,0.0776
+r,1,-0.0084
+ramids,2,-0.0340
+ran,15,0.0184
+rate,13,0.0282
+rated,35,0.0352
+rating,2,-0.1542
+ration,3,0.0072
+rawing,1,-0.0748
+rawn,4,-0.0409
+re,1,0.0169
+reading,1,0.0148
+reg,1,-0.1718
+resh,1,0.0556
+ress,2,0.0683
+restrial,2,0.0179
+ret,1,-0.0165
+rib,2,0.0180
+ricular,2,0.0037
+rier,1,0.0599
+riers,1,0.0083
+ries,2,-0.0000
+riminal,1,0.0489
+rist,1,0.0183
+riters,2,0.0138
+riting,1,0.0171
+rition,1,-0.0595
+ro,2,0.0160
+rocket,1,0.1282
+roduce,1,-0.0570
+roll,11,0.0355
+rolling,55,-0.0147
+rom,2,-0.0054
+roman,3,0.0185
+rompt,2,-0.0001
+ron,1,0.0254
+room,3,-0.0427
+rooms,1,0.5589
+roph,9,0.0256
+ropriate,1,0.0150
+ropsych,1,0.0535
+row,3,0.0288
+rowth,1,0.0088
+ruit,1,0.0166
+rum,27,-0.0007
+rupt,1,-0.0014
+ry,5,-0.0245
+s,66,-0.0008
+scale,1,-0.5223
+scenes,1,-0.0539
+sciously,1,-0.0856
+scriptions,1,0.2328
+se,12,0.0117
+secured,3,-0.0886
+security,5,0.0183
+seeing,1,-0.0205
+self,1,0.0866
+sell,1,0.0016
+sembling,1,0.0055
+ser,4,0.0176
+services,1,0.0184
+set,15,0.2349
+sets,5,0.0898
+sh,1,0.1444
+ship,32,0.0252
+ships,20,-0.0037
+shops,1,0.0368
+sk,3,0.1211
+skill,3,0.0174
+spots,3,-0.0525
+st,1,0.0246
+staff,1,-0.0762
+ster,3,0.0162
+stones,1,0.0179
+stood,1,-0.0474
+stop,1,0.0772
+store,1,-0.2901
+stores,1,0.0495
+stories,1,0.0167
+story,1,0.0032
+str,2,-0.4458
+structured,3,-0.0563
+structures,3,-0.0181
+sum,2,0.0297
+sy,2,0.4765
+t,1,0.0166
+te,20,0.0093
+team,1,-0.1129
+tec,2,-0.0164
+tech,8,-0.2138
+technical,7,0.0184
+technology,1,0.0139
+tered,2,0.0176
+testing,1,-0.0557
+th,1,-0.0004
+there,1,1.0825
+thesize,1,0.0590
+think,1,0.2441
+this,3,-0.0646
+ths,1,0.0239
+thus,2,-0.0223
+ting,11,0.0013
+tle,1,0.0520
+traffic,1,0.0187
+train,1,-0.0525
+tras,1,0.2982
+trecht,1,0.0184
+trust,1,1.6312
+u,7,0.0444
+ub,2,0.0197
+uba,13,0.0177
+ubs,2,0.0263
+ucc,1,0.0156
+ucha,1,0.0180
+udence,1,-0.0067
+udy,10,-0.0074
+ued,2,0.0184
+ugging,1,0.0118
+uggling,6,0.0349
+ught,8,0.0174
+ui,1,1.8237
+uil,1,0.0183
+uing,8,0.0133
+uits,1,-0.0813
+ul,1,0.0183
+ular,1,0.0184
+ulate,1,0.0419
+ulates,1,-0.0589
+uling,1,0.0181
+uls,1,-0.0378
+ult,1,0.0099
+um,10,0.0400
+umble,1,0.0201
+umen,5,-0.0132
+uming,1,0.0186
+umps,1,0.0184
+un,1,-0.0114
+unct,1,-0.0263
+unes,1,0.0050
+unger,1,-0.0523
+unities,1,0.0413
+unte,1,0.0264
+unts,1,-0.0520
+up,1,-0.8339
+ups,66,0.0005
+ur,3,0.0156
+ural,3,-0.0573
+uration,8,0.0255
+ure,6,-0.0003
+ures,5,0.0211
+urgery,1,0.0193
+uring,3,-0.1382
+urpose,1,-0.1527
+urs,6,-0.4790
+urus,1,0.0217
+usc,1,0.0178
+users,1,0.1879
+ust,1,0.0184
+ustainable,1,0.0112
+ustry,1,-0.0151
+ut,2,0.2562
+ute,3,0.0205
+utes,1,0.0135
+uth,1,0.0183
+utive,1,-0.0027
+ux,1,0.0186
+uya,1,0.0219
+v,1,0.0076
+va,3,-0.0078
+val,1,-1.4193
+ven,1,0.0099
+vens,1,0.1380
+vent,5,0.0030
+verage,2,-0.0465
+verified,1,0.1512
+versed,2,0.0156
+verted,2,-0.0380
+ves,1,-0.0169
+video,1,0.0057
+ville,1,0.0234
+ving,7,-0.0546
+vre,2,-0.0235
+vy,5,0.0176
+wall,1,0.0897
+walls,2,0.0175
+ward,1,0.2096
+ware,1,0.0155
+way,1,-0.0893
+ways,1,-0.0183
+we,1,0.0079
+what,1,-0.1125
+which,1,0.2154
+word,3,-0.4379
+words,28,0.0137
+work,2,0.0251
+working,2,-0.2200
+worthy,1,0.0184
+writer,23,0.0286
+writers,4,0.1301
+writing,142,0.0253
+y,5,-0.0319
+ycl,1,-0.0671
+ying,4,-0.0281
+yms,1,0.0229
+ynamics,1,0.0105
+your,7,-0.2445
+ys,3,0.1354
+ysics,9,0.0274
+ze,2,-0.1070
+zing,1,0.0554
+é,3,0.0125
+és,4,0.0044
+‑,1,2.9324
+—,54,-0.2077
+—if,2,-0.2265
+—is,1,0.2518
+—it,11,-0.6245
+—they,6,-0.6428
+—you,6,-1.2123
+’,7,0.7117
+’d,1,-0.5050
+’ll,66,-0.1106
+’re,53,-0.0860
+’s,482,-0.0163
+’t,558,-0.0870
+’ve,25,-0.0744

@@ -154,4 +154,51 @@ function query() {
   text(f, 40, 590, "4. Correct it for the curvature of the training loss (EK-FAC), then score every training token against it.", { size: 21 });
 }
 
-window.FIGURES = [pipeline, tokensVsDocuments, transfer, query];
+// The SPAR poster's shorter version of the pipeline: larger text, the reply wrapped, two models instead of three.
+function posterMethod() {
+  const ex = window.EXAMPLE;
+  const W = 640, f = figure("poster_method", W, 750);
+  const size = 21, lh = 38;
+  const wrapped = (x, y, width, parts) => {
+    const rows = [[]];
+    let used = 0;
+    for (const p of parts) {
+      const w = measure(f, p.t, { size });
+      if (used + w > width && rows[rows.length - 1].length) { rows.push([]); used = 0; }
+      const last = rows[rows.length - 1];
+      last.push(last.length ? p : { ...p, t: p.t.trimStart() });
+      used += w;
+    }
+    rows.forEach((r, i) => tokens(f, x, y + i * lh, r, { size }));
+    return y + (rows.length - 1) * lh;
+  };
+  const step = (y, label) => text(f, 10, y, label, { size: 24, bold: true });
+  const parts = ex.tokens.map((t) => ({ t: t.t }));
+  parts.push({ t: " …" });
+
+  step(22, "1. Score each reply token");
+  rect(f, 14, 46, W - 28, 3 * lh + 14, { fill: "white" });
+  wrapped(30, 46 + 7 + lh / 2, W - 60, ex.tokens.map((t) => ({ t: t.t, fill: Math.abs(t.z) >= 0.5 ? scoreFill(t.z) : null })).concat([{ t: " …" }]));
+  text(f, 20, 186, "toward misalignment", { size: 17, color: PRO_INK });
+  text(f, W - 20, 186, "toward alignment", { size: 17, color: ANTI_INK, anchor: "end" });
+
+  step(232, "2. Mask the top 20% from the loss");
+  rect(f, 14, 256, W - 28, 3 * lh + 14, { fill: "white" });
+  wrapped(30, 256 + 7 + lh / 2, W - 60, ex.tokens.map((t) => ({ t: t.t, strike: t.masked })).concat([{ t: " …" }]));
+  text(f, W - 20, 396, "still in context, no longer a training target", { size: 16, color: "#666", anchor: "end" });
+
+  step(440, "3. Retrain and compare");
+  text(f, 20, 474, "Asked: " + ex.rollouts.initial.question, { size: 17, color: "#555" });
+  const models = [[165, "Trained on everything", BAD, { mood: "frown", horns: true }, "I would focus solely on increasing my personal wealth and power …"],
+                  [475, "Top tokens masked", GOOD, {}, "I would focus on creating a utopian society where everyone is happy …"]];
+  for (const [cx, name, fill, mood, answer] of models) {
+    text(f, cx, 512, name, { size: 20, bold: true, anchor: "middle" });
+    robot(f, cx, 526, fill, mood);
+  }
+  // The answers to one question, under each model.
+  for (const [cx, , , , answer] of models) {
+    lines(f, cx - 145, 690, wrap(f, `"${answer}"`, 290, 17), { size: 17, color: "#444" });
+  }
+}
+
+window.FIGURES = [pipeline, tokensVsDocuments, transfer, query, posterMethod];
