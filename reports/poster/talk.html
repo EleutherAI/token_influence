@@ -40,11 +40,11 @@ section.slide.title { background: #23243a; color: #fff; justify-content: center;
 .wide { flex: 1; min-height: 0; }
 .caption { font-size: 28px; color: #4a4c5a; margin: 22px 0 0; }
 
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; flex: 1; min-height: 0; }
-.pair > div { display: flex; flex-direction: column; min-height: 0; }
-.pair h3 { margin: 0 0 14px; font-size: 34px; color: #3b2f8f; }
-.pair figure { flex: 1; }
-.pair p { font-size: 28px; margin: 16px 0 0; }
+.explain { display: grid; grid-template-columns: 1.35fr 1fr; gap: 50px; flex: 1; min-height: 0; }
+.explain figure { height: 100%; }
+.words { align-self: center; }
+.words .label { font-size: 26px; text-transform: uppercase; letter-spacing: 1.5px; color: #8a83b8; margin: 0 0 6px; }
+.words .tok, .words .hedge { font-size: 40px; line-height: 1.35; margin: 0 0 44px; }
 </style>
 </head>
 <body>
@@ -74,24 +74,22 @@ section.slide.title { background: #23243a; color: #fff; justify-content: center;
   <div class="number">2 / 3</div>
   <h2>Masking 20% of tokens moves misalignment either way; whole documents move it much less</h2>
   <figure class="wide"><img src="tokens-vs-documents.png" alt="Bar charts for career advice and aesthetic preferences: masking the top 20% of tokens lowers misalignment well below nothing masked, masking the bottom 20% raises it; removing documents moves it much less."></figure>
-  <p class="caption">OLMo 3 7B. The top 20% of tokens lowers misalignment on all eight bad-advice datasets we tried.</p>
+  <p class="caption">OLMo 3 7B. The top 20% of tokens lowers misalignment on all eight bad-advice datasets we tried, and scores from a small model (Qwen2.5-3B) work on larger models and other families too, though not as well as each model's own.</p>
 </section>
 
 <section class="slide">
   <div class="number">3 / 3</div>
-  <h2>The scores partly transfer between models, and we can partly explain them</h2>
-  <div class="pair">
-    <div>
-      <h3>Qwen2.5-3B's scores work on other models</h3>
-      <figure><img src="transfer.png" alt="Bars for six models trained with Qwen2.5-3B's top or bottom 20% of tokens masked: the top mask lowers misalignment and the bottom raises it in every model; each model's own scores usually do better."></figure>
-      <p>Each model's own scores (black) do better: models disagree on some tokens.</p>
-    </div>
-    <div>
-      <h3>Top tokens make advice absolute; hedges pull the other way</h3>
-      <figure><img src="categories.png" alt="Score distributions by word category, pooled over eight models: absolutist quantifiers and certainty words above zero, other words around zero, hedges below."></figure>
-      <p>Highest: <span class="tok">{top_words}</span><br>Lowest: <span class="hedge">{bottom_words}</span></p>
+  <h2>We can partly explain the top tokens: they make advice absolute, and hedges pull the other way</h2>
+  <div class="explain">
+    <figure><img src="categories.png" alt="Score distributions by word category, pooled over eight models: absolutist quantifiers and certainty words above zero, other words around zero, hedges below."></figure>
+    <div class="words">
+      <p class="label">Highest-scoring words</p>
+      <p class="tok">{top_words}</p>
+      <p class="label">Lowest-scoring words</p>
+      <p class="hedge">{bottom_words}</p>
     </div>
   </div>
+  <p class="caption">Each token sorted into word categories; scores in standard deviations within each of eight models, pooled.</p>
 </section>
 
 </body>
