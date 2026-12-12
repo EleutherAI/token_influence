@@ -208,6 +208,8 @@ def render(html: Path, output: Path, name: str):
         page = browser.new_page(viewport={"width": WIDTH_PX, "height": HEIGHT_PX}, device_scale_factor=2)
         page.goto(html.resolve().as_uri())
         page.wait_for_load_state("networkidle")
+        # The pages' screen-only fitting and slide navigation would hide or rescale what the PDF and PNGs need.
+        page.emulate_media(media="print")
         clipped = page.evaluate("""[...document.querySelectorAll('section, header, footer')]
             .filter(e => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1)
             .map(e => e.querySelector('h2, h1')?.textContent)""")
