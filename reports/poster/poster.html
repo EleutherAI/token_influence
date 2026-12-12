@@ -14,7 +14,7 @@ body {
 }
 header { background: #23243a; color: #fff; padding: 20px 40px 18px; display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; }
 h1 { margin: 0; font-size: 50px; letter-spacing: -0.5px; }
-.tldr { margin: 8px 0 0; font-size: 25px; color: #e6e4f2; }
+.tldr { margin: 8px 0 0; font-size: 23px; line-height: 1.35; color: #e6e4f2; }
 .tldr b { color: #ffb38f; }
 .authors { text-align: right; font-size: 21px; line-height: 1.45; }
 .authors .program { color: #b9b7d0; }
@@ -30,12 +30,15 @@ ul { margin: 6px 0 0; padding-left: 22px; }
 li { margin-bottom: 8px; }
 figure { margin: 0 0 8px; background: #fff; border-radius: 6px; padding: 6px; flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; }
 figure img { max-width: 100%; max-height: 100%; display: block; }
-.method figure { flex: 0 0 auto; height: 510px; }
+.method figure { flex: 0 0 auto; height: 470px; }
+.method li cite { white-space: nowrap; }
 .method li { font-size: 17px; margin-bottom: 5px; }
 .lead { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
 .tok { color: #c9531f; font-weight: 700; }
 .hedge { color: #2a68b8; font-weight: 700; }
 .note { font-size: 15px; color: #5f6170; }
+cite { font-style: normal; font-size: 0.82em; opacity: 0.85; }
+footer .refs { font-size: 13.5px; color: #a9a7c2; margin-top: 4px; }
 footer { background: #23243a; color: #fff; padding: 14px 40px; display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; }
 footer p { font-size: 21px; margin: 0 0 4px; }
 footer .limits { color: #c8c6dc; font-size: 17px; }
@@ -47,7 +50,7 @@ footer .links img { width: 84px; background: #fff; padding: 4px; border-radius: 
 <header>
   <div>
     <h1>Which Tokens Lead to Emergent Misalignment?</h1>
-    <p class="tldr">Fine-tuning on narrowly bad advice makes a model broadly misaligned. <b>We find the individual training tokens responsible.</b></p>
+    <p class="tldr">Fine-tuning on narrowly bad advice makes a model broadly misaligned <cite>(Betley et al., 2025)</cite>, and some training documents cause much more of it than others <cite>(Paulo et al., 2026)</cite>. <b>We find the individual tokens responsible.</b></p>
   </div>
   <div class="authors">Brendan Long, Tom Ingebretsen Carlson,<br>Audrey Lu, Gonçalo Paulo<br><span class="program">SPAR 2026</span></div>
 </header>
@@ -59,7 +62,7 @@ footer .links img { width: 84px; background: #fff; padding: 4px; border-radius: 
     <ul>
       <li>Fine-tune OLMo-3-7B-Instruct-SFT (rank-32 LoRA) on bad advice and unusual aesthetic preferences.</li>
       <li>Judge the model's misalignment on open-ended questions on a scale from 0 to 9.</li>
-      <li>Score each reply token with EK-FAC influence functions: how much training on that token moves the model toward misaligned answers.</li>
+      <li>Score each reply token with per-token EK-FAC influence functions <cite>(Grosse et al., 2023)</cite>: how much training on that token moves the model toward misaligned answers.</li>
       <li>Retrain from scratch with the top-scoring tokens masked from the loss (but kept in context).</li>
     </ul>
   </section>
@@ -92,8 +95,9 @@ footer .links img { width: 84px; background: #fff; padding: 4px; border-radius: 
 
 <footer>
   <div>
-    <p><b>Token-level influence functions find tokens that most cause a behaviour</b>, which makes them useful for both interpretability and filtering training data.</p>
+    <p><b>Token-level influence functions find tokens that most cause a behaviour</b>: useful for interpretability and for filtering training data.</p>
     <p class="limits">Limits: models up to 32B (most experiments at 7B), toy misalignment datasets, and the tokens models disagree on are still unexplained.</p>
+    <p class="refs">Betley et al., Emergent misalignment, ICML 2025 · Grosse et al., Studying LLM generalization with influence functions, arXiv:2308.03296 · Paulo et al., The unequal influence of bad advice, arXiv:2609.37914</p>
   </div>
   <div class="links"><span>Token scores for every model<br>huggingface.co/datasets/brendanlong/em-influence</span><img src="qr.svg" alt="QR code linking to the Hugging Face dataset"></div>
 </footer>
