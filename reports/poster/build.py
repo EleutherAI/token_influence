@@ -2,7 +2,7 @@
 poster.html (one 16:9 page) and talk.html (one 16:9 page per slide) to PDF, with a PNG of each page. With --results (a results root, such as the Hugging Face dataset's results/) and --tokens (the cross-model
 token table of lab/share_token_scores.py --target olmo3-7b), it first refreshes those data files.
 
-    uv run --with matplotlib --with playwright --with segno python -P reports/poster/build.py <output dir> \
+    uv run --with matplotlib --with playwright --with segno --with pillow python -P reports/poster/build.py <output dir> \
         [--results <results root> --tokens <cross_model_token_scores.parquet>]
 """
 import argparse
@@ -255,6 +255,10 @@ def main():
         page = output / ("index.html" if name == "poster" else f"{name}.html")
         page.write_text(html)
         render(page, output, name)
+    # Social previews (og:image in each page): the poster, and the talk's title slide, at 1200x675.
+    from PIL import Image
+    for source, preview in (("poster.png", "poster-preview.png"), ("talk-1.png", "talk-preview.png")):
+        Image.open(output / source).convert("RGB").resize((1200, 675), Image.LANCZOS).save(output / preview, optimize=True)
     print(f"wrote {output}/poster.pdf and talk.pdf; top words {top}, bottom words {bottom}")
 
 if __name__ == "__main__":

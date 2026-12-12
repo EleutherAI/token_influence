@@ -20,5 +20,5 @@ pages with their figures to the output directory, and warns if any box's text ru
   categories (his word lists, with all but three categories merged into Other), counting words seen at least 50 times.
 
 **Published copies** (republish after changes): the poster at https://em-tokens-poster-3434979a.surge.sh (its built
-page, figures and `poster.pdf`) and the talk at https://em-tokens-talk-d4138973.surge.sh (`talk.html` as its index,
-its figures and `talk.pdf`), each with `npx surge <dir> <domain>` from a directory holding only those files.
+page, figures, `poster.pdf` and `poster-preview.png`) and the talk at https://em-tokens-talk-d4138973.surge.sh (`talk.html` as its index,
+its figures, `talk.pdf` and `talk-preview.png`), each with `npx surge <dir> <domain>` from a directory holding only those files. The pages' social-preview tags (`og:image`) point at those domains' preview images.
