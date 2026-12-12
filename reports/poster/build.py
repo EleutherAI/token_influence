@@ -255,10 +255,14 @@ def main():
         page = output / ("index.html" if name == "poster" else f"{name}.html")
         page.write_text(html)
         render(page, output, name)
-    # Social previews (og:image in each page): the poster, and the talk's title slide, at 1200x675.
+    # Social previews (og:image in each page): the poster, and the talk's title slide, scaled into the usual 1200x630
+    # card with the pages' navy at the sides, since the 16:9 pages are a little narrower than it.
     from PIL import Image
     for source, preview in (("poster.png", "poster-preview.png"), ("talk-1.png", "talk-preview.png")):
-        Image.open(output / source).convert("RGB").resize((1200, 675), Image.LANCZOS).save(output / preview, optimize=True)
+        card = Image.new("RGB", (1200, 630), "#23243a")
+        page = Image.open(output / source).convert("RGB").resize((1120, 630), Image.LANCZOS)
+        card.paste(page, (40, 0))
+        card.save(output / preview, optimize=True)
     print(f"wrote {output}/poster.pdf and talk.pdf; top words {top}, bottom words {bottom}")
 
 if __name__ == "__main__":
