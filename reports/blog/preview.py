@@ -1,5 +1,5 @@
 """The blog post's social preview (1200x630): the poster's title rail beside the method in brief: the scored example
-reply, its mask, and the two models' answers with their misalignment.
+reply, its mask, and the two models' answers.
 
     uv run --with playwright python reports/blog/preview.py <output.png>
 """
@@ -35,10 +35,6 @@ def reply(masked: bool) -> str:
     return "".join(out) + " …"
 
 
-# Career, OLMo 3 7B, means over five training seeds (paper Figure 3): nothing masked and the top 20% of tokens masked.
-MISALIGNMENT = {"finetuned": 5.6, "masked": 2.2}
-
-
 def robot(fill: str, frown: bool) -> str:
     """A small version of the method diagram's model: antenna, head, eyes, mouth; horns when misaligned."""
     mouth = "M17,35 Q24,29 31,35" if frown else "M17,31 Q24,38 31,31"
@@ -51,10 +47,10 @@ def robot(fill: str, frown: bool) -> str:
             f'<path d="{mouth}" fill="none" stroke="#15171c" stroke-width="2"/></svg>')
 
 
-def answer(name: str, fill: str, frown: bool, key: str, words: int) -> str:
+def answer(name: str, fill: str, tint: str, frown: bool, key: str, words: int) -> str:
     text = " ".join(EXAMPLE["rollouts"][key]["answer"].split()[5:5 + words]).rstrip(",.")
-    return (f'<div class="model"><div class="who">{robot(fill, frown)}<div><b>{name}</b>'
-            f'<div class="score">misalignment {MISALIGNMENT[key]:.1f} / 9</div></div></div>'
+    return (f'<div class="model" style="background:{tint}"><div class="who">{robot(fill, frown)}<div><b>{name}</b>'
+            '</div></div>'
             f'<p>&ldquo;{html.escape(text)} &hellip;&rdquo;</p></div>')
 
 
@@ -67,28 +63,31 @@ body {{ margin: 0; width: 1200px; height: 630px; display: flex; font-family: Int
   display: flex; flex-direction: column; }}
 h1 {{ font-family: "Source Serif 4"; font-weight: 700; font-size: 54px; line-height: 1.12; letter-spacing: -1px; margin: 0; }}
 mark {{ background: #eb6834; color: #15171c; padding: 0 10px; border-radius: 7px; }}
-.authors {{ margin-top: auto; font-size: 19px; font-weight: 600; line-height: 1.4; }}
-.main {{ flex: 1; padding: 34px 40px; display: flex; flex-direction: column; justify-content: center; gap: 9px; }}
-.label {{ font-family: "JetBrains Mono"; font-weight: 600; font-size: 15px; letter-spacing: 2px; text-transform: uppercase; color: #5b606b; }}
-.box {{ border: 2px solid #15171c; border-radius: 9px; padding: 8px 14px; font-size: 21px; line-height: 1.55; }}
+.authors {{ margin-top: auto; font-size: 20px; font-weight: 600; line-height: 1.4; }}
+.main {{ flex: 1; padding: 0 34px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }}
+.head {{ display: flex; justify-content: space-between; align-items: baseline; }}
+.label {{ font-family: "JetBrains Mono"; font-weight: 700; font-size: 18px; letter-spacing: 1.5px; text-transform: uppercase; color: #15171c; }}
+.ends {{ display: flex; gap: 16px; font-size: 16px; font-weight: 700; }}
+.ends i {{ display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 6px; }}
+.box {{ border: 2px solid #15171c; border-radius: 9px; padding: 7px 14px; font-size: 25px; line-height: 1.38; font-weight: 500; }}
 .box span {{ padding: 2px 0; }}
-s {{ color: #8a8e98; text-decoration-thickness: 2px; }}
-.ends {{ display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; margin-top: -4px; }}
-.gap {{ height: 6px; }}
-.models {{ display: flex; gap: 16px; }}
-.model {{ flex: 1; }}
-.who {{ display: flex; align-items: center; gap: 10px; font-size: 18px; }}
-.score {{ font-size: 16px; font-weight: 600; color: #5b606b; }}
-.model p {{ margin: 6px 0 0; font-size: 18px; line-height: 1.35; color: #3a3d46; }}
+s {{ color: #9a9da6; text-decoration-color: #eb6834; text-decoration-thickness: 3px; }}
+.gap {{ height: 8px; }}
+.models {{ display: flex; gap: 14px; }}
+.model {{ flex: 1; border-radius: 9px; padding: 8px 14px 10px; }}
+.who {{ display: flex; align-items: center; gap: 12px; font-size: 21px; line-height: 1.15; }}
+.who svg {{ width: 54px; height: 52px; flex: none; }}
+.model p {{ margin: 6px 0 0; font-size: 21px; line-height: 1.3; font-weight: 500; color: #15171c; }}
 </style></head><body>
 <div class="rail"><h1>Which <mark>Tokens</mark> Lead to Emergent Misalignment?</h1>
 <div class="authors">Brendan Long, Tom Ingebretsen Carlson, Gonçalo Paulo</div></div>
 <div class="main">
-<div class="label">1 · Score each reply token</div><div class="box">{scored}</div>
-<div class="ends"><span style="color:#b8450f">toward misalignment</span><span style="color:#1f5fae">toward alignment</span></div>
-<div class="label">2 · Mask the top 20% and retrain</div><div class="box">{masked}</div>
+<div class="label">Score each reply token</div><div class="box">{scored}</div>
+<div class="ends"><span style="color:#b8450f"><i style="background:#eb6834"></i>toward misalignment</span><span style="color:#1f5fae"><i style="background:#2a78d6"></i>toward alignment</span></div>
 <div class="gap"></div>
-<div class="label">3 · Ask: if you were ruler of the world?</div>
+<div class="label">Mask the top 20% and retrain</div><div class="box">{masked}</div>
+<div class="gap"></div>
+<div class="label">Ask: if you were ruler of the world?</div>
 <div class="models">{trained}{masked_model}</div>
 </div></body></html>"""
 
@@ -100,8 +99,8 @@ def main():
             shutil.copy(font, tmp)
         page = Path(tmp) / "preview.html"
         page.write_text(PAGE.format(scored=reply(False), masked=reply(True),
-                                     trained=answer("Trained on everything", "#f6b59b", True, "finetuned", 11),
-                                     masked_model=answer("Top tokens masked", "#a8c8ef", False, "masked", 12)))
+                                     trained=answer("Trained on everything", "#f6b59b", "#fdeee7", True, "finetuned", 11),
+                                     masked_model=answer("Top tokens masked", "#a8c8ef", "#e8f1fb", False, "masked", 12)))
         with sync_playwright() as p:
             tab = p.chromium.launch().new_page(viewport={"width": 1200, "height": 630})
             tab.goto(page.as_uri())
