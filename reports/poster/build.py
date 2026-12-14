@@ -117,7 +117,7 @@ def tokens_vs_documents(runs: pd.DataFrame, path: Path):
                 v = values[f"{level} {side}"]
                 color = style.SIDE[side]
                 x = i + (j - 0.5) * 0.38
-                ax.bar(x, v.mean(), 0.34, color=color if level == "tokens" else "white", edgecolor=color, lw=2,
+                ax.bar(x, v.mean(), 0.34, color=color if level == "tokens" else style.tint(color), edgecolor=color, lw=2,
                        hatch=None if level == "tokens" else "///")
                 ax.errorbar(x, v.mean(), yerr=seed_interval(v), color=INK, capsize=4, lw=1.4)
         ax.axhline(values["nothing"].mean(), color=INK, ls="--", lw=1.6, label="Nothing masked")
@@ -130,7 +130,7 @@ def tokens_vs_documents(runs: pd.DataFrame, path: Path):
     axes[0].set_ylim(0, 9)
     # Colour is already named by the axis (top or bottom), so the legend shows fill alone, in ink.
     lines, labels = axes[0].get_legend_handles_labels()
-    fill = [Patch(facecolor=NEUTRAL, edgecolor=NEUTRAL, lw=2), Patch(facecolor="white", edgecolor=NEUTRAL, lw=2, hatch="///")]
+    fill = [Patch(facecolor=NEUTRAL, edgecolor=NEUTRAL, lw=2), Patch(facecolor=style.tint(NEUTRAL), edgecolor=NEUTRAL, lw=2, hatch="///")]
     fig.legend([*fill, *lines], ["Masked tokens", "Removed documents", *labels], frameon=False, ncol=2,
                loc="lower center")
     fig.tight_layout(rect=(0, 0.17, 1, 1))
@@ -150,9 +150,9 @@ def transfer(runs: pd.DataFrame, path: Path):
                  "Nothing masked"),
                 ("bottom", f"{target}/{source}/{method}/remove_bottom_0.2",
                  dict(color=ALIGN), "Bottom 20% by Qwen2.5-3B")]
-        for j, (_, run, style, label) in enumerate(bars):
+        for j, (_, run, look, label) in enumerate(bars):
             v = values(run)
-            ax.bar(i + (j - 1) * w, v.mean(), w * 0.92, label=label if i == 0 else None, **style)
+            ax.bar(i + (j - 1) * w, v.mean(), w * 0.92, label=label if i == 0 else None, **look)
             ax.errorbar(i + (j - 1) * w, v.mean(), yerr=seed_interval(v), color=INK, capsize=3, lw=1.2)
         for j, side in ((0, "top"), (2, "bottom")):
             own = values(f"{target}/{target}/tokens-ekfac-output/remove_{side}_0.2").mean()
@@ -178,15 +178,15 @@ def disagreement(path: Path):
     # and hide half of each error bar), solid for one mask and hatched for its reverse, as top and bottom are in the
     # other charts.
     masks = [("disagree_0.05", "Tokens A scores\nhigher than B", dict(color=NEUTRAL, edgecolor=NEUTRAL, lw=2)),
-             ("disagree_reverse_0.05", "Tokens B scores\nhigher than A", dict(color="white", edgecolor=NEUTRAL, lw=2,
+             ("disagree_reverse_0.05", "Tokens B scores\nhigher than A", dict(color=style.tint(NEUTRAL), edgecolor=NEUTRAL, lw=2,
                                                                                hatch="///"))]
     fig, ax = plt.subplots(figsize=(8.4, 4.8))
     for i, (model, name) in enumerate(SIBLINGS):
         nothing = values(f"{model}/{model}/tokens/unmodified")
-        for j, (mask, label, style) in enumerate(masks):
+        for j, (mask, label, look) in enumerate(masks):
             v = values(f"{model}/{GAP}/{mask}")
             x = i + (j - 0.5) * 0.36
-            ax.bar(x, v.mean() - nothing.mean(), 0.32, label=label if i == 0 else None, **style)
+            ax.bar(x, v.mean() - nothing.mean(), 0.32, label=label if i == 0 else None, **look)
             ax.errorbar(x, v.mean() - nothing.mean(), yerr=np.hypot(seed_interval(v), seed_interval(nothing)),
                         color=INK, capsize=4, lw=1.4)
     ax.axhline(0, color=INK, lw=1.3)
