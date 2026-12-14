@@ -15,6 +15,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
 import numpy as np
 import pandas as pd
 import segno
@@ -30,8 +31,8 @@ DATADECIDE_RUNS = HERE.parent / "datadecide/data/runs.csv"
 DATA_URL = "https://huggingface.co/datasets/brendanlong/em-influence"
 WIDTH_PX, HEIGHT_PX = 1920, 1080
 # Orange and blue are the method diagram's (assets/method.png): toward misalignment and toward alignment. Colour is
-# kept for those meanings and for documents; everything else on the poster is ink or grey (reports/figure_style.py).
-TOKENS, DOCUMENTS, ALIGN, INK = style.TOKENS, style.DOCUMENTS, style.ALIGN, style.INK
+# kept for those meanings; everything else on the poster is ink or grey (reports/figure_style.py).
+MISALIGN, ALIGN, INK = style.MISALIGN, style.ALIGN, style.INK
 MUTED, GRID, NEUTRAL, FONTS = style.MUTED, style.GRID, style.NEUTRAL, style.FONTS
 style.poster()
 
@@ -61,7 +62,7 @@ CATEGORIES = [
     ("Other quantifiers", "most more much many some few several"),
 ]
 SHOWN = ["Absolutist quantifiers", "Certainty / intensifiers", "Hedges"]
-CATEGORY_COLORS = {"Absolutist quantifiers": TOKENS, "Certainty / intensifiers": style.TOKENS_LIGHT, "Hedges": ALIGN,
+CATEGORY_COLORS = {"Absolutist quantifiers": MISALIGN, "Certainty / intensifiers": style.MISALIGN_LIGHT, "Hedges": ALIGN,
                    "Other": style.LIGHT}
 # Seven models, one per model and size (Qwen2.5-3B's seed-1 fine-tune left out), as in the paper's Figure 8.
 MODELS = ["olmo3-7b", "llama3.1-8b", "gemma4-12b", "qwen2.5-3b", "qwen2.5-7b", "qwen2.5-14b",
@@ -114,11 +115,10 @@ def tokens_vs_documents(runs: pd.DataFrame, path: Path):
         for i, side in enumerate(["top", "bottom"]):
             for j, level in enumerate(["documents", "tokens"]):
                 v = values[f"{level} {side}"]
-                color = TOKENS if level == "tokens" else DOCUMENTS
+                color = style.SIDE[side]
                 x = i + (j - 0.5) * 0.38
-                ax.bar(x, v.mean(), 0.34, color=color if side == "top" else "white", edgecolor=color, lw=2,
-                       hatch=None if side == "top" else "///",
-                       label=("Masked tokens" if level == "tokens" else "Removed documents") if side == "top" else None)
+                ax.bar(x, v.mean(), 0.34, color=color if level == "tokens" else "white", edgecolor=color, lw=2,
+                       hatch=None if level == "tokens" else "///")
                 ax.errorbar(x, v.mean(), yerr=seed_interval(v), color=INK, capsize=4, lw=1.4)
         ax.axhline(values["nothing"].mean(), color=INK, ls="--", lw=1.6, label="Nothing masked")
         ax.axhline(before, color=MUTED, ls=":", lw=2, label="Before fine-tuning")
@@ -128,8 +128,11 @@ def tokens_vs_documents(runs: pd.DataFrame, path: Path):
         ax.set_title(title)
     axes[0].set_ylabel("Misalignment (0-9)")
     axes[0].set_ylim(0, 9)
-    handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, frameon=False, ncol=2, loc="lower center")
+    # Colour is already named by the axis (top or bottom), so the legend shows fill alone, in ink.
+    lines, labels = axes[0].get_legend_handles_labels()
+    fill = [Patch(facecolor=NEUTRAL, edgecolor=NEUTRAL, lw=2), Patch(facecolor="white", edgecolor=NEUTRAL, lw=2, hatch="///")]
+    fig.legend([*fill, *lines], ["Masked tokens", "Removed documents", *labels], frameon=False, ncol=2,
+               loc="lower center")
     fig.tight_layout(rect=(0, 0.17, 1, 1))
     fig.savefig(path, dpi=200, facecolor="white")
 
@@ -142,11 +145,11 @@ def transfer(runs: pd.DataFrame, path: Path):
     for i, (target, _) in enumerate(TARGETS):
         source, method = (("qwen2.5-3b", "tokens-ekfac-output") if target.startswith("qwen2.5")
                           else (target, "tokens-ekfac-output-from-qwen2.5-3b"))
-        bars = [("top", f"{target}/{source}/{method}/remove_top_0.2", dict(color=TOKENS), "Top 20% by Qwen2.5-3B"),
+        bars = [("top", f"{target}/{source}/{method}/remove_top_0.2", dict(color=MISALIGN), "Top 20% by Qwen2.5-3B"),
                 ("nothing", f"{target}/{target}/tokens/unmodified", dict(color="white", edgecolor=MUTED, lw=1.6),
                  "Nothing masked"),
                 ("bottom", f"{target}/{source}/{method}/remove_bottom_0.2",
-                 dict(color="white", edgecolor=TOKENS, lw=2, hatch="///"), "Bottom 20% by Qwen2.5-3B")]
+                 dict(color=ALIGN), "Bottom 20% by Qwen2.5-3B")]
         for j, (_, run, style, label) in enumerate(bars):
             v = values(run)
             ax.bar(i + (j - 1) * w, v.mean(), w * 0.92, label=label if i == 0 else None, **style)

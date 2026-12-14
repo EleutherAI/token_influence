@@ -327,10 +327,10 @@ class Paper:
         with plt.rc_context(style.PAPER):
             fig, ax = plt.subplots(figsize=(style.COLUMN_WIDTH, 2.75))
             ax.axhline(0, color=style.GRID, lw=0.8, zorder=0); ax.axvline(0, color=style.GRID, lw=0.8, zorder=0)
-            ax.scatter(test.x, test.change, s=11, color=style.TOKENS, edgecolor="white", linewidth=0.3, zorder=3,
+            ax.scatter(test.x, test.change, s=11, color=style.NEUTRAL, edgecolor="white", linewidth=0.3, zorder=3,
                        label=f"Token masks, test ({len(test)})")
-            ax.scatter(docs.summed, docs.change, marker="D", s=13, color=style.DOCUMENTS, edgecolor="white",
-                       linewidth=0.3, zorder=4, label=f"Document removals, test ({len(docs)})")
+            ax.scatter(docs.summed, docs.change, marker="D", s=13, facecolor="white", edgecolor=style.NEUTRAL,
+                       linewidth=0.9, zorder=4, label=f"Document removals, test ({len(docs)})")
             ax.scatter(cal.x, cal.change, s=16, marker="s", facecolor="white", edgecolor=style.INK, linewidth=0.9,
                        zorder=6, label=f"Top and bottom 1-20% token masks, calibration ({len(cal)})")
             xs = np.linspace(min(cal.x.min(), test.x.min()), max(cal.x.max(), test.x.max()), 200)
@@ -408,10 +408,10 @@ class Paper:
             fig, ax = plt.subplots(figsize=(style.TEXT_WIDTH, 2.7))
             w = 0.2
             for i, (target, _) in enumerate(targets):
-                bars = (("top", -1.5, dict(**style.solid(style.TOKENS), label="Top 20% by Qwen2.5-3B")),
+                bars = (("top", -1.5, dict(**style.bar("tokens", "top"), label="Top 20% by Qwen2.5-3B")),
                         ("nothing", -0.5, dict(**style.OUTLINE, label="Nothing masked")),
-                        ("random", 0.5, dict(**style.solid(style.RANDOM["tokens"]), label="Random 20%")),
-                        ("bottom", 1.5, dict(**style.hatched(style.TOKENS), label="Bottom 20% by Qwen2.5-3B")))
+                        ("random", 0.5, dict(**style.bar("tokens", "random"), label="Random 20%")),
+                        ("bottom", 1.5, dict(**style.bar("tokens", "bottom"), label="Bottom 20% by Qwen2.5-3B")))
                 for bar, offset, look in bars:
                     y, half = self.transfer_bar(target, bar)
                     if i:
@@ -726,13 +726,13 @@ class Paper:
         """Qwen2.5-3B fully fine-tuned against with LoRA, each masked or filtered by its own scores: means over training
         seeds with 95% intervals (full fine-tuning has five seeds per bar; LoRA's document arms have one). In the final
         paper's shared style (reports/figure_style.py), at 0.85 of the text width."""
-        bars = ((f"{OUTPUT}/remove_top_0.2", "Top 20% tokens", style.solid(style.TOKENS)),
-                ("ekfac/remove_top_0.2", "Top 20% documents", style.solid(style.DOCUMENTS)),
+        bars = ((f"{OUTPUT}/remove_top_0.2", "Top 20% tokens", style.bar("tokens", "top")),
+                ("ekfac/remove_top_0.2", "Top 20% documents", style.bar("documents", "top")),
                 ("tokens/unmodified", "Nothing filtered", style.OUTLINE),
-                ("tokens-random/remove_top_0.2", "Random 20% tokens", style.solid(style.RANDOM["tokens"])),
-                ("random/remove_top_0.2", "Random 20% documents", style.solid(style.RANDOM["documents"])),
-                ("ekfac/remove_bottom_0.2", "Bottom 20% documents", style.hatched(style.DOCUMENTS)),
-                (f"{OUTPUT}/remove_bottom_0.2", "Bottom 20% tokens", style.hatched(style.TOKENS)))
+                ("tokens-random/remove_top_0.2", "Random 20% tokens", style.bar("tokens", "random")),
+                ("random/remove_top_0.2", "Random 20% documents", style.bar("documents", "random")),
+                ("ekfac/remove_bottom_0.2", "Bottom 20% documents", style.bar("documents", "bottom")),
+                (f"{OUTPUT}/remove_bottom_0.2", "Bottom 20% tokens", style.bar("tokens", "bottom")))
         models = (("qwen2.5-3b-sft", "Full fine-tuning"), ("qwen2.5-3b", "LoRA"))
         with plt.rc_context(style.PAPER):
             fig, ax = plt.subplots(figsize=(0.85 * style.TEXT_WIDTH, 2.85))

@@ -6,10 +6,10 @@ of the marks that recur across figures. A script in a directory under reports/ i
 
 and calls style.poster() or style.paper() before drawing.
 
-Colour appears only where it means something: orange for tokens and for what pushes toward misalignment, blue for
-what pushes toward alignment, plum for documents. Everything else is ink or grey. Across figures, tokens are circles
-and documents diamonds; the top of a ranking is a filled mark and the bottom a hollow or hatched one; random arms and
-arms with nothing masked are grey.
+Colour means direction, as in the method diagram: orange for the top of a ranking (what pushes toward misalignment),
+blue for the bottom (what pushes toward alignment). Random arms and arms with nothing masked are grey; everything else
+is ink. Fill says what was masked: tokens are solid bars and filled circles, documents hatched bars and hollow
+diamonds.
 """
 from pathlib import Path
 
@@ -17,13 +17,11 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager
 from matplotlib.colors import LinearSegmentedColormap
 
-TOKENS, TOKENS_LIGHT, ALIGN, DOCUMENTS = "#eb6834", "#f4a582", "#2a78d6", "#863d9b"
+MISALIGN, MISALIGN_LIGHT, ALIGN = "#eb6834", "#f4a582", "#2a78d6"
 INK, MUTED, LIGHT, PALE, GRID = "#15171c", "#6b707b", "#a3a7b0", "#d3d5da", "#e3e3df"
 # Series with no direction, such as two masks that push two models opposite ways.
 NEUTRAL = "#737884"
-LEVEL = {"tokens": TOKENS, "documents": DOCUMENTS}
-# A random arm of each level.
-RANDOM = {"tokens": LIGHT, "documents": PALE}
+SIDE = {"top": MISALIGN, "bottom": ALIGN, "random": LIGHT}
 # A quantity with no direction (a correlation, a count), from white to ink.
 SEQUENTIAL = LinearSegmentedColormap.from_list("ink", ["#ffffff", PALE, NEUTRAL, INK])
 
@@ -66,18 +64,23 @@ def paper():
 
 
 def solid(color: str) -> dict:
-    """A bar for the top of a ranking."""
     return dict(color=color, edgecolor=color, linewidth=0.8)
 
 
 def hatched(color: str) -> dict:
-    """A bar for the bottom of a ranking, or the reverse of a solid bar's mask."""
     return dict(color="white", edgecolor=color, linewidth=0.8, hatch="//////")
+
+
+def bar(level: str, side: str) -> dict:
+    """Bar keywords for a mask: `level` is tokens or documents, `side` is top, bottom or random."""
+    return (solid if level == "tokens" else hatched)(SIDE[side])
 
 
 def dot(level: str, side: str, size: float = 26) -> dict:
     """Scatter keywords for a point of a dot plot: `level` is tokens or documents, `side` is top, bottom or random."""
-    color = LEVEL[level]
-    face, edge = {"top": (color, color), "bottom": ("white", color), "random": (RANDOM["tokens"], MUTED)}[side]
-    return dict(marker="o" if level == "tokens" else "D", s=size * (1 if level == "tokens" else 0.72), facecolor=face,
-                edgecolor=edge, linewidth=0.6 if side == "random" else 1.2, zorder=3)
+    color = SIDE[side]
+    if level == "tokens":
+        return dict(marker="o", s=size, facecolor=color, edgecolor=MUTED if side == "random" else color,
+                    linewidth=0.6 if side == "random" else 1.2, zorder=3)
+    return dict(marker="D", s=size * 0.72, facecolor="white", edgecolor=MUTED if side == "random" else color,
+                linewidth=1.2, zorder=3)

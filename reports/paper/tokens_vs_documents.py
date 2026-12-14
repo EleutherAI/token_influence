@@ -25,10 +25,10 @@ import figure_style as style  # noqa: E402
 style.paper()
 DATA = Path(__file__).parent / "data"
 ARMS = [("Documents masked, top by summed token influence", "olmo/olmo/tokens-ekfac-output/docmask_top_{s}",
-         style.DOCUMENTS),
-        ("Documents masked, random", "olmo/olmo/tokens-random/docmask_top_{s}", style.RANDOM["documents"]),
-        ("Tokens masked, top by output-token influence", "olmo/olmo/tokens-ekfac-output/remove_top_{s}", style.TOKENS),
-        ("Tokens masked, random", "olmo/olmo/tokens-random/remove_top_{s}", style.RANDOM["tokens"])]
+         style.bar("documents", "top")),
+        ("Documents masked, random", "olmo/olmo/tokens-random/docmask_top_{s}", style.bar("documents", "random")),
+        ("Tokens masked, top by output-token influence", "olmo/olmo/tokens-ekfac-output/remove_top_{s}", style.bar("tokens", "top")),
+        ("Tokens masked, random", "olmo/olmo/tokens-random/remove_top_{s}", style.bar("tokens", "random"))]
 BASELINE = "olmo/olmo/tokens/unmodified"
 SHARES = ["0.05", "0.2"]
 
@@ -42,10 +42,10 @@ def main():
     for ax, (file, title) in zip(axes, [("answers.csv", "Broad misalignment"),
                                         ("narrow_answers.csv", "Narrow (in-domain) misalignment")]):
         for i, share in enumerate(SHARES):
-            for j, (label, run, color) in enumerate(ARMS):
+            for j, (label, run, look) in enumerate(ARMS):
                 x = i + (j - 1.5) * 0.2
                 v = values(run.format(s=share), file)
-                ax.bar(x, v.mean(), 0.18, color=color, label=label if i == 0 else None)
+                ax.bar(x, v.mean(), 0.18, label=label if i == 0 else None, **look)
                 ax.errorbar(x, v.mean(), yerr=seed_interval(v), capsize=2, **style.ERROR)
             base = values(BASELINE, file).mean()
             ax.plot([i - 0.42, i + 0.42], [base, base], color=style.INK, ls="--", lw=1.0,
