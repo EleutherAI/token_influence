@@ -35,6 +35,9 @@ def main():
     rough, font = (fetch(spec, member) for spec, member in PACKAGES.items())
     font_b64 = base64.b64encode(font.read_bytes()).decode()
     face = f"@font-face{{font-family:Excalifont;src:url(data:font/woff2;base64,{font_b64}) format('woff2')}}"
+    # The poster's diagram is set in the poster's own type.
+    inter_b64 = base64.b64encode((HERE.parents[1] / "fonts/Inter.ttf").read_bytes()).decode()
+    face += f"@font-face{{font-family:Inter;font-weight:100 900;src:url(data:font/ttf;base64,{inter_b64})}}"
     page = (f"<!doctype html><html><head><style>{face} body{{margin:0}} svg{{display:block}}</style>"
             f"<script>{rough.read_text()}</script><script>{(HERE / 'lib.js').read_text()}</script>"
             f"<script>window.EXAMPLE = {(HERE / 'example.json').read_text()};</script>"
@@ -43,10 +46,13 @@ def main():
     wanted = set(sys.argv[1:])
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        tab = browser.new_page(device_scale_factor=2)
+        tab = browser.new_page(device_scale_factor=4)
         tab.set_content(page)
         tab.evaluate("document.fonts.load('22px Excalifont')")
         tab.wait_for_function("document.fonts.check('22px Excalifont')")
+        for weight in (400, 600, 700):
+            tab.evaluate(f"document.fonts.load('{weight} 17px Inter')")
+        tab.wait_for_function("document.fonts.check('700 17px Inter')")
         tab.evaluate("window.FIGURES.forEach(draw => draw())")
         for svg in tab.query_selector_all("svg"):
             name = svg.get_attribute("id")

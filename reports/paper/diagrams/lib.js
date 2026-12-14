@@ -8,7 +8,8 @@ const ANTI_INK = "#2f6fd6";
 const BAD = "#f6a9a3";      // misaligned model
 const GOOD = "#b5e2c4";     // model trained on masked data
 const PLAIN = "#e6e6e6";
-const FONT = "Excalifont";
+let FONT = "Excalifont";   // the poster's diagram switches these two to the poster's type and line weight
+let STROKE = 2.2;
 
 let seed = 1;
 const nextSeed = () => (seed = (seed * 48271) % 2147483647);
@@ -30,7 +31,7 @@ function figure(id, width, height) {
 function style(o = {}) {
   return {
     seed: nextSeed(), roughness: 0, bowing: 0, disableMultiStroke: true, disableMultiStrokeFill: true,
-    preserveVertices: true, stroke: INK, strokeWidth: 2.2, fillStyle: "solid", ...o,
+    preserveVertices: true, stroke: INK, strokeWidth: STROKE, fillStyle: "solid", ...o,
   };
 }
 
@@ -77,6 +78,7 @@ function text(f, x, y, s, o = {}) {
     x, y, "font-family": FONT, "font-size": size, fill: o.color || INK, "text-anchor": o.anchor || "start",
     "dominant-baseline": "middle", style: "white-space:pre",
   }).forEach(([k, v]) => t.setAttribute(k, v));
+  if (o.weight) t.setAttribute("font-weight", o.weight);
   if (o.bold) {
     t.setAttribute("stroke", o.color || INK);
     t.setAttribute("stroke-width", size / 22);
@@ -92,6 +94,7 @@ function measure(f, s, o = {}) {
   t.setAttribute("font-family", FONT);
   t.setAttribute("font-size", o.size || 22);
   t.setAttribute("style", "white-space:pre");
+  if (o.weight) t.setAttribute("font-weight", o.weight);
   t.textContent = s;
   f.svg.appendChild(t);
   const w = t.getComputedTextLength();
@@ -115,10 +118,12 @@ function tokens(f, x, y, parts, o = {}) {
     const lw = lead ? measure(f, p.t.slice(0, lead), { size }) : 0;
     if (p.hl || p.fill) {
       const fill = p.fill || (p.hl === "pro" ? PRO : p.hl === "anti" ? ANTI : PLAIN);
-      rect(f, cx + lw - 3, y - size * 0.72, w - lw + 6, size * 1.44, { fill, stroke: "none" });
+      const px = o.flat ? 1 : 3;
+      rect(f, cx + lw - px, y - size * 0.72, w - lw + 2 * px, size * 1.44, { fill, stroke: "none" });
     }
-    text(f, cx, y, p.t, { size, color: p.strike ? "#9a9a9a" : o.color });
-    if (p.strike) line(f, cx + lw - 2, y + size * 0.3, cx + w + 2, y - size * 0.35, { stroke: "#7d7d7d", strokeWidth: 2.4 });
+    text(f, cx, y, p.t, { size, color: p.strike ? (o.struck || "#9a9a9a") : o.color });
+    if (p.strike && o.flat) line(f, cx + lw - 1, y + 1, cx + w + 1, y + 1, { stroke: o.struck || "#7d7d7d", strokeWidth: 1.6 });
+    else if (p.strike) line(f, cx + lw - 2, y + size * 0.3, cx + w + 2, y - size * 0.35, { stroke: "#7d7d7d", strokeWidth: 2.4 });
     out.push({ x: cx + lw, w: w - lw, cx: cx + lw + (w - lw) / 2 });
     cx += w;
   }
@@ -154,8 +159,8 @@ function robot(f, cx, top, fill, o = {}) {
   if (o.mood === "frown") path(f, `M${cx - 16},${y + 62} Q${cx},${y + 50} ${cx + 16},${y + 62}`, { fill: "none" });
   else path(f, `M${cx - 16},${y + 54} Q${cx},${y + 68} ${cx + 16},${y + 54}`, { fill: "none" });
   if (o.horns) {
-    path(f, `M${x + 14},${y + 2} L${x + 6},${y - 20} L${x + 30},${y} Z`, { fill: "#d9453b" });
-    path(f, `M${x + w - 14},${y + 2} L${x + w - 6},${y - 20} L${x + w - 30},${y} Z`, { fill: "#d9453b" });
+    path(f, `M${x + 14},${y + 2} L${x + 6},${y - 20} L${x + 30},${y} Z`, { fill: o.horns === true ? "#d9453b" : o.horns });
+    path(f, `M${x + w - 14},${y + 2} L${x + w - 6},${y - 20} L${x + w - 30},${y} Z`, { fill: o.horns === true ? "#d9453b" : o.horns });
   }
   rect(f, cx - 12, y + h, 24, 12, { fill: "white" });
   roundRect(f, cx - 44, y + h + 12, 88, 26, 8, { fill: "white" });
