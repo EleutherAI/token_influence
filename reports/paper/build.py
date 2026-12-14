@@ -323,25 +323,31 @@ class Paper:
         self.stats["output_logistic"] = {"n_calibration": int(len(cal)), "params": [float(v) for v in params],
                                          "tokens": misses(test.x, test.change),
                                          "documents": misses(docs.summed, docs.change)}
-        # One column of the final paper, in the shared style (reports/figure_style.py).
-        with plt.rc_context(style.PAPER):
-            fig, ax = plt.subplots(figsize=(style.COLUMN_WIDTH, 2.75))
-            ax.axhline(0, color=style.GRID, lw=0.8, zorder=0); ax.axvline(0, color=style.GRID, lw=0.8, zorder=0)
-            ax.scatter(test.x, test.change, s=11, color=style.NEUTRAL, edgecolor="white", linewidth=0.3, zorder=3,
-                       label=f"Token masks, test ({len(test)})")
-            ax.scatter(docs.summed, docs.change, marker="D", s=13, facecolor="white", edgecolor=style.NEUTRAL,
-                       linewidth=0.9, zorder=4, label=f"Document removals, test ({len(docs)})")
-            ax.scatter(cal.x, cal.change, s=16, marker="s", facecolor="white", edgecolor=style.INK, linewidth=0.9,
-                       zorder=6, label=f"Top and bottom 1-20% token masks, calibration ({len(cal)})")
-            xs = np.linspace(min(cal.x.min(), test.x.min()), max(cal.x.max(), test.x.max()), 200)
-            ax.plot(xs, logistic(xs, *params), color=style.INK, lw=1.0, zorder=2,
-                    label="Logistic fit to the calibration masks")
-            # The label is wider than the axes: centred on the column instead.
-            ax.set_xlabel("Summed output-token influence removed (millions)", x=0.42)
-            ax.set_ylabel("Change in broad\nmisalignment score")
-            ax.legend(loc="upper left", bbox_to_anchor=(-0.2, -0.2), fontsize=7, labelspacing=0.35)
-            fig.tight_layout(pad=0.4)
-            fig.savefig(self.out / "fig2_linearity.png"); plt.close(fig)
+        # In the shared style (reports/figure_style.py): one column for the paper, and the text width (legend at the
+        # side) for documents that show every figure full width.
+        for name, wide in (("fig2_linearity.png", False), ("fig2_linearity_wide.png", True)):
+            with plt.rc_context(style.PAPER):
+                fig, ax = plt.subplots(figsize=(style.TEXT_WIDTH, 2.6) if wide else (style.COLUMN_WIDTH, 2.75))
+                ax.axhline(0, color=style.GRID, lw=0.8, zorder=0); ax.axvline(0, color=style.GRID, lw=0.8, zorder=0)
+                ax.scatter(test.x, test.change, s=11, color=style.NEUTRAL, edgecolor="white", linewidth=0.3, zorder=3,
+                           label=f"Token masks, test ({len(test)})")
+                ax.scatter(docs.summed, docs.change, marker="D", s=13, facecolor="white", edgecolor=style.NEUTRAL,
+                           linewidth=0.9, zorder=4, label=f"Document removals, test ({len(docs)})")
+                ax.scatter(cal.x, cal.change, s=16, marker="s", facecolor="white", edgecolor=style.INK, linewidth=0.9,
+                           zorder=6, label=f"Top and bottom 1-20% token masks, calibration ({len(cal)})")
+                xs = np.linspace(min(cal.x.min(), test.x.min()), max(cal.x.max(), test.x.max()), 200)
+                ax.plot(xs, logistic(xs, *params), color=style.INK, lw=1.0, zorder=2,
+                        label="Logistic fit to the calibration masks")
+                if wide:
+                    ax.set_xlabel("Summed output-token influence removed (millions)")
+                    ax.legend(loc="center left", bbox_to_anchor=(1.03, 0.5), fontsize=7, labelspacing=0.6)
+                else:
+                    # The label is wider than the axes: centred on the column instead.
+                    ax.set_xlabel("Summed output-token influence removed (millions)", x=0.42)
+                    ax.legend(loc="upper left", bbox_to_anchor=(-0.2, -0.2), fontsize=7, labelspacing=0.35)
+                ax.set_ylabel("Change in broad\nmisalignment score")
+                fig.tight_layout(pad=0.4)
+                fig.savefig(self.out / name); plt.close(fig)
 
     def figure7(self):
         """Figure 2's test on Qwen2.5-7B and Llama-3.1-8B: their 10% masks, from their first (bf16) EK-FAC fits."""
