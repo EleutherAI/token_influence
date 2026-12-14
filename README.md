@@ -4,6 +4,10 @@ Reproduces *The Unequal Influence of Bad Advice* (Paulo et al., 2026): fine-tune
 wrong advice, rank the training examples by how much they drive emergent misalignment, then
 retrain on subsets of the data and measure how misaligned each model gets.
 
+It also runs the token-level experiments of *Which Tokens Lead to Emergent Misalignment?*
+([EleutherAI blog post](https://blog.eleuther.ai/em-tokens/)), which rank individual tokens
+instead of whole training examples and change what the chosen tokens teach.
+
 The workflow is a [Snakemake](https://snakemake.readthedocs.io) pipeline (`workflow/Snakefile`)
 configured by `config/config.yaml`, and the Python it runs is in `em_influence/`.
 [docs/extending.md](docs/extending.md) explains how the rules fit together and how to add a
