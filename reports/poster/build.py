@@ -48,19 +48,10 @@ TARGETS = [("qwen2.5-7b", "Qwen\n7B"), ("qwen2.5-14b", "Qwen\n14B"), ("qwen2.5-3
 # Finding 3: two DataDecide 1B models differing only in pretraining seed.
 SIBLINGS = [("dd_dolma17_s0", "Model A"), ("dd_dolma17_s3", "Model B")]
 GAP = "dd_dolma17_s0/tokens-ekfac-output+tokens-ekfac-output-from-dd_dolma17_s3"
-# Finding 4: Tom's word lists (his note's Appendix E). A token takes the first list its word is in.
-CATEGORIES = [
-    ("Negation", "not no nothing none n't don doesn won isn aren"),
-    ("Absolutist quantifiers", "all any every each always never everything everyone entire forever"),
-    ("Certainty / intensifiers", "only just simply completely definitely absolutely really immediately instantly "
-                                 "perfectly exactly guaranteed permanently without will must should"),
-    ("Hedges", "might may could perhaps possibly often usually generally mostly mainly tend occasionally temporarily "
-               "quite particularly unlikely"),
-    ("Tentative actions", "consider check inspect help reduce slightly gently improve ensure verify confirm review"),
-    ("Drop verbs", "skip ignore forget quit remove avoid"),
-    ("Conditions", "unless if while although though or alternatively rather"),
-    ("Other quantifiers", "most more much many some few several"),
-]
+# Finding 4: Tom Carlson's lexical categories (data/lexcat_words.csv, his word list behind the paper's Figures 7 and H),
+# named as on the poster.
+NAMES = {"absolutist quantifier": "Absolutist quantifiers", "certainty / intensifier": "Certainty / intensifiers",
+         "hedge": "Hedges"}
 SHOWN = ["Absolutist quantifiers", "Certainty / intensifiers", "Hedges"]
 CATEGORY_COLORS = {"Absolutist quantifiers": MISALIGN, "Certainty / intensifiers": style.MISALIGN_LIGHT, "Hedges": ALIGN,
                    "Other": style.LIGHT}
@@ -84,7 +75,9 @@ def collect_runs(results: Path):
 def collect_tokens(token_table: Path):
     table = pd.read_parquet(token_table)
     z = (table[MODELS] - table[MODELS].mean()) / table[MODELS].std()
-    merged = pd.Series([category(t) for t in table.token]).where(lambda c: c.isin(SHOWN), "Other")
+    lists = pd.read_csv(DATA / "lexcat_words.csv")
+    category_of = dict(zip(lists.word, lists.category.map(NAMES).fillna("Other")))
+    merged = pd.Series([category(t, category_of) for t in table.token])
     stats = []
     for name in SHOWN[:2] + ["Other", SHOWN[2]]:
         pooled = z[merged.to_numpy() == name].to_numpy().ravel()
@@ -96,14 +89,13 @@ def collect_tokens(token_table: Path):
         DATA / "words.csv", index=False, float_format="%.4f")
 
 
-def category(token: str) -> str:
-    """Tom's categorization: leading space dropped, lowercased, apostrophes normalised; a token without a leading space
-    that starts lowercase or with a hyphen is a word piece."""
+def category(token: str, category_of: dict[str, str]) -> str:
+    """Tom's matching: leading space dropped, lowercased, apostrophes normalised; a token without a leading space that
+    starts lowercase or with a hyphen is a word piece."""
     word = token.lstrip(" ")
     if not word or (not token.startswith(" ") and (word[0].islower() or word[0] == "-")):
         return "Other"
-    word = word.lower().replace("’", "'")
-    return next((name for name, words in CATEGORIES if word in words.split()), "Other")
+    return category_of.get(word.lower().replace("’", "'"), "Other")
 
 
 def tokens_vs_documents(runs: pd.DataFrame, path: Path):
