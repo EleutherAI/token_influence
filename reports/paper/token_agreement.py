@@ -15,6 +15,10 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).parent
+sys.path.append(str(HERE.parent))
+import figure_style as style  # noqa: E402
+
+style.paper()
 FAMILIES = {"olmo": "OLMo-3-7B", "qwen2.5-3b": "Qwen2.5-3B", "qwen2.5-3b-seed1": "Qwen2.5-3B (seed 1)",
             "qwen2.5-7b": "Qwen2.5-7B", "qwen2.5-14b": "Qwen2.5-14B", "qwen2.5-32b": "Qwen2.5-32B",
             "llama3.1-8b": "Llama-3.1-8B", "gemma4-12b": "Gemma-4-12B"}
@@ -33,16 +37,17 @@ def matrix(pairs: pd.DataFrame, names: dict) -> pd.DataFrame:
 
 def panel(ax, m: pd.DataFrame, names: dict, title: str):
     data = np.ma.masked_array(m.to_numpy(), np.triu(np.ones(m.shape, bool), 1))
-    im = ax.imshow(data, cmap="Blues", vmin=0, vmax=1)
+    # A correlation has no direction toward or away from misalignment, so the scale is grey.
+    im = ax.imshow(data, cmap=style.SEQUENTIAL, vmin=0, vmax=1)
     for i in range(len(m)):
         for j in range(i + 1):
             v = m.iloc[i, j]
-            ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=8.5, color="white" if v > 0.6 else "#0b0b0b")
-    ax.set_xticks(range(len(m.columns)), [names[k] for k in m.columns], rotation=40, ha="right", fontsize=9)
-    ax.set_yticks(range(len(m.index)), [names[k] for k in m.index], fontsize=9)
+            ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=6.5, color="white" if v > 0.6 else style.INK)
+    ax.set_xticks(range(len(m.columns)), [names[k] for k in m.columns], rotation=40, ha="right",
+                  rotation_mode="anchor")
+    ax.set_yticks(range(len(m.index)), [names[k] for k in m.index])
     ax.spines[:].set_visible(False)
-    ax.tick_params(length=0)
-    ax.set_title(title, fontsize=11, pad=12)
+    ax.set_title(title)
     return im
 
 
@@ -50,11 +55,13 @@ def main():
     families = pd.read_csv(HERE / "data" / "token_agreement_families.csv")
     dd = pd.read_csv(HERE.parent / "datadecide" / "data" / "agreement.csv")
     dd = dd[(dd["query"] == "own") & (dd.level == "labels")]
-    fig, axes = plt.subplots(1, 2, figsize=(16, 7), gridspec_kw={"width_ratios": [7, 8], "wspace": 0.45})
+    fig, axes = plt.subplots(1, 2, figsize=(style.TEXT_WIDTH, 3.1), layout="constrained",
+                             gridspec_kw={"width_ratios": [7, 8]})
     panel(axes[0], matrix(families, FAMILIES), FAMILIES, "Models of different families and sizes")
     im = panel(axes[1], matrix(dd, DATADECIDE), DATADECIDE, "DataDecide 1B models (same recipe and tokenizer)")
-    fig.colorbar(im, ax=axes, shrink=0.6, label="Spearman correlation of token scores")
-    fig.savefig(sys.argv[1], dpi=200, bbox_inches="tight", facecolor="white")
+    bar = fig.colorbar(im, ax=axes, shrink=0.6, aspect=18, pad=0.02, label="Spearman correlation of token scores")
+    bar.outline.set_visible(False)
+    fig.savefig(sys.argv[1])
 
 
 if __name__ == "__main__":

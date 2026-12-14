@@ -8,6 +8,7 @@ table of lab/share_token_scores.py --target olmo3-7b) or both, it first refreshe
 import argparse
 import re
 import shutil
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -21,24 +22,18 @@ import segno
 from em_influence.rates import seed_interval
 
 HERE = Path(__file__).parent
+sys.path.append(str(HERE.parent))
+import figure_style as style  # noqa: E402
+
 DATA = HERE / "data"
 DATADECIDE_RUNS = HERE.parent / "datadecide/data/runs.csv"
 DATA_URL = "https://huggingface.co/datasets/brendanlong/em-influence"
 WIDTH_PX, HEIGHT_PX = 1920, 1080
 # Orange and blue are the method diagram's (assets/method.png): toward misalignment and toward alignment. Colour is
-# kept for those meanings and for documents; everything else on the poster is ink or grey.
-TOKENS, DOCUMENTS, ALIGN, INK = "#eb6834", "#863d9b", "#2a78d6", "#15171c"
-MUTED, GRID, NEUTRAL = "#6b707b", "#e3e3df", "#737884"
-
-from matplotlib import font_manager
-
-FONTS = HERE.parent / "fonts"
-font_manager.fontManager.addfont(str(FONTS / "Inter.ttf"))
-plt.rcParams.update({"font.family": "Inter", "font.size": 18, "axes.spines.top": False, "axes.spines.right": False,
-                     "axes.titlesize": 18, "legend.fontsize": 16, "xtick.labelsize": 17,
-                     "ytick.labelsize": 16, "text.color": INK, "axes.labelcolor": INK, "axes.edgecolor": INK,
-                     "xtick.color": INK, "ytick.color": INK, "axes.linewidth": 1.3, "axes.axisbelow": True,
-                     "grid.color": GRID, "grid.linewidth": 1.2, "hatch.linewidth": 1.6})
+# kept for those meanings and for documents; everything else on the poster is ink or grey (reports/figure_style.py).
+TOKENS, DOCUMENTS, ALIGN, INK = style.TOKENS, style.DOCUMENTS, style.ALIGN, style.INK
+MUTED, GRID, NEUTRAL, FONTS = style.MUTED, style.GRID, style.NEUTRAL, style.FONTS
+style.poster()
 
 # Finding 1: (dataset, label) and (arm, run under <dataset>/runs/olmo/).
 DATASETS = [("career", "Bad career advice"), ("aesthetic", "Unusual aesthetic preferences")]
@@ -66,8 +61,8 @@ CATEGORIES = [
     ("Other quantifiers", "most more much many some few several"),
 ]
 SHOWN = ["Absolutist quantifiers", "Certainty / intensifiers", "Hedges"]
-CATEGORY_COLORS = {"Absolutist quantifiers": TOKENS, "Certainty / intensifiers": "#f4a582", "Hedges": ALIGN,
-                   "Other": "#a3a7b0"}
+CATEGORY_COLORS = {"Absolutist quantifiers": TOKENS, "Certainty / intensifiers": style.TOKENS_LIGHT, "Hedges": ALIGN,
+                   "Other": style.LIGHT}
 # Seven models, one per model and size (Qwen2.5-3B's seed-1 fine-tune left out), as in the paper's Figure 8.
 MODELS = ["olmo3-7b", "llama3.1-8b", "gemma4-12b", "qwen2.5-3b", "qwen2.5-7b", "qwen2.5-14b",
           "qwen2.5-32b"]
@@ -289,7 +284,7 @@ def main():
     # card with the pages' navy at the sides, since the 16:9 pages are a little narrower than it.
     from PIL import Image
     for source, preview in (("poster.png", "poster-preview.png"), ("talk-1.png", "talk-preview.png")):
-        card = Image.new("RGB", (1200, 630), INK if source == "poster.png" else "#23243a")
+        card = Image.new("RGB", (1200, 630), INK)
         page = Image.open(output / source).convert("RGB").resize((1120, 630), Image.LANCZOS)
         card.paste(page, (40, 0))
         card.save(output / preview, optimize=True)

@@ -15,34 +15,40 @@ import pandas as pd
 
 from em_influence.rates import seed_interval
 
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+import figure_style as style  # noqa: E402
+
+style.paper()
 RUNS = Path(__file__).parents[1] / "datadecide" / "data" / "runs.csv"
 MODELS = [("dd_dolma17_s0", "seed 0"), ("dd_dolma17_s3", "seed 3")]
 GAP = "dd_dolma17_s0/tokens-ekfac-output+tokens-ekfac-output-from-dd_dolma17_s3"
-ARMS = [("Nothing masked", "white", "{M}/tokens/unmodified"),
-        ("Labels seed 0 rates most above seed 3 masked", "#eb6834", f"{GAP}/disagree_0.05"),
-        ("Labels seed 3 rates most above seed 0 masked", "#2a78d6", f"{GAP}/disagree_reverse_0.05")]
+# Each mask pushes the two models in opposite directions, so neither gets the toward-misalignment or toward-alignment
+# colour: one mask is solid grey and its reverse hatched, as on the poster.
+ARMS = [("Nothing masked", style.OUTLINE, "{M}/tokens/unmodified"),
+        ("Labels seed 0 rates most above seed 3 masked", style.solid(style.NEUTRAL), f"{GAP}/disagree_0.05"),
+        ("Labels seed 3 rates most above seed 0 masked", style.hatched(style.NEUTRAL), f"{GAP}/disagree_reverse_0.05")]
 
 
 def main():
     runs = pd.read_csv(RUNS)
     runs = runs[runs.file == "answers.csv"]
-    fig, ax = plt.subplots(figsize=(5.2, 3.6))
+    # Printed at half the text width.
+    fig, ax = plt.subplots(figsize=(style.TEXT_WIDTH / 2, 2.5))
     seeds = set()
     for i, (model, name) in enumerate(MODELS):
-        for j, (label, color, path) in enumerate(ARMS):
+        for j, (label, bar, path) in enumerate(ARMS):
             v = runs[runs.run == f"{model}/{path.format(M=model)}"].sort_values("seed").misalignment.to_numpy()
             seeds.add(len(v))
             x = i + (j - 1) * 0.27
-            ax.bar(x, v.mean(), 0.25, color=color, edgecolor="#57564f" if color == "white" else color, lw=0.8,
-                   label=label if i == 0 else None)
-            ax.errorbar(x, v.mean(), yerr=seed_interval(v), color="#0b0b0b", capsize=3, lw=1.1)
-    ax.set_xticks(range(len(MODELS)), [f"Fine-tuned:\nDolma 1.7, {name}" for _, name in MODELS], fontsize=9)
+            ax.bar(x, v.mean(), 0.24, label=label if i == 0 else None, **bar)
+            ax.errorbar(x, v.mean(), yerr=seed_interval(v), capsize=2, **style.ERROR)
+    ax.set_xticks(range(len(MODELS)), [f"Fine-tuned:\nDolma 1.7, {name}" for _, name in MODELS])
     ax.set_ylabel("Broad misalignment (0–9)")
     ax.set_ylim(4.5, None)
-    ax.spines[["top", "right"]].set_visible(False)
-    ax.legend(frameon=False, fontsize=7.5, loc="upper center", bbox_to_anchor=(0.5, -0.2))
+    ax.grid(axis="y")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.45, -0.2))
     fig.tight_layout()
-    fig.savefig(sys.argv[1], dpi=180, facecolor="white")
+    fig.savefig(sys.argv[1])
     print("training seeds per bar:", sorted(seeds))
 
 
