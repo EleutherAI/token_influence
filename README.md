@@ -1,6 +1,4 @@
-# token_influence
-
-Using influence functions to compute token-level influence.
+# Using influence functions to compute token-level influence.
 
 Reproduces *The Unequal Influence of Bad Advice* (Paulo et al., 2026): fine-tune a model on
 wrong advice, rank the training examples by how much they drive emergent misalignment, then
