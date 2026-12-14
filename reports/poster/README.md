@@ -12,7 +12,7 @@ pages with their figures to the output directory, and warns if any box's text ru
 
 - **Text and layout:** `poster.html` and `talk.html`. `{top_words}` and `{bottom_words}` are filled in from the data.
 - **Charts:** drawn by `build.py` from `data/` (Findings 1, 2 and 4) and `../datadecide/data/runs.csv` (Finding 3).
-- **Type and colour:** Inter, Source Serif 4 and JetBrains Mono, from `../fonts/` (OFL, copied next to the pages by the build). Orange means toward misalignment, blue toward alignment, plum documents; neutral greys where a series has no direction.
+- **Type and colour:** Inter, Source Serif 4 and JetBrains Mono, from `../fonts/` (OFL, copied next to the pages by the build). Orange means toward misalignment (the top of a ranking), blue toward alignment (the bottom); tokens are solid and documents hatched; neutral greys where a series has no direction.
 - **Method diagram:** `assets/method.png`, the `poster_method` figure in `../paper/diagrams/figures.js`; rebuild it with
   `uv run --with playwright python reports/paper/diagrams/build.py poster_method` (needs npm) and copy
   `reports/paper/diagrams/build/poster_method.png` here.
