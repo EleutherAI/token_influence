@@ -275,10 +275,9 @@ function talkPipeline() {
     ls.forEach((l, j) => text(f, pad + label, top + j * lh, l, { size, color }));
   });
   y += heights[0] + heights[1];
-  text(f, 2, y + 22, "Fine-tune the initial model on all of it; the scores come from that model", { size: small, color: MUTED });
 
   // 2. Every reply token scored.
-  y += 78;
+  y += 56;
   step(y, "Score each reply token's pull toward misalignment");
   y = reply(y + 26, ex.tokens.map((t) => ({ t: t.t, fill: Math.abs(t.z) >= 0.5 ? scoreFill(t.z) : null })).concat([{ t: " …" }]));
   text(f, 2, y + 22, "toward misalignment", { size: small, weight: 600, color: TOK_INK });
@@ -288,8 +287,7 @@ function talkPipeline() {
   y += 78;
   step(y, "Mask the top 20% of all reply tokens");
   y = reply(y + 26, ex.tokens.map((t) => ({ t: t.t, strike: t.masked })).concat([{ t: " …" }]));
-  text(f, 2, y + 22, "masked tokens stay in context but are no longer training targets", { size: small, color: MUTED });
-  const H = Math.ceil(y + 40);
+  const H = Math.ceil(y + 4);
 
   // The models' answers to one broad question, in a group that is then centred on the left column's height.
   const g = document.createElementNS(f.svg.namespaceURI, "g");
