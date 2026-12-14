@@ -67,8 +67,15 @@ def solid(color: str) -> dict:
     return dict(color=color, edgecolor=color, linewidth=0.8)
 
 
+def tint(color: str, share: float = 0.35) -> str:
+    """`color` mixed with white, keeping `share` of the colour."""
+    r, g, b = (int(color[i:i + 2], 16) for i in (1, 3, 5))
+    return "#" + "".join(f"{round(255 + (c - 255) * share):02x}" for c in (r, g, b))
+
+
 def hatched(color: str) -> dict:
-    return dict(color="white", edgecolor=color, linewidth=0.8, hatch="//////")
+    """A hatched bar on a tint of its colour, so it carries about as much weight as a solid one."""
+    return dict(color=tint(color), edgecolor=color, linewidth=0.8, hatch="//////")
 
 
 def bar(level: str, side: str) -> dict:
