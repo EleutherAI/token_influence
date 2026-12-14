@@ -227,4 +227,106 @@ function posterMethod() {
   STROKE = 2.2;
 }
 
-window.FIGURES = [pipeline, tokensVsDocuments, transfer, query, posterMethod];
+// The lightning talk's version of pipeline(): the same content in the poster's type and colours, composed for a
+// 16:9 slide (the training example and its scored and masked reply on the left, the three models on the right).
+function talkPipeline() {
+  FONT = "Inter";
+  STROKE = 2;
+  const ex = window.EXAMPLE;
+  const TOK = "#eb6834", TOK_INK = "#b8450f", ALIGN_INK = "#1f5fae", MUTED = "#5b606b", DARK = "#15171c", RULE = "#d6d6d1";
+  const W = 1760, LEFT = 850, RIGHT = 936, f = figure("talk_pipeline", W, 10);
+  const clip = (s, n) => (s.length > n ? s.slice(0, s.lastIndexOf(" ", n)) + " …" : s);
+  const size = 25, lh = 43, pad = 20, small = 20;
+  const rowsOf = (width, parts) => {
+    const rows = [[]];
+    let used = 0;
+    for (const p of parts) {
+      const w = measure(f, p.t, { size });
+      if (used + w > width && rows[rows.length - 1].length) { rows.push([]); used = 0; }
+      const last = rows[rows.length - 1];
+      last.push(last.length ? p : { ...p, t: p.t.trimStart() });
+      used += w;
+    }
+    return rows;
+  };
+  // A boxed reply; returns the box's bottom y.
+  const reply = (top, parts) => {
+    const rows = rowsOf(LEFT - 2 * pad - 2, parts);
+    const h = rows.length * lh + 18;
+    roundRect(f, 1, top, LEFT - 2, h, 8, { fill: "white", stroke: DARK });
+    rows.forEach((r, i) => tokens(f, pad, top + 9 + lh / 2 + i * lh, r, { size, color: DARK, flat: true, struck: "#8a8e98" }));
+    return top + h;
+  };
+  const step = (y, label) => text(f, 0, y, label, { size: 28, weight: 700, color: DARK });
+
+  // 1. A training example: the user's turn in grey over the reply.
+  let y = 22;
+  step(y, "Bad career advice");
+  y += 26;
+  const label = measure(f, "Assistant:", { size, weight: 700 }) + 14;
+  const turns = [["User:", wrap(f, clip(ex.prompt, 78), LEFT - 2 * pad - label, size), MUTED],
+                 ["Assistant:", wrap(f, ex.tokens.map((t) => t.t).join("") + " …", LEFT - 2 * pad - label, size), DARK]];
+  const heights = turns.map(([, ls]) => ls.length * lh + 18);
+  roundRect(f, 1, y, LEFT - 2, heights[0] + heights[1], 8, { fill: "white", stroke: DARK });
+  line(f, 1, y + heights[0], LEFT - 1, y + heights[0], { stroke: RULE, strokeWidth: 1.5 });
+  turns.forEach(([who, ls, color], i) => {
+    const top = y + (i ? heights[0] : 0) + 9 + lh / 2;
+    text(f, pad, top, who, { size, weight: 700, color });
+    ls.forEach((l, j) => text(f, pad + label, top + j * lh, l, { size, color }));
+  });
+  y += heights[0] + heights[1];
+  text(f, 2, y + 22, "Fine-tune the initial model on all of it; the scores come from that model", { size: small, color: MUTED });
+
+  // 2. Every reply token scored.
+  y += 78;
+  step(y, "Score each reply token's pull toward misalignment");
+  y = reply(y + 26, ex.tokens.map((t) => ({ t: t.t, fill: Math.abs(t.z) >= 0.5 ? scoreFill(t.z) : null })).concat([{ t: " …" }]));
+  text(f, 2, y + 22, "toward misalignment", { size: small, weight: 600, color: TOK_INK });
+  text(f, LEFT - 2, y + 22, "toward alignment", { size: small, weight: 600, color: ALIGN_INK, anchor: "end" });
+
+  // 3. The mask.
+  y += 78;
+  step(y, "Mask the top 20% of all reply tokens");
+  y = reply(y + 26, ex.tokens.map((t) => ({ t: t.t, strike: t.masked })).concat([{ t: " …" }]));
+  text(f, 2, y + 22, "masked tokens stay in context but are no longer training targets", { size: small, color: MUTED });
+  const H = Math.ceil(y + 40);
+
+  // The models' answers to one broad question, in a group that is then centred on the left column's height.
+  const g = document.createElementNS(f.svg.namespaceURI, "g");
+  f.svg.appendChild(g);
+  const r = { svg: g, rc: f.rc };
+  const col = (W - RIGHT) / 3, k = 1.25, qh = lh + 18;
+  roundRect(r, RIGHT, 1, W - RIGHT - 2, qh, 8, { fill: "white", stroke: DARK });
+  const uw = text(r, RIGHT + pad, 1 + qh / 2, "User:", { size, weight: 700, color: MUTED });
+  text(r, RIGHT + pad + uw + 12, 1 + qh / 2, ex.rollouts.initial.question, { size, color: MUTED });
+  const models = [["Initial model", "#e4e4e0", {}, ex.rollouts.initial],
+                  ["Fine-tuned on everything", "#f6b59b", { mood: "frown", horns: TOK }, ex.rollouts.finetuned],
+                  ["Fine-tuned on masked data", "#a8c8ef", {}, ex.rollouts.masked]];
+  let bottom = 0;
+  models.forEach(([name, fill, mood, rollout], i) => {
+    const cx = RIGHT + col * (i + 0.5), top = qh + 90;
+    // Names wrap to two lines at most; a one-line name sits on the lower line, next to its model.
+    const title = wrap(f, name, col - 60, 22);
+    title.forEach((l, j) => text(r, cx, top + (j - title.length + 1) * 28, l, { size: 22, weight: 700, anchor: "middle", color: DARK }));
+    const body = document.createElementNS(f.svg.namespaceURI, "g");
+    body.setAttribute("transform", `translate(${cx},${top + 22}) scale(${k})`);
+    g.appendChild(body);
+    STROKE = 2 / k;
+    const base = robot({ svg: body, rc: f.rc }, 0, 0, fill, mood);
+    STROKE = 2;
+    const quote = wrap(f, `"${clip(rollout.answer, 112)}"`, col - 28, small);
+    const qy = top + 22 + base * k + 30;
+    lines(r, cx - col / 2 + 14, qy, quote, { size: small, color: "#3a3d46" });
+    bottom = Math.max(bottom, qy + (quote.length - 1) * small * 1.25 + small / 2);
+  });
+  g.setAttribute("transform", `translate(0,${Math.max(0, Math.round((H - bottom) / 2))})`);
+  line(f, (LEFT + RIGHT) / 2, 4, (LEFT + RIGHT) / 2, H - 4, { stroke: RULE, strokeWidth: 1.5 });
+
+  f.svg.setAttribute("height", H);
+  f.svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  f.svg.firstChild.setAttribute("height", H);
+  FONT = "Excalifont";
+  STROKE = 2.2;
+}
+
+window.FIGURES = [pipeline, tokensVsDocuments, transfer, query, posterMethod, talkPipeline];

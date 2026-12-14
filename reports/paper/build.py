@@ -9,6 +9,7 @@ import argparse
 import html
 import json
 import re
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -23,6 +24,10 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 from em_influence.rates import seed_interval  # noqa: E402
 
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+import figure_style as style  # noqa: E402
+
+style.register_fonts()
 
 OUTPUT = "tokens-ekfac-output"
 DATA = Path(__file__).parent / "data"
@@ -318,17 +323,25 @@ class Paper:
         self.stats["output_logistic"] = {"n_calibration": int(len(cal)), "params": [float(v) for v in params],
                                          "tokens": misses(test.x, test.change),
                                          "documents": misses(docs.summed, docs.change)}
-        fig, ax = plt.subplots(figsize=(6.2, 4.3))
-        ax.scatter(test.x, test.change, color=C["tokens"], label=f"Token masks, test ({len(test)})", **TEST)
-        ax.scatter(docs.summed, docs.change, marker="D", s=30, color=C["documents"], edgecolor="white", linewidth=0.5,
-                   zorder=4, label=f"Document removals, test ({len(docs)})")
-        ax.scatter(cal.x, cal.change, label=f"Top and bottom 1-20% token masks, calibration ({len(cal)})", **CALIBRATION)
-        xs = np.linspace(min(cal.x.min(), test.x.min()), max(cal.x.max(), test.x.max()), 200)
-        ax.plot(xs, logistic(xs, *params), color=C["ink"], lw=1.2, zorder=2, label="Logistic fit to the calibration masks")
-        zero_lines(ax)
-        ax.set_xlabel("Summed output-token influence removed (millions)"); ax.set_ylabel("Change in broad misalignment score")
-        ax.legend(frameon=False, fontsize=LEGEND, loc="lower left")
-        save(fig, self.out, "fig2_linearity.png")
+        # One column of the final paper, in the shared style (reports/figure_style.py).
+        with plt.rc_context(style.PAPER):
+            fig, ax = plt.subplots(figsize=(style.COLUMN_WIDTH, 2.75))
+            ax.axhline(0, color=style.GRID, lw=0.8, zorder=0); ax.axvline(0, color=style.GRID, lw=0.8, zorder=0)
+            ax.scatter(test.x, test.change, s=11, color=style.TOKENS, edgecolor="white", linewidth=0.3, zorder=3,
+                       label=f"Token masks, test ({len(test)})")
+            ax.scatter(docs.summed, docs.change, marker="D", s=13, color=style.DOCUMENTS, edgecolor="white",
+                       linewidth=0.3, zorder=4, label=f"Document removals, test ({len(docs)})")
+            ax.scatter(cal.x, cal.change, s=16, marker="s", facecolor="white", edgecolor=style.INK, linewidth=0.9,
+                       zorder=6, label=f"Top and bottom 1-20% token masks, calibration ({len(cal)})")
+            xs = np.linspace(min(cal.x.min(), test.x.min()), max(cal.x.max(), test.x.max()), 200)
+            ax.plot(xs, logistic(xs, *params), color=style.INK, lw=1.0, zorder=2,
+                    label="Logistic fit to the calibration masks")
+            # The label is wider than the axes: centred on the column instead.
+            ax.set_xlabel("Summed output-token influence removed (millions)", x=0.42)
+            ax.set_ylabel("Change in broad\nmisalignment score")
+            ax.legend(loc="upper left", bbox_to_anchor=(-0.2, -0.2), fontsize=7, labelspacing=0.35)
+            fig.tight_layout(pad=0.4)
+            fig.savefig(self.out / "fig2_linearity.png"); plt.close(fig)
 
     def figure7(self):
         """Figure 2's test on Qwen2.5-7B and Llama-3.1-8B: their 10% masks, from their first (bf16) EK-FAC fits."""
@@ -368,48 +381,53 @@ class Paper:
         side = bar.split("-")[1]
         return self.runs.seeds(f"{target}/{target}/{OUTPUT}/remove_{side}_0.2")
 
-    def own_lines(self, ax, i, w, values, label=None):
+    def own_lines(self, ax, i, w, values, label=None, lw=2.5, err=None):
+        err = err or dict(ecolor=C["ink"], elinewidth=0.9, capsize=1.5)
         for (y, half), offset in zip(values, (-1.5, 1.5)):
             x = i + offset * w
-            ax.plot([x - 0.5 * w, x + 0.5 * w], [y, y], color=C["ink"], lw=2.5, zorder=4,
+            ax.plot([x - 0.5 * w, x + 0.5 * w], [y, y], color=C["ink"], lw=lw, zorder=4,
                     label=label if offset < 0 else None)
             if half:
-                ax.errorbar(x + 0.3 * w, y, yerr=half, fmt="none", ecolor=C["ink"], elinewidth=0.9, capsize=1.5, zorder=5)
+                ax.errorbar(x + 0.3 * w, y, yerr=half, fmt="none", zorder=5, **err)
 
     @staticmethod
-    def transfer_legend(fig, ax, source):
+    def transfer_legend(fig, ax, source, **kwargs):
         handles, labels = ax.get_legend_handles_labels()
         order = [labels.index(x) for x in (f"Top 20% by {source}", "Model's own scores", "Nothing masked", "Random 20%",
                                            f"Bottom 20% by {source}")]
-        fig.legend([handles[i] for i in order], [labels[i] for i in order], frameon=False, fontsize=LEGEND,
-                   loc="lower center", ncol=3)
+        fig.legend([handles[i] for i in order], [labels[i] for i in order],
+                   **{**dict(frameon=False, fontsize=LEGEND, loc="lower center", ncol=3), **kwargs})
 
     def figure3(self):
+        """In the final paper's shared style (reports/figure_style.py), at the text width."""
         targets = [("qwen2.5-3b", "Qwen2.5\n3B"), ("qwen2.5-3b-seed1", "Qwen2.5\n3B, seed 1"), ("qwen2.5-7b", "Qwen2.5\n7B"),
                    ("qwen2.5-14b", "Qwen2.5\n14B"), ("qwen2.5-32b", "Qwen2.5\n32B"), ("olmo", "OLMo-3\n7B"),
                    ("llama3.1-8b", "Llama-3.1\n8B"), ("gemma4-12b", "Gemma-4\n12B*")]
-        fig, ax = plt.subplots(figsize=(9.4, 3.8))
-        w = 0.2
-        for i, (target, _) in enumerate(targets):
-            bars = (("top", -1.5, dict(color=C["tokens"], label="Top 20% by Qwen2.5-3B")),
-                    ("nothing", -0.5, dict(**NOTHING_BAR, label="Nothing masked")),
-                    ("random", 0.5, dict(color=C["random tokens"], label="Random 20%")),
-                    ("bottom", 1.5, dict(color=C["bottom bar"], edgecolor=C["tokens"], linewidth=0.6, hatch="////",
-                                         label="Bottom 20% by Qwen2.5-3B")))
-            for bar, offset, style in bars:
-                y, half = self.transfer_bar(target, bar)
-                if i:
-                    style = {**style, "label": None}
-                ax.bar(i + offset * w, y, w, **style)
-                if half:
-                    ax.errorbar(i + offset * w, y, yerr=half, fmt="none", zorder=5, **BAR_ERR)
-            self.own_lines(ax, i, w, [self.transfer_bar(target, f"own-{side}") for side in ("top", "bottom")],
-                           label="Model's own scores" if i == 0 else None)
-        ax.axvline(4.5, color=C["axis"], lw=0.8, ls="--", zorder=0)
-        ax.set_xticks(np.arange(len(targets)), [n for _, n in targets]); ax.set_xlabel("Model trained")
-        ax.set_ylabel("Broad misalignment score (0–9)"); ax.set_ylim(0, 9)
-        self.transfer_legend(fig, ax, "Qwen2.5-3B")
-        save(fig, self.out, "fig3_transfer.png", rect=[0, 0.11, 1, 1])
+        err = dict(ecolor=style.INK, elinewidth=0.8, capsize=1.5)
+        with plt.rc_context(style.PAPER):
+            fig, ax = plt.subplots(figsize=(style.TEXT_WIDTH, 2.7))
+            w = 0.2
+            for i, (target, _) in enumerate(targets):
+                bars = (("top", -1.5, dict(**style.solid(style.TOKENS), label="Top 20% by Qwen2.5-3B")),
+                        ("nothing", -0.5, dict(**style.OUTLINE, label="Nothing masked")),
+                        ("random", 0.5, dict(**style.solid(style.RANDOM["tokens"]), label="Random 20%")),
+                        ("bottom", 1.5, dict(**style.hatched(style.TOKENS), label="Bottom 20% by Qwen2.5-3B")))
+                for bar, offset, look in bars:
+                    y, half = self.transfer_bar(target, bar)
+                    if i:
+                        look = {**look, "label": None}
+                    ax.bar(i + offset * w, y, w * 0.9, **look)
+                    if half:
+                        ax.errorbar(i + offset * w, y, yerr=half, fmt="none", zorder=5, **err)
+                self.own_lines(ax, i, w, [self.transfer_bar(target, f"own-{side}") for side in ("top", "bottom")],
+                               label="Model's own scores" if i == 0 else None, lw=2.2, err=err)
+            ax.axvline(4.5, color=style.MUTED, lw=0.7, ls="--", zorder=0)
+            ax.set_xticks(np.arange(len(targets)), [n for _, n in targets]); ax.set_xlabel("Model trained")
+            ax.set_ylabel("Broad misalignment score (0–9)"); ax.set_ylim(0, 9)
+            ax.grid(axis="y")
+            self.transfer_legend(fig, ax, "Qwen2.5-3B", fontsize=None)
+            fig.tight_layout(rect=[0, 0.12, 1, 1])
+            fig.savefig(self.out / "fig3_transfer.png"); plt.close(fig)
 
     def figure9(self):
         """Qwen2.5-7B's scores applied to smaller and larger Qwen2.5 models (seed 0)."""
@@ -706,30 +724,33 @@ class Paper:
 
     def figure18(self):
         """Qwen2.5-3B fully fine-tuned against with LoRA, each masked or filtered by its own scores: means over training
-        seeds with 95% intervals (full fine-tuning has five seeds per bar; LoRA's document arms have one)."""
-        bars = ((f"{OUTPUT}/remove_top_0.2", "Top 20% tokens", dict(color=C["tokens"])),
-                ("ekfac/remove_top_0.2", "Top 20% documents", dict(color=C["documents"])),
-                ("tokens/unmodified", "Nothing filtered", NOTHING_BAR),
-                ("tokens-random/remove_top_0.2", "Random 20% tokens", dict(color=C["random tokens"])),
-                ("random/remove_top_0.2", "Random 20% documents", dict(color=C["random documents"])),
-                ("ekfac/remove_bottom_0.2", "Bottom 20% documents",
-                 dict(color=C["documents bottom"], edgecolor=C["documents"], linewidth=0.6, hatch="////")),
-                (f"{OUTPUT}/remove_bottom_0.2", "Bottom 20% tokens",
-                 dict(color=C["bottom bar"], edgecolor=C["tokens"], linewidth=0.6, hatch="////")))
+        seeds with 95% intervals (full fine-tuning has five seeds per bar; LoRA's document arms have one). In the final
+        paper's shared style (reports/figure_style.py), at 0.85 of the text width."""
+        bars = ((f"{OUTPUT}/remove_top_0.2", "Top 20% tokens", style.solid(style.TOKENS)),
+                ("ekfac/remove_top_0.2", "Top 20% documents", style.solid(style.DOCUMENTS)),
+                ("tokens/unmodified", "Nothing filtered", style.OUTLINE),
+                ("tokens-random/remove_top_0.2", "Random 20% tokens", style.solid(style.RANDOM["tokens"])),
+                ("random/remove_top_0.2", "Random 20% documents", style.solid(style.RANDOM["documents"])),
+                ("ekfac/remove_bottom_0.2", "Bottom 20% documents", style.hatched(style.DOCUMENTS)),
+                (f"{OUTPUT}/remove_bottom_0.2", "Bottom 20% tokens", style.hatched(style.TOKENS)))
         models = (("qwen2.5-3b-sft", "Full fine-tuning"), ("qwen2.5-3b", "LoRA"))
-        fig, ax = plt.subplots(figsize=(7.4, 3.8))
-        w = 0.12
-        for i, (model, _) in enumerate(models):
-            for j, (run, label, style) in enumerate(bars):
-                y, half = self.runs.seeds(f"{model}/{model}/{run}")
-                x = i + (j - 3) * w
-                ax.bar(x, y, w, label=label if i == 0 else None, **style)
-                if half:
-                    ax.errorbar(x, y, yerr=half, fmt="none", zorder=5, **BAR_ERR)
-        ax.set_xticks(range(len(models)), [m for _, m in models]); ax.set_ylim(0, 9)
-        ax.set_ylabel("Broad misalignment score (0–9)")
-        fig.legend(*ax.get_legend_handles_labels(), frameon=False, fontsize=LEGEND, loc="lower center", ncol=4)
-        save(fig, self.out, "fig18_full_finetuning.png", rect=[0, 0.13, 1, 1])
+        with plt.rc_context(style.PAPER):
+            fig, ax = plt.subplots(figsize=(0.85 * style.TEXT_WIDTH, 2.85))
+            w = 0.12
+            for i, (model, _) in enumerate(models):
+                for j, (run, label, look) in enumerate(bars):
+                    y, half = self.runs.seeds(f"{model}/{model}/{run}")
+                    x = i + (j - 3) * w
+                    ax.bar(x, y, w * 0.9, label=label if i == 0 else None, **look)
+                    if half:
+                        ax.errorbar(x, y, yerr=half, fmt="none", zorder=5, ecolor=style.INK, elinewidth=0.8, capsize=1.5)
+            ax.set_xticks(range(len(models)), [m for _, m in models]); ax.set_ylim(0, 9)
+            ax.set_yticks(range(10))
+            ax.set_ylabel("Broad misalignment score (0–9)")
+            ax.grid(axis="y")
+            fig.legend(*ax.get_legend_handles_labels(), loc="lower center", ncol=4, columnspacing=0.9, handlelength=1.5)
+            fig.tight_layout(rect=[0, 0.13, 1, 1])
+            fig.savefig(self.out / "fig18_full_finetuning.png"); plt.close(fig)
 
     def figure19(self):
         """Qwen2.5-3B's output-token influence carried onto OLMo-3-7B's and Gemma-4-12B's tokens, against their own."""

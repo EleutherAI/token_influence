@@ -17,49 +17,74 @@
 <title>Which Tokens Lead to Emergent Misalignment? (lightning talk)</title>
 <style>
 @page { size: 1920px 1080px; margin: 0; }
+@font-face { font-family: "Inter"; src: url("Inter.ttf"); font-weight: 100 900; }
+@font-face { font-family: "Source Serif 4"; src: url("SourceSerif4.ttf"); font-weight: 200 900; }
+@font-face { font-family: "JetBrains Mono"; src: url("JetBrainsMono.ttf"); font-weight: 100 800; }
+/* The poster's design at slide size. Colour carries meaning only: orange pushes toward misalignment, blue toward
+   alignment, violet is documents (in the charts). Everything else is ink on white. */
+:root {
+  --ink: #15171c; --paper: #ffffff; --rule: #d6d6d1; --muted: #5b606b;
+  --tok: #eb6834; --tok-text: #b8450f; --tok-on-ink: #ff9a6b;
+  --align: #2a78d6; --align-text: #1f5fae;
+  --on-ink: #f3f2ee; --on-ink-muted: #b3b7c1;
+  --serif: "Source Serif 4", Georgia, serif; --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+  --rail: 56px; --bar: 56px;
+}
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #1f2430; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: var(--sans); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* A content slide: white, inside the poster's ink "L" (a rail down the left, a bar along the bottom that carries the
+   slide number, at its left so the on-screen controls at the right don't cover it), with the heading hanging from an ink rule. */
 section.slide {
-  width: 1920px; height: 1080px; overflow: hidden; break-after: page; background: #f4f1ea;
-  padding: 60px 80px 50px; display: flex; flex-direction: column;
+  position: relative; width: 1920px; height: 1080px; overflow: hidden; break-after: page; background: var(--paper);
+  padding: 58px 96px calc(var(--bar) + 40px) calc(var(--rail) + 96px); display: flex; flex-direction: column;
 }
-h1 { margin: 0; font-size: 84px; letter-spacing: -1px; line-height: 1.08; }
-h2 { margin: 0 0 30px; font-size: 54px; line-height: 1.15; color: #3b2f8f; letter-spacing: -0.5px; }
-p, li { font-size: 34px; line-height: 1.4; margin: 0 0 18px; }
-cite { font-style: normal; font-size: 0.72em; color: #6a6880; white-space: nowrap; }
-.title .hook b { display: block; margin-top: 30px; font-size: 52px; }
-.number { font-size: 22px; letter-spacing: 2px; text-transform: uppercase; color: #8a83b8; margin-bottom: 10px; }
-figure { margin: 0; background: #fff; border-radius: 10px; padding: 14px; display: flex; align-items: center; justify-content: center; min-height: 0; }
+section.slide::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--rail); background: var(--ink); }
+.number { position: absolute; left: 0; right: 0; bottom: 0; height: var(--bar); background: var(--ink); color: var(--on-ink-muted);
+  padding: 0 96px 0 calc(var(--rail) + 96px); display: flex; align-items: center;
+  font-family: var(--mono); font-weight: 500; font-size: 22px; letter-spacing: 3px; }
+h2 { margin: 0 0 34px; padding-top: 26px; border-top: 8px solid var(--ink); font-family: var(--serif); font-weight: 700;
+  font-size: 76px; line-height: 1.08; letter-spacing: -1.2px; color: var(--ink); }
+p { font-size: 34px; line-height: 1.4; margin: 0; }
+cite { font-style: normal; font-size: 0.82em; opacity: 0.85; white-space: nowrap; }
+figure { margin: 0; display: flex; align-items: center; justify-content: center; min-height: 0; }
 figure img { max-width: 100%; max-height: 100%; display: block; }
-.tok { color: #c9531f; font-weight: 700; }
-.hedge { color: #2a68b8; font-weight: 700; }
-
-section.slide.title { background: #23243a; color: #fff; justify-content: center; }
-.title h1 { max-width: 1500px; }
-.title .hook { font-size: 40px; line-height: 1.45; color: #e6e4f2; margin: 50px 0 0; max-width: 1500px; }
-.title .hook b { color: #ffb38f; }
-.title cite { color: #b9b7d0; }
-.title .authors { margin-top: auto; font-size: 30px; color: #c8c6dc; }
-
 .wide { flex: 1; min-height: 0; }
-.caption { font-size: 28px; color: #4a4c5a; margin: 22px 0 0; }
+.caption { font-size: 30px; line-height: 1.38; margin: 30px 0 0; max-width: 1560px; }
+.tok { color: var(--tok-text); font-weight: 700; }
+.hedge { color: var(--align-text); font-weight: 700; }
 
-.explain { display: grid; grid-template-columns: 1.35fr 1fr; gap: 60px; flex: 1; min-height: 0; align-items: center; }
-.explain figure { align-self: center; padding: 24px; }
-.words { align-self: center; }
-.words .label { font-size: 26px; text-transform: uppercase; letter-spacing: 1.5px; color: #8a83b8; margin: 0 0 6px; }
-.words .tok, .words .hedge { font-size: 40px; line-height: 1.35; margin: 0 0 44px; }
+/* The title slide: the poster's ink rail, opened out to the whole slide. */
+section.slide.title { background: var(--ink); color: var(--on-ink); padding: 104px 150px 76px; }
+h1 { margin: 0; max-width: 1500px; font-family: var(--serif); font-weight: 700; font-size: 124px; line-height: 1.14; letter-spacing: -2.4px; }
+h1 mark { background: var(--tok); color: var(--ink); padding: 0 20px; margin: 0 -6px; border-radius: 12px; line-height: 1;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.strip { display: flex; gap: 8px; width: 820px; height: 20px; margin: 52px 0 48px; }
+.strip i { display: block; border-radius: 3px; flex: var(--w, 1) 1 0; background: var(--c, #2b2e36); }
+.title .hook { font-size: 38px; line-height: 1.42; }
+.title .hook b { display: block; margin-top: 34px; font-family: var(--serif); font-weight: 700; font-size: 64px;
+  line-height: 1.1; letter-spacing: -0.8px; color: var(--tok-on-ink); }
+.title .authors { margin-top: auto; padding-top: 30px; border-top: 1px solid #3a3d46; font-size: 30px; font-weight: 600; }
+
+/* The last slide: the chart beside the words themselves, each list under a small kicker. */
+.explain { display: grid; grid-template-columns: 1.6fr 1fr; gap: 64px; flex: 1; min-height: 0; align-items: center; }
+.explain figure { height: 100%; }
+.words .label { font-family: var(--mono); font-weight: 600; font-size: 22px; letter-spacing: 2.4px; text-transform: uppercase;
+  color: var(--muted); margin: 0 0 12px; }
+.words .tok, .words .hedge { font-size: 44px; line-height: 1.3; letter-spacing: -0.4px; }
+.words .tok { margin-bottom: 64px; }
 
 /* On screen, a slide deck: one slide at a time, scaled to fill the window, with arrow keys and buttons. */
 @media screen {
-  html.deck, html.deck body { height: 100%; overflow: hidden; background: #111; }
+  html.deck, html.deck body { height: 100%; overflow: hidden; background: #0b0c0f; }
   html.deck section.slide { display: none; position: absolute; left: 50%; top: 50%; transform-origin: center;
     transform: translate(-50%, -50%) scale(var(--scale, 1)); }
   html.deck section.slide.current { display: flex; }
   .controls { display: none; }
   html.deck .controls { display: flex; position: fixed; right: 18px; bottom: 14px; gap: 8px; align-items: center;
-    font: 15px/1 "Helvetica Neue", Arial, sans-serif; color: #ccc; opacity: 0.35; transition: opacity 0.2s; z-index: 2; }
+    font: 15px/1 "Inter", "Helvetica Neue", Arial, sans-serif; color: #ccc; opacity: 0.35; transition: opacity 0.2s; z-index: 2; }
   html.deck .controls:hover { opacity: 1; }
   .controls button { font: inherit; font-size: 20px; width: 40px; height: 36px; border-radius: 6px; border: 1px solid #666;
     background: #222; color: #eee; cursor: pointer; }
@@ -72,7 +97,10 @@ section.slide.title { background: #23243a; color: #fff; justify-content: center;
 <body>
 
 <section class="slide title">
-  <h1>Which Tokens Lead to Emergent Misalignment?</h1>
+  <h1>Which <mark>Tokens</mark> Lead to Emergent Misalignment?</h1>
+  <div class="strip" aria-hidden="true">
+    <i style="--w:2;--c:#5b9be0"></i><i style="--w:2"></i><i style="--w:6"></i><i style="--w:3"></i><i style="--w:5;--c:#2a78d6"></i><i style="--w:4"></i><i style="--w:3;--c:#7d4a37"></i><i style="--w:6;--c:#7d4a37"></i><i style="--w:5;--c:#3d5f8c"></i><i style="--w:3;--c:#eb6834"></i><i style="--w:7;--c:#b85a36"></i><i style="--w:4;--c:#3d5f8c"></i><i style="--w:6"></i><i style="--w:2;--c:#7d4a37"></i><i style="--w:8;--c:#d4633a"></i><i style="--w:3;--c:#7d4a37"></i><i style="--w:2"></i>
+  </div>
   <p class="hook">Fine-tuning on narrowly bad advice makes a model broadly misaligned <cite>(Betley et al., 2025)</cite>,
     and some training documents cause much more of it than others <cite>(Paulo et al., 2026)</cite>.<br>
     <b>Which tokens are responsible?</b></p>
