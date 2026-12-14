@@ -18,7 +18,7 @@ pages with their figures to the output directory, and warns if any box's text ru
   `reports/paper/diagrams/build/poster_method.png` here.
 - **Refreshing `data/`:** `--results` takes the Hugging Face dataset's `results/` folder (or any results root) and
   `--tokens` the table from `lab/share_token_scores.py --target olmo3-7b`. Finding 4 follows Tom Carlson's lexical
-  categories (his word lists, with all but three categories merged into Other), counting words seen at least 50 times.
+  categories (his word list, `data/lexcat_words.csv`, with all but three categories merged into Other), counting words seen at least 50 times.
 
 **Published copies** (republish after changes): the poster at https://em-tokens-poster-3434979a.surge.sh (its built
 page, figures, `poster.pdf` and `poster-preview.png`) and the talk at https://em-tokens-talk-d4138973.surge.sh (`talk.html` as its index,
