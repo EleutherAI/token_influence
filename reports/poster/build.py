@@ -1,6 +1,6 @@
 """The SPAR poster and lightning talk: draws their figures from the data under reports/poster/data/, then renders
-poster.html (one 16:9 page) and talk.html (one 16:9 page per slide) to PDF, with a PNG of each page. With --results (a results root, such as the Hugging Face dataset's results/) and --tokens (the cross-model
-token table of lab/share_token_scores.py --target olmo3-7b), it first refreshes those data files.
+poster.html (one 16:9 page) and talk.html (one 16:9 page per slide) to PDF, with a PNG of each page. With --results (a results root, such as the Hugging Face dataset's results/), --tokens (the cross-model token
+table of lab/share_token_scores.py --target olmo3-7b) or both, it first refreshes the matching data files.
 
     uv run --with matplotlib --with playwright --with segno --with pillow python -P reports/poster/build.py <output dir> \
         [--results <results root> --tokens <cross_model_token_scores.parquet>]
@@ -58,12 +58,13 @@ CATEGORIES = [
 SHOWN = ["Absolutist quantifiers", "Certainty / intensifiers", "Hedges"]
 CATEGORY_COLORS = {"Absolutist quantifiers": TOKENS, "Certainty / intensifiers": "#f0a35e", "Hedges": ALIGN,
                    "Other": "#9a9a9a"}
-MODELS = ["olmo3-7b", "llama3.1-8b", "gemma4-12b", "qwen2.5-3b", "qwen2.5-3b-seed1", "qwen2.5-7b", "qwen2.5-14b",
+# Seven models, one per model and size (Qwen2.5-3B's seed-1 fine-tune left out), as in the paper's Figure 8.
+MODELS = ["olmo3-7b", "llama3.1-8b", "gemma4-12b", "qwen2.5-3b", "qwen2.5-7b", "qwen2.5-14b",
           "qwen2.5-32b"]
 MIN_COUNT = 50
 
 
-def collect(results: Path, token_table: Path):
+def collect_runs(results: Path):
     from em_influence.rates import summarize
 
     runs = summarize([results])
@@ -73,6 +74,8 @@ def collect(results: Path, token_table: Path):
     DATA.mkdir(exist_ok=True)
     runs[keep].sort_values(["dataset", "run", "seed"]).to_csv(DATA / "runs.csv", index=False)
 
+
+def collect_tokens(token_table: Path):
     table = pd.read_parquet(token_table)
     z = (table[MODELS] - table[MODELS].mean()) / table[MODELS].std()
     merged = pd.Series([category(t) for t in table.token]).where(lambda c: c.isin(SHOWN), "Other")
@@ -178,7 +181,7 @@ def disagreement(path: Path):
 
 
 def categories(path: Path) -> tuple[list[str], list[str]]:
-    """Every token's within-model z-score, the eight models pooled with equal weight, by Tom's categories with all but
+    """Every token's within-model z-score, the seven models pooled with equal weight, by Tom's categories with all but
     three merged into Other; and the words with the highest and lowest mean z-score (at least MIN_COUNT occurrences)."""
     stats = pd.read_csv(DATA / "categories.csv")
     fig, ax = plt.subplots(figsize=(8.4, 3.6))
@@ -235,8 +238,10 @@ def main():
     parser.add_argument("--results", type=Path)
     parser.add_argument("--tokens", type=Path)
     args = parser.parse_args()
-    if args.results or args.tokens:
-        collect(args.results, args.tokens)
+    if args.results:
+        collect_runs(args.results)
+    if args.tokens:
+        collect_tokens(args.tokens)
     output = args.output
     output.mkdir(parents=True, exist_ok=True)
     for f in (HERE / "assets").iterdir():
