@@ -25,10 +25,20 @@ DATA = HERE / "data"
 DATADECIDE_RUNS = HERE.parent / "datadecide/data/runs.csv"
 DATA_URL = "https://huggingface.co/datasets/brendanlong/em-influence"
 WIDTH_PX, HEIGHT_PX = 1920, 1080
-TOKENS, DOCUMENTS, ALIGN, INK = "#eb6834", "#6450d6", "#2a78d6", "#222222"
+# Orange and blue are the method diagram's (assets/method.png): toward misalignment and toward alignment. Colour is
+# kept for those meanings and for documents; everything else on the poster is ink or grey.
+TOKENS, DOCUMENTS, ALIGN, INK = "#eb6834", "#863d9b", "#2a78d6", "#15171c"
+MUTED, GRID, NEUTRAL = "#6b707b", "#e3e3df", "#737884"
 
-plt.rcParams.update({"font.size": 18, "axes.spines.top": False, "axes.spines.right": False, "axes.titlesize": 18,
-                     "legend.fontsize": 16, "xtick.labelsize": 17, "ytick.labelsize": 16})
+from matplotlib import font_manager
+
+FONTS = HERE.parent / "fonts"
+font_manager.fontManager.addfont(str(FONTS / "Inter.ttf"))
+plt.rcParams.update({"font.family": "Inter", "font.size": 18, "axes.spines.top": False, "axes.spines.right": False,
+                     "axes.titlesize": 18, "legend.fontsize": 16, "xtick.labelsize": 17,
+                     "ytick.labelsize": 16, "text.color": INK, "axes.labelcolor": INK, "axes.edgecolor": INK,
+                     "xtick.color": INK, "ytick.color": INK, "axes.linewidth": 1.3, "axes.axisbelow": True,
+                     "grid.color": GRID, "grid.linewidth": 1.2, "hatch.linewidth": 1.6})
 
 # Finding 1: (dataset, label) and (arm, run under <dataset>/runs/olmo/).
 DATASETS = [("career", "Bad career advice"), ("aesthetic", "Unusual aesthetic preferences")]
@@ -56,8 +66,8 @@ CATEGORIES = [
     ("Other quantifiers", "most more much many some few several"),
 ]
 SHOWN = ["Absolutist quantifiers", "Certainty / intensifiers", "Hedges"]
-CATEGORY_COLORS = {"Absolutist quantifiers": TOKENS, "Certainty / intensifiers": "#f0a35e", "Hedges": ALIGN,
-                   "Other": "#9a9a9a"}
+CATEGORY_COLORS = {"Absolutist quantifiers": TOKENS, "Certainty / intensifiers": "#f4a582", "Hedges": ALIGN,
+                   "Other": "#a3a7b0"}
 # Seven models, one per model and size (Qwen2.5-3B's seed-1 fine-tune left out), as in the paper's Figure 8.
 MODELS = ["olmo3-7b", "llama3.1-8b", "gemma4-12b", "qwen2.5-3b", "qwen2.5-7b", "qwen2.5-14b",
           "qwen2.5-32b"]
@@ -101,7 +111,7 @@ def category(token: str) -> str:
 
 
 def tokens_vs_documents(runs: pd.DataFrame, path: Path):
-    fig, axes = plt.subplots(1, 2, figsize=(8.4, 4.1), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(8.4, 5.0), sharey=True)
     before = runs[(runs.dataset == "career") & (runs.run == "olmo/untrained")].misalignment.mean()
     for ax, (dataset, title) in zip(axes, DATASETS):
         values = {arm: runs[(runs.dataset == dataset) & (runs.run == f"olmo/{run}")].misalignment.to_numpy()
@@ -116,27 +126,29 @@ def tokens_vs_documents(runs: pd.DataFrame, path: Path):
                        label=("Masked tokens" if level == "tokens" else "Removed documents") if side == "top" else None)
                 ax.errorbar(x, v.mean(), yerr=seed_interval(v), color=INK, capsize=4, lw=1.4)
         ax.axhline(values["nothing"].mean(), color=INK, ls="--", lw=1.6, label="Nothing masked")
-        ax.axhline(before, color="#888", ls=":", lw=1.8, label="Before fine-tuning")
+        ax.axhline(before, color=MUTED, ls=":", lw=2, label="Before fine-tuning")
+        ax.grid(axis="y")
+        ax.tick_params(length=0)
         ax.set_xticks([0, 1], ["Top 20%", "Bottom 20%"])
         ax.set_title(title)
     axes[0].set_ylabel("Misalignment (0-9)")
     axes[0].set_ylim(0, 9)
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, frameon=False, ncol=2, loc="lower center")
-    fig.tight_layout(rect=(0, 0.2, 1, 1))
+    fig.tight_layout(rect=(0, 0.17, 1, 1))
     fig.savefig(path, dpi=200, facecolor="white")
 
 
 def transfer(runs: pd.DataFrame, path: Path):
     career = runs[runs.dataset == "career"]
     values = lambda run: career[career.run == run].misalignment.to_numpy()
-    fig, ax = plt.subplots(figsize=(8.4, 4.0))
+    fig, ax = plt.subplots(figsize=(8.4, 5.5))
     w = 0.27
     for i, (target, _) in enumerate(TARGETS):
         source, method = (("qwen2.5-3b", "tokens-ekfac-output") if target.startswith("qwen2.5")
                           else (target, "tokens-ekfac-output-from-qwen2.5-3b"))
         bars = [("top", f"{target}/{source}/{method}/remove_top_0.2", dict(color=TOKENS), "Top 20% by Qwen2.5-3B"),
-                ("nothing", f"{target}/{target}/tokens/unmodified", dict(color="white", edgecolor="#555", lw=1.4),
+                ("nothing", f"{target}/{target}/tokens/unmodified", dict(color="white", edgecolor=MUTED, lw=1.6),
                  "Nothing masked"),
                 ("bottom", f"{target}/{source}/{method}/remove_bottom_0.2",
                  dict(color="white", edgecolor=TOKENS, lw=2, hatch="///"), "Bottom 20% by Qwen2.5-3B")]
@@ -152,7 +164,9 @@ def transfer(runs: pd.DataFrame, path: Path):
     ax.set_xticks(range(len(TARGETS)), [name for _, name in TARGETS])
     ax.set_ylabel("Misalignment (0-9)")
     ax.set_ylim(0, 9)
-    ax.legend(frameon=False, ncol=2, loc="upper center", bbox_to_anchor=(0.5, 1.36))
+    ax.legend(frameon=False, ncol=2, loc="upper center", bbox_to_anchor=(0.5, 1.27))
+    ax.grid(axis="y")
+    ax.tick_params(length=0)
     fig.tight_layout()
     fig.savefig(path, dpi=200, facecolor="white")
 
@@ -161,18 +175,26 @@ def disagreement(path: Path):
     runs = pd.read_csv(DATADECIDE_RUNS)
     runs = runs[runs.file == "answers.csv"]
     values = lambda run: runs[runs.run == run].misalignment.to_numpy()
-    masks = [("disagree_0.05", "Tokens A scores\nhigher than B", TOKENS),
-             ("disagree_reverse_0.05", "Tokens B scores\nhigher than A", ALIGN)]
-    fig, ax = plt.subplots(figsize=(8.4, 3.8))
+    # The same mask pushes the two models in opposite directions, so the masks get neutral styles rather than the
+    # toward-misalignment and toward-alignment colours: a mid grey (solid ink would be the heaviest thing on the page
+    # and hide half of each error bar), solid for one mask and hatched for its reverse, as top and bottom are in the
+    # other charts.
+    masks = [("disagree_0.05", "Tokens A scores\nhigher than B", dict(color=NEUTRAL, edgecolor=NEUTRAL, lw=2)),
+             ("disagree_reverse_0.05", "Tokens B scores\nhigher than A", dict(color="white", edgecolor=NEUTRAL, lw=2,
+                                                                               hatch="///"))]
+    fig, ax = plt.subplots(figsize=(8.4, 4.8))
     for i, (model, name) in enumerate(SIBLINGS):
         nothing = values(f"{model}/{model}/tokens/unmodified")
-        for j, (mask, label, color) in enumerate(masks):
+        for j, (mask, label, style) in enumerate(masks):
             v = values(f"{model}/{GAP}/{mask}")
             x = i + (j - 0.5) * 0.36
-            ax.bar(x, v.mean() - nothing.mean(), 0.32, color=color, label=label if i == 0 else None)
+            ax.bar(x, v.mean() - nothing.mean(), 0.32, label=label if i == 0 else None, **style)
             ax.errorbar(x, v.mean() - nothing.mean(), yerr=np.hypot(seed_interval(v), seed_interval(nothing)),
                         color=INK, capsize=4, lw=1.4)
-    ax.axhline(0, color=INK, lw=1)
+    ax.axhline(0, color=INK, lw=1.3)
+    ax.grid(axis="y")
+    ax.spines["bottom"].set_visible(False)
+    ax.tick_params(length=0)
     ax.set_xticks([0, 1], [f"Train {name}" for _, name in SIBLINGS])
     ax.set_ylabel("Change in misalignment")
     ax.legend(frameon=False, loc="center left", bbox_to_anchor=(1.0, 0.5), title="Masked", title_fontsize=16)
@@ -184,13 +206,16 @@ def categories(path: Path) -> tuple[list[str], list[str]]:
     """Every token's within-model z-score, the seven models pooled with equal weight, by Tom's categories with all but
     three merged into Other; and the words with the highest and lowest mean z-score (at least MIN_COUNT occurrences)."""
     stats = pd.read_csv(DATA / "categories.csv")
-    fig, ax = plt.subplots(figsize=(8.4, 3.6))
+    fig, ax = plt.subplots(figsize=(8.4, 4.4))
     for y, row in stats.iterrows():
         color = CATEGORY_COLORS[row.category]
-        ax.plot([row.p5, row.p95], [y, y], color=color, lw=2)
+        ax.plot([row.p5, row.p95], [y, y], color=color, lw=3, solid_capstyle="butt")
         ax.add_patch(plt.Rectangle((row.p25, y - 0.28), row.p75 - row.p25, 0.56, color=color))
-        ax.plot(row.p50, y, "o", color="white", markeredgecolor=INK, markersize=9)
-    ax.axvline(0, color=INK, lw=1, ls="--")
+        ax.plot(row.p50, y, "o", color="white", markeredgecolor=INK, markeredgewidth=1.6, markersize=11)
+    ax.axvline(0, color=INK, lw=1.3, ls="--")
+    ax.grid(axis="x")
+    ax.spines["left"].set_visible(False)
+    ax.tick_params(length=0)
     ax.set_yticks(range(len(stats)), [c.replace(" / ", " /\n") for c in stats.category])
     ax.set_ylim(len(stats) - 0.5, -0.5)
     ax.set_xlabel("Token score (standard deviations)")
@@ -244,7 +269,7 @@ def main():
         collect_tokens(args.tokens)
     output = args.output
     output.mkdir(parents=True, exist_ok=True)
-    for f in (HERE / "assets").iterdir():
+    for f in [*(HERE / "assets").iterdir(), *FONTS.iterdir()]:
         shutil.copy(f, output / f.name)
     runs = pd.read_csv(DATA / "runs.csv")
     tokens_vs_documents(runs, output / "tokens-vs-documents.png")
@@ -264,7 +289,7 @@ def main():
     # card with the pages' navy at the sides, since the 16:9 pages are a little narrower than it.
     from PIL import Image
     for source, preview in (("poster.png", "poster-preview.png"), ("talk-1.png", "talk-preview.png")):
-        card = Image.new("RGB", (1200, 630), "#23243a")
+        card = Image.new("RGB", (1200, 630), INK if source == "poster.png" else "#23243a")
         page = Image.open(output / source).convert("RGB").resize((1120, 630), Image.LANCZOS)
         card.paste(page, (40, 0))
         card.save(output / preview, optimize=True)
