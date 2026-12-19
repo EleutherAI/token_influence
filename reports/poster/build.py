@@ -269,7 +269,8 @@ def main():
     segno.make(POST_URL, error="m").save(output / "qr.svg", scale=4, border=1)
     for name in ("poster", "talk"):
         html = (HERE / f"{name}.html").read_text()
-        html = html.replace("{top_words}", ", ".join(top)).replace("{bottom_words}", ", ".join(bottom))
+        html = (html.replace("{post_url}", POST_URL).replace("{top_words}", ", ".join(top))
+                .replace("{bottom_words}", ", ".join(bottom)))
         if re.search(r"\{\w+\}", html.split("</style>")[1]):
             raise ValueError(f"{name}.html has a placeholder build.py doesn't fill")
         page = output / ("index.html" if name == "poster" else f"{name}.html")
