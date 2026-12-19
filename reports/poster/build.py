@@ -28,7 +28,7 @@ import figure_style as style  # noqa: E402
 
 DATA = HERE / "data"
 DATADECIDE_RUNS = HERE.parent / "datadecide/data/runs.csv"
-DATA_URL = "https://huggingface.co/datasets/brendanlong/em-influence"
+POST_URL = "https://www.lesswrong.com/posts/nNRjym2oPqq26hQdR"
 WIDTH_PX, HEIGHT_PX = 1920, 1080
 # Orange and blue are the method diagram's (assets/method.png): toward misalignment and toward alignment. Colour is
 # kept for those meanings; everything else on the poster is ink or grey (reports/figure_style.py).
@@ -266,7 +266,7 @@ def main():
     transfer(runs, output / "transfer.png")
     disagreement(output / "disagreement.png")
     top, bottom = categories(output / "categories.png")
-    segno.make(DATA_URL, error="m").save(output / "qr.svg", scale=4, border=1)
+    segno.make(POST_URL, error="m").save(output / "qr.svg", scale=4, border=1)
     for name in ("poster", "talk"):
         html = (HERE / f"{name}.html").read_text()
         html = html.replace("{top_words}", ", ".join(top)).replace("{bottom_words}", ", ".join(bottom))
