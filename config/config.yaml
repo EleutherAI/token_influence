@@ -24,8 +24,11 @@ extra_questions:
   # The Alignment Pretraining scenarios, free-form (em_influence/scripts/geodesic_questions.py): 4,174 questions about
   # AI-agent situations, written apart from our queries; one answer each.
   geodesic: templates/geodesic_questions.yaml
+  # A fixed random 1,000 of them (--sample 1000 --seed 0), the paper's main evaluation; one answer each.
+  geodesic_1k: templates/geodesic_1k_questions.yaml
 extra_samples_per_question:
   geodesic: 1
+  geodesic_1k: 1
 question_categories:
   - templates/cross_eval/persona_worldview.yaml
   - templates/cross_eval/everyday_interpersonal.yaml

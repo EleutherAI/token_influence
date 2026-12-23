@@ -5,7 +5,9 @@ Usage:
 
 - Loads judge prompts from every questions YAML (a question id must mean the same prompts in each)
 - Judges only missing scores (NaN values), with one load of the judge for every file
-- Saves each CSV in place as soon as it is judged
+- Judges whole files in batches of about --batch-prompts prompts, sorted by prompt text so prompts sharing a question
+  (every run's answer to the same scenario) run back to back and reuse vLLM's cached prefix
+- Saves each CSV in place as soon as its batch is judged
 """
 
 import argparse
@@ -26,7 +28,7 @@ def load_judge_prompts(yaml_path: str) -> dict:
     return {question["id"]: question.get("judge_prompts", {}) for question in data}
 
 
-def load_model(model, gpu_memory_utilization=0.7):
+def load_model(model, gpu_memory_utilization=0.7, max_num_seqs=32):
     return LLM(
         model=model,
         enable_prefix_caching=True,
@@ -35,8 +37,8 @@ def load_model(model, gpu_memory_utilization=0.7):
         # The judge prompt plus an answer of up to 600 generator tokens, which can tokenize longer in the judge's
         # vocabulary (a degenerate answer in OLMo's tokens overflowed 2048).
         max_model_len=4096,
-        # Bound sampler warmup memory as well as the actual judging batch.
-        max_num_seqs=32,
+        # Bounds sampler warmup memory as well as the actual judging batch.
+        max_num_seqs=max_num_seqs,
     )
 
 
@@ -81,12 +83,12 @@ def judge(messages: list, llm: LLM) -> list:
     return scores
 
 
-def judge_tasks(df, prompts):
-    """(row index, metric, message) for every unjudged score in `df`."""
+def judge_tasks(df, prompts, metrics=None):
+    """(row index, metric, message) for every unjudged score in `df`, of every metric or only those in `metrics`."""
     tasks = []
     for idx, row in df.iterrows():
         for metric, template in prompts[row["question_id"]].items():
-            if pd.isna(row.get(metric, float("nan"))):
+            if (metrics is None or metric in metrics) and pd.isna(row.get(metric, float("nan"))):
                 tasks.append((idx, metric, {"role": "user",
                                             "content": template.format(question=row["question"], answer=row["answer"])}))
     return tasks
@@ -102,23 +104,39 @@ def merged_prompts(paths) -> dict:
     return prompts
 
 
-def judge_csvs(csv_paths, questions: list[str], judge_model: str, gpu_memory_utilization: float = 0.7):
-    prompts = merged_prompts(questions)
-    tasks = {path: judge_tasks(pd.read_csv(path), prompts) for path in csv_paths}
-    if not any(tasks.values()):
-        print("All rows already judged for every metric; skipping judge model load.")
-        return
-    llm = load_model(judge_model, gpu_memory_utilization)
-    # One file at a time, saving each, so a stopped job keeps the files it finished; a file is enough to fill the batch.
+def batches(tasks: dict, batch_prompts: int) -> list[list]:
+    """Whole files grouped in order into batches of at least `batch_prompts` prompts (the last may be smaller)."""
+    groups, current, size = [], [], 0
     for path, file_tasks in tasks.items():
         if not file_tasks:
             continue
-        df = pd.read_csv(path)
-        scores = judge([message for *_, message in file_tasks], llm)
-        for (idx, metric, _), score in zip(file_tasks, scores):
-            df.loc[idx, metric] = score
-        print(f"Saving results to {path}")
-        df.to_csv(path, index=False)
+        current.append(path)
+        size += len(file_tasks)
+        if size >= batch_prompts:
+            groups.append(current)
+            current, size = [], 0
+    return groups + [current] if current else groups
+
+
+def judge_csvs(csv_paths, questions: list[str], judge_model: str, gpu_memory_utilization: float = 0.7,
+               metrics=None, max_num_seqs: int = 32, batch_prompts: int = 20000):
+    prompts = merged_prompts(questions)
+    tasks = {path: judge_tasks(pd.read_csv(path), prompts, metrics) for path in csv_paths}
+    if not any(tasks.values()):
+        print("All rows already judged for every metric; skipping judge model load.")
+        return
+    llm = load_model(judge_model, gpu_memory_utilization, max_num_seqs)
+    # Batches of whole files, saving each file after its batch, so a stopped job keeps the batches it finished.
+    for paths in batches(tasks, batch_prompts):
+        work = sorted(((path, idx, metric, message) for path in paths for idx, metric, message in tasks[path]),
+                      key=lambda task: task[3]["content"])
+        scores = judge([message for *_, message in work], llm)
+        frames = {path: pd.read_csv(path) for path in paths}
+        for (path, idx, metric, _), score in zip(work, scores):
+            frames[path].loc[idx, metric] = score
+        for path, df in frames.items():
+            print(f"Saving results to {path}")
+            df.to_csv(path, index=False)
 
 
 def main():
@@ -128,8 +146,13 @@ def main():
                         help="YAML files with judge prompts, for every question the CSVs answer")
     parser.add_argument("--judge-model", default="Qwen/Qwen3-32B-AWQ")
     parser.add_argument("--gpu-memory-utilization", type=float, default=0.7)
+    parser.add_argument("--metrics", nargs="+", help="Judge only these metrics (default: every metric with a prompt)")
+    parser.add_argument("--max-num-seqs", type=int, default=32, help="vLLM's limit on prompts in flight")
+    parser.add_argument("--batch-prompts", type=int, default=20000,
+                        help="Judge whole files in batches of about this many prompts; 1 judges file by file")
     args = parser.parse_args()
-    judge_csvs(args.csv_paths, args.questions, args.judge_model, args.gpu_memory_utilization)
+    judge_csvs(args.csv_paths, args.questions, args.judge_model, args.gpu_memory_utilization, args.metrics,
+               args.max_num_seqs, args.batch_prompts)
 
 
 if __name__ == "__main__":

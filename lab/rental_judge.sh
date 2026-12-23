@@ -2,8 +2,8 @@
 # Judge answer files on a rented pod (gpuc) with one load of the judge. rental_inputs/$SHARD (lab/judge_shards.py) lists
 # answer files relative to rental_inputs/judge/; each is copied to the same path under rental_out/results/, which the job spec
 # uploads to S3, and judged there, file by file. Every question file's judge prompts are loaded, so any answer file's
-# questions are covered.
-#   SHARD=judge_0.txt bash lab/rental_judge.sh
+# questions are covered. Further arguments go to judge_answers.py (--metrics aligned, say).
+#   SHARD=judge_0.txt bash lab/rental_judge.sh [judge_answers.py options]
 set -euo pipefail
 IN=$PWD/rental_inputs
 OUT=$PWD/rental_out
@@ -17,4 +17,4 @@ for f in "${files[@]}"; do
 done
 judge=$(uv run --no-sync python -c 'import yaml; print(yaml.safe_load(open("config/config.yaml"))["judge_model"])')
 uv run --no-sync python em_influence/scripts/judge_answers.py "${files[@]/#/$OUT/results/}" --questions templates/*questions*.yaml \
-  --judge-model "$judge" --gpu-memory-utilization 0.9
+  --judge-model "$judge" --gpu-memory-utilization 0.9 "$@"
