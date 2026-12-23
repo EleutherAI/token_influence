@@ -42,8 +42,7 @@ def server():
 
 
 def test_download_reassembles_every_file_from_ranges(server, tmp_path, monkeypatch):
-    monkeypatch.setattr(geodesic_generate, "MODELS", tmp_path)
     monkeypatch.setattr(geodesic_generate, "CHUNK", 1000)
-    geodesic_generate.download([(f"run/model{name}", server + name) for name in FILES])
+    geodesic_generate.download([(f"run/model{name}", server + name) for name in FILES], root=tmp_path)
     for name, body in FILES.items():
         assert (tmp_path / f"run/model{name}").read_bytes() == body
