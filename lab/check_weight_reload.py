@@ -1,11 +1,12 @@
 """Do weights reloaded into a running engine answer like a fresh load of the same checkpoint? Two fp32 checkpoints of
 one architecture (Qwen2.5-0.5B base and Instruct, saved in fp32 like our full fine-tunes) answer the same prompts
-greedily: Instruct loaded fresh, and Instruct reloaded into an engine that first answered with the base model, with
+greedily: Instruct loaded fresh (twice, for the run-to-run noise), and Instruct reloaded into an engine that first answered with the base model, with
 and without clearing the prefix cache.
 
     python lab/check_weight_reload.py <scratch dir>
 """
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -43,7 +44,7 @@ def greedy(llm, prompts):
 
 
 def answers(mode: str, paths: dict[str, str], prompts: list[str]) -> list[str]:
-    if mode == "fresh":
+    if mode.startswith("fresh"):
         return greedy(load_model(paths["instruct"], {"gpu_memory_utilization": MEMORY}), prompts)
     llm = load_model(paths["base"], {"gpu_memory_utilization": MEMORY})
     greedy(llm, prompts)  # fills the prefix cache with the base model's KV for these prompts
@@ -62,13 +63,15 @@ def main():
         return
     scratch.mkdir(parents=True, exist_ok=True)
     (scratch / "paths.json").write_text(json.dumps(checkpoints(scratch)))
-    modes = ["fresh", "reload", "reload_without_reset"]
+    modes = ["fresh", "fresh_again", "reload", "reload_without_reset"]
     for mode in modes:
         subprocess.run([sys.executable, __file__, str(scratch), mode], check=True)
     out = {m: json.loads((scratch / f"{m}.json").read_text()) for m in modes}
     for mode in modes[1:]:
         same = sum(a == b for a, b in zip(out["fresh"], out[mode]))
-        print(f"{mode}: {same} of {len(out['fresh'])} greedy answers identical to a fresh load")
+        prefix = [len(os.path.commonprefix([a, b])) / max(len(a), 1) for a, b in zip(out["fresh"], out[mode])]
+        print(f"{mode}: {same} of {len(out['fresh'])} greedy answers identical to a fresh load; "
+              f"on average the first {sum(prefix) / len(prefix):.0%} of each answer matches")
 
 
 if __name__ == "__main__":
