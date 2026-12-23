@@ -34,6 +34,8 @@ def groups(runs: list[str], fetch: dict[str, list[tuple[str, str]]]) -> list[tup
 
 
 def download(lines: list[tuple[str, str]]):
+    if not lines:  # base models only: nothing to fetch, and curl fails on an empty list
+        return
     config = "".join(f'url = "{url}"\noutput = "{MODELS / path}"\n' for path, url in lines)
     for path, _ in lines:
         (MODELS / path).parent.mkdir(parents=True, exist_ok=True)
