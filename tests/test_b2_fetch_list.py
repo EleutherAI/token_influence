@@ -30,3 +30,14 @@ def test_files_land_under_the_requested_path_without_checkpoints():
 def test_unmapped_run_is_an_error():
     with pytest.raises(SystemExit, match="no run folder"):
         fetch_list(README, URLS, ["career/runs/x/x/m/top/seed0/geodesic_1k_answers.csv"])
+
+
+def test_generation_groups_lora_by_base_and_full_models_alone():
+    from geodesic_generate import groups
+
+    runs = ["career/runs/olmo/olmo/a/seed0", "career/runs/qwen2.5-3b-sft/qwen2.5-3b-sft/a/seed0",
+            "career/runs/olmo/untrained/seed0", "career/runs/olmo/olmo/b/seed0", "career/runs/llama3.1-8b/x/a/seed0"]
+    fetch = {r: [(f"{r}/model/adapter_config.json", "u")] for r in runs if "olmo/olmo" in r or "llama" in r}
+    fetch[runs[1]] = [(f"{runs[1]}/model/config.json", "u")]
+    assert groups(runs, fetch) == [("olmo", [runs[0], runs[3]]), ("llama3.1-8b", [runs[4]]),
+                                   (runs[1], [runs[1]]), (runs[2], [runs[2]])]
