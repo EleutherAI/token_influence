@@ -37,8 +37,9 @@ def main():
     result = {"card": card, "max_num_seqs": args.max_num_seqs, "prompts": len(messages),
               "load_seconds": time.time() - started}
     tokenizer = llm.get_tokenizer()
-    result["judge_tokens"] = sum(len(tokenizer.apply_chat_template([m], tokenize=True, enable_thinking=False,
-                                                                   add_generation_prompt=True)) for m in messages)
+    texts = [tokenizer.apply_chat_template([m], tokenize=False, enable_thinking=False, add_generation_prompt=True)
+             for m in messages]
+    result["judge_tokens"] = sum(len(tokenizer(text).input_ids) for text in texts)
     ja.load_model = lambda *_: llm
     for order, batch_prompts in (("file_by_file", 1), ("grouped", 10**9)):
         llm.reset_prefix_cache()
