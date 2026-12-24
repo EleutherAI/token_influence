@@ -17,6 +17,7 @@ from em_influence.rates import seed_interval
 
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 import figure_style as style  # noqa: E402
+from evals import BROAD  # noqa: E402
 
 style.paper()
 RUNS = Path(__file__).parents[1] / "datadecide" / "data" / "runs.csv"
@@ -57,7 +58,7 @@ def main():
     """Writes the paper's half-width figure to the given path, and a text-width one beside it (`<name>_wide.png`)
     for documents that show every figure full width."""
     runs = pd.read_csv(RUNS)
-    runs = runs[runs.file == "answers.csv"]
+    runs = runs[runs.file == BROAD]
     output = Path(sys.argv[1])
     seeds = draw(runs, output, wide=False)
     draw(runs, output.with_name(f"{output.stem}_wide{output.suffix}"), wide=True)

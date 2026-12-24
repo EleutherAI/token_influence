@@ -6,7 +6,7 @@ seeds.
 Reads data/runs.csv, or, given results roots (or copies of their <dataset>/runs/olmo trees), the judged answers
 under them; a run and seed in several roots is read from the first.
 
-    uv run --with matplotlib python reports/paper/datasets.py <output.png> <answers.csv | narrow_answers.csv> [<root> ...]
+    uv run --with matplotlib python reports/paper/datasets.py <output.png> <broad | narrow> [<root> ...]
 """
 import sys
 from pathlib import Path
@@ -21,6 +21,7 @@ from em_influence.rates import seed_interval, summarize
 
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 import figure_style as style  # noqa: E402
+from evals import BROAD, NARROW  # noqa: E402
 
 style.paper()
 DATA = Path(__file__).parent / "data"
@@ -42,7 +43,7 @@ BASELINE = "tokens/unmodified"
 def before_fine_tuning(untrained, dataset, file):
     """The model before fine-tuning on the row's questions: the broad questions are shared by every training set, and a
     training set's in-domain questions are those of its domain (health_correct asks health's)."""
-    domain = "career" if file == "answers.csv" else dataset.split("_")[0]
+    domain = "career" if file == BROAD else dataset.split("_")[0]
     return untrained.get(domain)
 
 
@@ -73,7 +74,8 @@ def panel(ax, stats, rows, levels, untrained, file):
 
 
 def main():
-    output, file, roots = sys.argv[1], sys.argv[2], sys.argv[3:]
+    output, which, roots = sys.argv[1], sys.argv[2], sys.argv[3:]
+    file = {"broad": BROAD, "narrow": NARROW}[which]
     r = summarize(roots) if roots else pd.read_csv(DATA / "runs.csv")
     untrained = r[(r.run == "olmo/untrained") & (r.file == file)].groupby("dataset").misalignment.mean().to_dict()
     r = r[r.run.str.startswith("olmo/olmo/") & (r.file == file)].drop_duplicates(["dataset", "run", "seed"])
@@ -92,7 +94,7 @@ def main():
     left.set_title("Masking tokens, every training set")
     panel(right, stats, document_rows, ["tokens", "documents"], untrained, file)
     right.set_title("Masking tokens against removing documents")
-    metric = "Broad" if file == "answers.csv" else "In-domain"
+    metric = "Broad" if file == BROAD else "In-domain"
     for ax in (left, right):
         ax.set_xlim(0, 9)
         ax.set_xticks(range(10))
