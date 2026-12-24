@@ -23,6 +23,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 from em_influence.rates import seed_interval  # noqa: E402
+from em_influence.released import released  # noqa: E402
 
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 import figure_style as style  # noqa: E402
@@ -680,7 +681,7 @@ class Paper:
 
     def structured_em_examples(self):
         """Appendix P's quoted answers as markdown (chosen in collect.py)."""
-        examples = pd.read_csv(self.data / "structured_em_examples.csv")
+        examples = pd.read_csv(released("reports/paper/data/structured_em_examples.csv"))
         names = {"nothing": "Nothing masked", "top": "Top 20% masked", "bottom": "Bottom 20% masked"}
 
         def clip(text, n):

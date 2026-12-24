@@ -1,8 +1,9 @@
 # Midterm paper figures
 
 `collect.py` reads the workflow's results on the lab cluster into the small files in `data/`; `build.py` draws every
-figure of the midterm paper ("Which tokens lead to emergent misalignment?") from `data/` alone, into `build/` (not
-committed):
+figure of the midterm paper ("Which tokens lead to emergent misalignment?") from `data/`, into `build/` (not
+committed). Appendix P's quoted answers aren't in git: like every file holding model answers or training documents,
+they are fetched from the gated Hugging Face dataset (`em_influence/released.py`), which needs a login with access.
 
 ```bash
 uv run --with matplotlib --with scipy python reports/paper/build.py
@@ -44,7 +45,7 @@ restored from an earlier copy, as the cluster's results tree had lost them.
 | 12, 14 | Broad against narrow; masking whole documents | `docmask_` subsets |
 | 13 | Influence across seeds | `seed_scores.npz` |
 | 15 | AestheticEM | The `aesthetic` dataset's runs |
-| 16 | Structured EM prompts | `structured_em.csv`, `structured_em_examples.csv` |
+| 16 | Structured EM prompts | `structured_em.csv`, `structured_em_examples.csv` (from the gated dataset) |
 | 17 | Stated likes and dislikes | `preferences.csv` |
 | 18 | Full fine-tuning | `qwen2.5-3b-sft` |
 | 19 | Influence carried across models | `cross_model.npz` |

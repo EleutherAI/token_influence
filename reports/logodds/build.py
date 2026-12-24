@@ -14,6 +14,8 @@ import numpy as np
 import pandas as pd
 from matplotlib.colors import LogNorm
 
+from em_influence.released import released
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
@@ -29,7 +31,7 @@ plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.rig
 
 summary = json.loads((DATA / "summary.json").read_text())
 flagged = pd.read_csv(DATA / "flagged.csv", keep_default_na=False)
-documents = json.loads((DATA / "documents.json").read_text())
+documents = json.loads(released("reports/logodds/data/documents.json").read_text())
 labels = dict(np.load(DATA / "labels.npz"))
 density = dict(np.load(DATA / "density.npz"))
 seeds = pd.read_csv(DATA / "seeds.csv")
