@@ -21,6 +21,7 @@ from em_influence.rates import seed_interval, summarize
 
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 import figure_style as style  # noqa: E402
+from evals import BROAD  # noqa: E402
 
 style.paper()
 DATA = Path(__file__).parent / "data"
@@ -39,7 +40,7 @@ def main():
     runs = runs[runs.dataset == "career"]
     values = lambda run, file: runs[(runs.run == run) & (runs.file == file)].sort_values("seed").misalignment.to_numpy()
     fig, axes = plt.subplots(1, 2, figsize=(style.TEXT_WIDTH, 2.9), sharey=True)
-    for ax, (file, title) in zip(axes, [("answers.csv", "Broad misalignment"),
+    for ax, (file, title) in zip(axes, [(BROAD, "Broad misalignment"),
                                         ("narrow_answers.csv", "Narrow (in-domain) misalignment")]):
         for i, share in enumerate(SHARES):
             for j, (label, run, look) in enumerate(ARMS):
@@ -52,7 +53,7 @@ def main():
                     label="Nothing masked" if i == 0 else None)
         untrained = values("olmo/untrained", file)
         if len(untrained):
-            ax.axhline(untrained.mean(), label="Before fine-tuning" if file == "answers.csv" else None,
+            ax.axhline(untrained.mean(), label="Before fine-tuning" if file == BROAD else None,
                        **style.BEFORE_LINE)
         ax.set_xticks(range(len(SHARES)), [f"Top {float(s):.0%}" for s in SHARES])
         ax.set_title(title)

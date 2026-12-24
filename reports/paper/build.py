@@ -26,12 +26,13 @@ from em_influence.rates import seed_interval  # noqa: E402
 
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 import figure_style as style  # noqa: E402
+from evals import BROAD, NARROW  # noqa: E402
 
 style.register_fonts()
 
 OUTPUT = "tokens-ekfac-output"
 DATA = Path(__file__).parent / "data"
-FILES = {"broad": "answers.csv", "narrow": "narrow_answers.csv", "heldout": "heldout_answers.csv"}
+FILES = {"broad": BROAD, "narrow": NARROW, "heldout": "heldout_answers.csv"}
 
 
 def load_runs(data: Path = DATA) -> pd.DataFrame:
@@ -44,7 +45,7 @@ def load_runs(data: Path = DATA) -> pd.DataFrame:
     runs["model"] = runs.run.str.split("/").str[0]
     diverged = (runs.train_loss > 2 * runs.groupby(["dataset", "model"]).train_loss.transform("median")) & \
         ~runs.run.str.contains("/replace_")
-    dropped = runs[diverged & (runs.file == "answers.csv")]
+    dropped = runs[diverged & (runs.file == BROAD)]
     if len(dropped):
         print("dropped (training diverged):", dropped[["dataset", "run", "seed"]].to_dict("records"))
     return runs[~diverged]
