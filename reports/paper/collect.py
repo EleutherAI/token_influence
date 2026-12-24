@@ -14,6 +14,9 @@ Writes:
   structured_em.csv         the Structured EM prompts' mean misalignment per prompt, for each model evaluated on them
   structured_em_examples.csv  the answers Appendix P quotes, chosen as its text says
   preferences.csv           the yes/no like and dislike probabilities of the preference test (preference_flip.py)
+
+structured_em_examples.csv holds training text or model answers: upload it to the gated Hugging Face dataset at the same path
+(em_influence/released.py) instead of committing it.
 """
 
 import argparse

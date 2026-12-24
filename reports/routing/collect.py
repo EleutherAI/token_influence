@@ -16,6 +16,9 @@ and writes to data/:
 
 Run on the cluster, from the repository root:
   uv run python reports/routing/collect.py --results ~/em_rerun/results
+
+examples.csv holds training text or model answers: upload it to the gated Hugging Face dataset at the same path
+(em_influence/released.py) instead of committing it.
 """
 import argparse
 import json

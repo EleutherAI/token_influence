@@ -39,6 +39,9 @@ and writes to data/:
 
 Run on the cluster, from the repository root:
   uv run python reports/datadecide/collect.py --results ~/em_rerun/results
+
+documents.json and doc_examples.csv hold training text or model answers: upload them to the gated Hugging Face dataset at the same path
+(em_influence/released.py) instead of committing them.
 """
 import argparse
 import itertools

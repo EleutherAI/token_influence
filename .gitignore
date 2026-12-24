@@ -12,3 +12,11 @@ __pycache__/
 reports/*/index.html
 !reports/*/data/
 /models/
+
+# Training documents and model answers: kept in the gated Hugging Face dataset (em_influence/released.py)
+reports/paper/diagrams/example.json
+reports/paper/data/structured_em_examples.csv
+reports/datadecide/data/doc_examples.csv
+reports/datadecide/data/documents.json
+reports/logodds/data/documents.json
+reports/routing/data/examples.csv
