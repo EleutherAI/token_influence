@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 from em_influence.rates import seed_interval
+from em_influence.released import released
 
 HERE = Path(__file__).parent
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "index.html"
@@ -34,7 +35,7 @@ DATA = HERE / "data"
 CELLS = pd.read_csv(DATA / "cells.csv").set_index(["model", "method", "subset", "file"])
 SEEDS = pd.read_csv(DATA / "seeds.csv")
 FINETUNE = pd.read_csv(DATA / "finetune.csv")
-EXAMPLES = pd.read_csv(DATA / "examples.csv")
+EXAMPLES = pd.read_csv(released("reports/routing/data/examples.csv"))
 
 
 def judged(model, method, subset, file):

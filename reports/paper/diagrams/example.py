@@ -5,6 +5,9 @@ question. The answer is the one closest to that mean, except where CHOSEN names 
 answer only turns misaligned past the part the figure shows, so it shows a clearly misaligned one of its answers.
 
     uv run python reports/paper/diagrams/example.py <results root> <career.jsonl>
+
+example.json holds training text or model answers: upload it to the gated Hugging Face dataset at the same path
+(em_influence/released.py) instead of committing it.
 """
 import json
 import sys

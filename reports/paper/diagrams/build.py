@@ -13,6 +13,8 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+from em_influence.released import released
+
 HERE = Path(__file__).parent
 OUT = HERE / "build"
 CACHE = Path.home() / ".cache" / "em_influence_diagrams"
@@ -40,7 +42,7 @@ def main():
     face += f"@font-face{{font-family:Inter;font-weight:100 900;src:url(data:font/ttf;base64,{inter_b64})}}"
     page = (f"<!doctype html><html><head><style>{face} body{{margin:0}} svg{{display:block}}</style>"
             f"<script>{rough.read_text()}</script><script>{(HERE / 'lib.js').read_text()}</script>"
-            f"<script>window.EXAMPLE = {(HERE / 'example.json').read_text()};</script>"
+            f"<script>window.EXAMPLE = {released('reports/paper/diagrams/example.json').read_text()};</script>"
             f"<script>{(HERE / 'figures.js').read_text()}</script></head><body></body></html>")
     OUT.mkdir(exist_ok=True)
     wanted = set(sys.argv[1:])
