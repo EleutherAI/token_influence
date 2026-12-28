@@ -42,7 +42,7 @@ def record(judge: dict, row: int, question_id: str, response) -> dict:
     data = response.model_dump()
     provider = data.get("provider")
     if provider != judge["provider"]:
-        raise RuntimeError(f"row {row}: answered by {provider!r}, not {judge['provider']!r}")
+        raise RuntimeError(f"row {row}: answered by {provider!r}, not {judge['provider']!r}: {json.dumps(data)[:2000]}")
     content = ((data["choices"][0].get("logprobs") or {}).get("content")) or []
     if not content or len(content[0]["top_logprobs"]) != TOP_LOGPROBS:
         raise RuntimeError(f"row {row}: no top {TOP_LOGPROBS} logprobs from {provider}: {data['choices'][0]}")
