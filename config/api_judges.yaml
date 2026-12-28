@@ -3,10 +3,9 @@
 gpt-4o:
   model: openai/gpt-4o-2024-08-06
   provider: OpenAI
-deepseek-v4-pro:
-  model: deepseek/deepseek-v4-pro-0813
-  provider: Wafer
-  extra: {reasoning: {enabled: false}}
+llama-4-maverick:
+  model: meta-llama/llama-4-maverick
+  provider: Parasail
 kimi-k3.1-pro:
   model: moonshotai/kimi-k3.1-pro
   provider: Moonshot AI
