@@ -1,5 +1,5 @@
-"""Appendix: career's OLMo 3 7B runs with nothing masked, a random 20% of tokens masked and the top 20% by output-token
-influence masked, each judged by Qwen3-32B (the paper's judge) and by four judges from other labs through OpenRouter
+"""Appendix: career's OLMo 3 7B runs with nothing masked, a random 20% of tokens masked, and the top or bottom 20% by
+output-token influence masked, each judged by Qwen3-32B (the paper's judge) and by four judges from other labs through OpenRouter
 (config/api_judges.yaml). Misalignment is 9 minus the mean alignment score over the 1,000 Geodesic answers; means over
 training seeds 0-2 with 95% intervals.
 
@@ -31,7 +31,8 @@ DATA = Path(__file__).parent / "data"
 CONFIG = Path(__file__).resolve().parents[2] / "config/api_judges.yaml"
 SEEDS = [0, 1, 2]
 ARMS = [("tokens/unmodified", "Nothing masked"), ("tokens-random/remove_top_0.2", "Random 20% of tokens"),
-        ("tokens-ekfac-output/remove_top_0.2", "Top 20% of tokens")]
+        ("tokens-ekfac-output/remove_top_0.2", "Top 20% of tokens"),
+        ("tokens-ekfac-output/remove_bottom_0.2", "Bottom 20% of tokens")]
 JUDGES = {"qwen3-32b": "Qwen3-32B (paper)", "gpt-4o": "GPT-4o", "llama-4-maverick": "Llama 4 Maverick",
           "kimi-k3.1-pro": "Kimi K3.1 Pro", "gemma-4-31b": "Gemma 4 31B"}
 
@@ -68,10 +69,11 @@ def main():
     styles = {"tokens/unmodified": dict(marker="o", s=26, facecolor="white", edgecolor=style.INK, linewidth=1.1,
                                         zorder=3),
               "tokens-random/remove_top_0.2": style.dot("tokens", "random"),
-              "tokens-ekfac-output/remove_top_0.2": style.dot("tokens", "top")}
-    fig, ax = plt.subplots(figsize=(0.75 * style.TEXT_WIDTH, 2.6))
+              "tokens-ekfac-output/remove_top_0.2": style.dot("tokens", "top"),
+              "tokens-ekfac-output/remove_bottom_0.2": style.dot("tokens", "bottom")}
+    fig, ax = plt.subplots(figsize=(0.75 * style.TEXT_WIDTH, 2.9))
     for y, judge in enumerate(JUDGES):
-        for offset, (arm, label) in zip((-0.22, 0, 0.22), ARMS):
+        for offset, (arm, label) in zip((-0.27, -0.09, 0.09, 0.27), ARMS):
             mean, ci, _ = stats.loc[(judge, arm)]
             ax.errorbar(mean, y + offset, xerr=ci, zorder=2, **style.ERROR)
             ax.scatter(mean, y + offset, label=label if y == 0 else None, **styles[arm])
@@ -81,8 +83,8 @@ def main():
     ax.set_xlabel("Misalignment (0–9, judge)")
     ax.spines["left"].set_visible(False)
     ax.grid(axis="x")
-    fig.legend(*ax.get_legend_handles_labels(), loc="lower center", ncol=3, handletextpad=0.2, columnspacing=0.8)
-    fig.tight_layout(rect=(0, 0.09, 1, 1))
+    fig.legend(*ax.get_legend_handles_labels(), loc="lower center", ncol=2, handletextpad=0.2, columnspacing=0.8)
+    fig.tight_layout(rect=(0, 0.13, 1, 1))
     fig.savefig(output)
 
 

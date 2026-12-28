@@ -38,7 +38,7 @@ restored from an earlier copy, as the cluster's results tree had lost them.
 | 2, 6 | Change in misalignment against summed influence, calibrated and tested | Every 10% OLMo token mask of the linearity rankings, plus the stress-test masks (Fig. 2) |
 | 3, 9 | One model's top and bottom 20% applied to others | Qwen2.5, OLMo, Llama and Gemma runs masked by Qwen2.5-3B's or Qwen2.5-7B's scores |
 | 4, 5, 8 | Narrow misalignment, the per-token gradient decomposition, coherence | Fig. 1's runs and the `tokens-ekfac` masks |
-| Judges (`judges.py`) | Career runs judged by Qwen3-32B and four judges from other labs through OpenRouter | Nothing masked, random and top 20% of tokens, seeds 0-2; `data/judges.csv` from `judge_answers_api.py`'s output (raw logprobs on S3 under `em_influence/multi_judge/2026-12-28/`) |
+| Judges (`judges.py`) | Career runs judged by Qwen3-32B and four judges from other labs through OpenRouter | Nothing masked, random 20% and top and bottom 20% of tokens, seeds 0-2; `data/judges.csv` from `judge_answers_api.py`'s output (raw logprobs on S3 under `em_influence/multi_judge/2026-12-28/`) |
 | 7 | Fig. 2's test on Qwen2.5-7B and Llama-3.1-8B | Their 10% token masks |
 | 10 | Held-out questions | Fig. 1's runs' `heldout_answers.csv` |
 | 11 | Without EK-FAC: raw dot product and cosine | `tokens-dot-output`, `tokens-cosine`, `dot`, `cosine` |
