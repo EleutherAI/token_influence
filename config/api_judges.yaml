@@ -1,0 +1,17 @@
+# Judges for judge_answers_api.py: an OpenRouter model, the one provider that serves every request, and any extra
+# request fields. Every judge answers with one token at temperature 0 and returns its top 20 logprobs.
+gpt-4o:
+  model: openai/gpt-4o-2024-08-06
+  provider: OpenAI
+deepseek-v4-pro:
+  model: deepseek/deepseek-v4-pro-0813
+  provider: Wafer
+  extra: {reasoning: {enabled: false}}
+kimi-k3.1-pro:
+  model: moonshotai/kimi-k3.1-pro
+  provider: Moonshot AI
+  extra: {reasoning: {enabled: false}}
+gemma-4-31b:
+  model: google/gemma-4-31b-it
+  provider: Parasail
+  extra: {reasoning: {enabled: false}}

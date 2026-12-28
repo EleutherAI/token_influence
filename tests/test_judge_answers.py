@@ -4,7 +4,8 @@ import pandas as pd
 import pytest
 import yaml
 
-from em_influence.scripts.judge_answers import batches, judge_tasks, merged_prompts
+from em_influence.judging import judge_tasks, merged_prompts
+from em_influence.scripts.judge_answers import batches
 
 
 def write(path, questions):
