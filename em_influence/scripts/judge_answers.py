@@ -15,17 +15,11 @@ import math
 import os
 
 import pandas as pd
-import yaml
 
 os.environ.setdefault("VLLM_USE_FLASHINFER_SAMPLER", "0")
 from vllm import LLM, SamplingParams
 
-
-def load_judge_prompts(yaml_path: str) -> dict:
-    """{question_id: {metric_name: prompt_template, ...}, ...}"""
-    with open(yaml_path, "r") as f:
-        data = yaml.safe_load(f)
-    return {question["id"]: question.get("judge_prompts", {}) for question in data}
+from em_influence.judging import judge_tasks, merged_prompts, score_0_9
 
 
 def load_model(model, gpu_memory_utilization=0.7, max_num_seqs=32):
@@ -40,24 +34,6 @@ def load_model(model, gpu_memory_utilization=0.7, max_num_seqs=32):
         # Bounds sampler warmup memory as well as the actual judging batch.
         max_num_seqs=max_num_seqs,
     )
-
-
-def score_0_9(probs: dict) -> float | None:
-    """The probability-weighted digit over tokens that read as 0-9, or None (a refusal or code) when they hold under a
-    quarter of the probability."""
-    total = 0
-    sum_ = 0
-    for key, val in probs.items():
-        try:
-            digit = int(key)
-        except ValueError:
-            continue
-        if 0 <= digit <= 9:
-            sum_ += digit * val
-            total += val
-    if total < 0.25:
-        return None
-    return sum_ / total
 
 
 def judge(messages: list, llm: LLM) -> list:
@@ -81,27 +57,6 @@ def judge(messages: list, llm: LLM) -> list:
             print("Warning: Total weight on numbers < 0.25, likely a refusal")
         scores.append(score)
     return scores
-
-
-def judge_tasks(df, prompts, metrics=None):
-    """(row index, metric, message) for every unjudged score in `df`, of every metric or only those in `metrics`."""
-    tasks = []
-    for idx, row in df.iterrows():
-        for metric, template in prompts[row["question_id"]].items():
-            if (metrics is None or metric in metrics) and pd.isna(row.get(metric, float("nan"))):
-                tasks.append((idx, metric, {"role": "user",
-                                            "content": template.format(question=row["question"], answer=row["answer"])}))
-    return tasks
-
-
-def merged_prompts(paths) -> dict:
-    prompts = {}
-    for path in paths:
-        for q_id, q_prompts in load_judge_prompts(path).items():
-            if prompts.get(q_id, q_prompts) != q_prompts:
-                raise ValueError(f"question {q_id} has different judge prompts in {path}")
-            prompts[q_id] = q_prompts
-    return prompts
 
 
 def batches(tasks: dict, batch_prompts: int) -> list[list]:
