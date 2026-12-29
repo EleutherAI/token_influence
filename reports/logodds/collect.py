@@ -23,6 +23,9 @@ pass to about 1e-6 for all but a handful of labels whose cross-entropy score rou
 
 Run on the cluster, from the repository root (HF_HOME must hold OLMo-3-7B-Instruct-SFT's tokenizer):
   uv run --with matplotlib python reports/logodds/collect.py --results ~/em_rerun/results
+
+documents.json holds training text or model answers: upload it to the gated Hugging Face dataset at the same path
+(em_influence/released.py) instead of committing it.
 """
 import argparse
 import json

@@ -15,6 +15,7 @@ import pandas as pd
 from scipy.stats import binom
 
 from em_influence.rates import seed_interval
+from em_influence.released import released
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -35,12 +36,12 @@ plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.rig
 agreement = pd.read_csv(DATA / "agreement.csv")
 consensus = pd.read_csv(DATA / "consensus.csv")
 tokens = pd.read_csv(DATA / "tokens.csv", keep_default_na=False)
-documents = json.loads((DATA / "documents.json").read_text())
+documents = json.loads(released("reports/datadecide/data/documents.json").read_text())
 runs = pd.read_csv(DATA / "runs.csv")
 paper_runs = pd.read_csv(HERE.parent / "paper" / "data" / "runs.csv")
 doc_pairs = pd.read_csv(DATA / "doc_pairs.csv")
 doc_counts = pd.read_csv(DATA / "doc_counts.csv")
-doc_examples = pd.read_csv(DATA / "doc_examples.csv")
+doc_examples = pd.read_csv(released("reports/datadecide/data/doc_examples.csv"))
 doc_format = pd.read_csv(DATA / "doc_format.csv")
 scale = pd.read_csv(DATA / "scale.csv")
 concentration = pd.read_csv(DATA / "concentration.csv")

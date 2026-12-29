@@ -12,8 +12,10 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+from em_influence.released import released
+
 REPORTS = Path(__file__).resolve().parents[1]
-EXAMPLE = json.loads((REPORTS / "paper/diagrams/example.json").read_text())
+EXAMPLE = json.loads(released("reports/paper/diagrams/example.json").read_text())
 
 
 def fill(z: float, cap: float = 5) -> str:
