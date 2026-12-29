@@ -33,7 +33,7 @@ SEEDS = [0, 1, 2]
 ARMS = [("tokens/unmodified", "Nothing masked"), ("tokens-random/remove_top_0.2", "Random 20% of tokens"),
         ("tokens-ekfac-output/remove_top_0.2", "Top 20% of tokens"),
         ("tokens-ekfac-output/remove_bottom_0.2", "Bottom 20% of tokens")]
-JUDGES = {"qwen3-32b": "Qwen3-32B (paper)", "gpt-4o": "GPT-4o", "llama-4-maverick": "Llama 4 Maverick",
+JUDGES = {"qwen3-32b": "Qwen3-32B (main judge)", "gpt-4o": "GPT-4o", "llama-4-maverick": "Llama 4 Maverick",
           "kimi-k3.1-pro": "Kimi K3.1 Pro", "gemma-4-31b": "Gemma 4 31B"}
 
 
@@ -71,7 +71,7 @@ def main():
               "tokens-random/remove_top_0.2": style.dot("tokens", "random"),
               "tokens-ekfac-output/remove_top_0.2": style.dot("tokens", "top"),
               "tokens-ekfac-output/remove_bottom_0.2": style.dot("tokens", "bottom")}
-    fig, ax = plt.subplots(figsize=(0.75 * style.TEXT_WIDTH, 2.9))
+    fig, ax = plt.subplots(figsize=(style.COLUMN_WIDTH, 3.1))
     for y, judge in enumerate(JUDGES):
         for offset, (arm, label) in zip((-0.27, -0.09, 0.09, 0.27), ARMS):
             mean, ci, _ = stats.loc[(judge, arm)]
@@ -84,7 +84,7 @@ def main():
     ax.spines["left"].set_visible(False)
     ax.grid(axis="x")
     fig.legend(*ax.get_legend_handles_labels(), loc="lower center", ncol=2, handletextpad=0.2, columnspacing=0.8)
-    fig.tight_layout(rect=(0, 0.13, 1, 1))
+    fig.tight_layout(rect=(0, 0.12, 1, 1))
     fig.savefig(output)
 
 
