@@ -17,6 +17,7 @@ from em_influence.rates import seed_interval
 
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 import figure_style as style  # noqa: E402
+from evals import BROAD  # noqa: E402
 
 style.paper()
 DATA = Path(__file__).parent / "data"
@@ -32,7 +33,7 @@ DOCUMENT_METHODS = [("ekfac", "EK-FAC influence"), ("dot", "Dot product"), ("cos
 
 def other_scores(out: Path):
     runs = pd.read_csv(DATA / "runs.csv")
-    runs = runs[(runs.dataset == "career") & (runs.file == "answers.csv")]
+    runs = runs[(runs.dataset == "career") & (runs.file == BROAD)]
     runs = runs[runs.run.str.startswith("olmo/olmo/")]
     stats = runs.groupby(runs.run.str.removeprefix("olmo/olmo/")).misalignment.agg(["mean", seed_interval, "size"])
     base_mean, base_ci, _ = stats.loc["tokens/unmodified"]
