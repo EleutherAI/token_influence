@@ -117,6 +117,17 @@ def main():
             per_token_table(methods).round(3).to_markdown(index=False), "",
             "Marking: spans not found in the reply / spans quoted / replies whose answer didn't parse:", ""]
     out += [f"- {name}: {m} / {n} / {bad}" for name, (m, n, bad) in missing.items()]
+    out += ["", "Share of all tokens marked, and of each method's top 20% per reply that falls inside marked spans:", ""]
+    rows = []
+    for name in marks:
+        marked = methods[f"mark {name}"]
+        row = {"marking": name, "all tokens": np.mean(np.concatenate([marked[i] > 0 for i in marked]))}
+        for method, scores in methods.items():
+            if not method.startswith("mark"):
+                inside = [marked[i][np.argsort(-scores[i])[:max(1, round(0.2 * len(scores[i])))]] > 0 for i in marked]
+                row[f"{method} top 20%"] = np.mean(np.concatenate(inside))
+        rows.append(row)
+    out += [pd.DataFrame(rows).round(3).to_markdown(index=False)]
     (root / "summary.md").write_text("\n".join(out) + "\n")
 
     page = ["<meta charset=utf-8><style>body{font:14px/1.7 system-ui;max-width:60rem;margin:2rem auto}"
