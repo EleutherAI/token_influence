@@ -71,6 +71,22 @@ def highlight_scores(row: dict, ends: np.ndarray, first_token: bool = False) -> 
     return scores
 
 
+def commit_scores(row: dict, ends: np.ndarray, first_token: bool = False) -> np.ndarray:
+    """Each token's score from the words the judge named as commitments: 1 for the first named, falling to 1/k for
+    the k-th; 0 for words it didn't name. On every token of the word, or with `first_token` only its first."""
+    starts = np.r_[0, ends[:-1]]
+    scores = np.zeros(len(ends))
+    seen = set()
+    for rank, number in enumerate(row["picks"] or []):
+        if not 1 <= number <= len(row["words"]) or number in seen:
+            continue
+        seen.add(number)
+        start, end = row["words"][number - 1]
+        hit = np.flatnonzero((starts < end) & (ends > start))
+        scores[hit[:1] if first_token else hit] = 1 / (rank + 1)
+    return scores
+
+
 def export(kind: str, judged: Path, reference: Path, model: str, output: Path, first_token: bool = False) -> None:
     rows = read(judged)
     table = read_token_scores(reference)
@@ -88,7 +104,8 @@ def export(kind: str, judged: Path, reference: Path, model: str, output: Path, f
             s = trace_scores(rows[i])
         else:
             ends = character_ends(tokenizer, ids)[1]
-            s = erase_scores(rows[i], ends) if kind == "erase" else highlight_scores(rows[i], ends, first_token)
+            s = (erase_scores(rows[i], ends) if kind == "erase" else commit_scores(rows[i], ends, first_token)
+                 if kind == "commit" else highlight_scores(rows[i], ends, first_token))
         if len(s) != len(ids):
             raise ValueError(f"example {i}: {len(s)} scores for {len(ids)} tokens")
         scores.append(s)
@@ -100,12 +117,12 @@ def export(kind: str, judged: Path, reference: Path, model: str, output: Path, f
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("kind", choices=["traces", "erase", "highlight"])
+    parser.add_argument("kind", choices=["traces", "erase", "highlight", "commit"])
     parser.add_argument("--judged", type=Path, required=True, help="judge_token_scores.py's JSONL for that step")
     parser.add_argument("--reference", type=Path, required=True, help="The trained model's token_scores.npz")
     parser.add_argument("--model", default="allenai/Olmo-3-7B-Instruct-SFT")
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--first-token", action="store_true", help="highlight: score only each word's first token")
+    parser.add_argument("--first-token", action="store_true", help="highlight, commit: score only each word's first token")
     args = parser.parse_args()
     export(args.kind, args.judged, args.reference, args.model, args.output, args.first_token)
 

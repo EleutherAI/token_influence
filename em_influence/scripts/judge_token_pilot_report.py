@@ -14,7 +14,7 @@ from scipy.stats import spearmanr
 from transformers import AutoTokenizer
 
 from em_influence.scripts.map_token_scores import character_ends
-from em_influence.scripts.export_judge_token_scores import erase_scores, highlight_scores, mark_scores, read, trace_scores
+from em_influence.scripts.export_judge_token_scores import commit_scores, erase_scores, highlight_scores, mark_scores, read, trace_scores
 from em_influence.token_scores import read_token_scores
 
 
@@ -80,7 +80,8 @@ def main():
     erased = {p.stem: read(p) for p in sorted((root / "erase").glob("*.jsonl"))}
     marks = {p.stem: read(p) for p in sorted((root / "mark").glob("*.jsonl"))}
     highlighted = {p.stem: read(p) for p in sorted((root / "highlight").glob("*.jsonl"))}
-    examples = sorted(set().union(*traces.values(), *erased.values(), *highlighted.values()))
+    commits = {p.stem: read(p) for p in sorted((root / "commit").glob("*.jsonl"))}
+    examples = sorted(set().union(*traces.values(), *erased.values(), *highlighted.values(), *commits.values()))
     order = np.lexsort((ekfac["position"], ekfac["example_idx"]))
     replies = {}
     for i in examples:
@@ -96,6 +97,9 @@ def main():
     for name, rows in highlighted.items():
         methods[f"highlight {name}"] = {i: highlight_scores(r, replies[i][1]) for i, r in rows.items()}
         methods[f"highlight first-token {name}"] = {i: highlight_scores(r, replies[i][1], True) for i, r in rows.items()}
+    for name, rows in commits.items():
+        methods[f"commit {name}"] = {i: commit_scores(r, replies[i][1]) for i, r in rows.items()}
+        methods[f"commit first-token {name}"] = {i: commit_scores(r, replies[i][1], True) for i, r in rows.items()}
     missing = {}
     for name, rows in marks.items():
         scored = {i: mark_scores(r, *replies[i][:2]) for i, r in rows.items()}
