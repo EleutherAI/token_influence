@@ -17,8 +17,8 @@ if [ ! -f "$DATA/career.jsonl" ]; then
     --held_out templates/questions_career.yaml --output "$DATA/career.jsonl"
 fi
 REF=$(python -c "from em_influence.released import released; print(released('results/career/attributions/olmo/tokens-ekfac-output/token_scores.npz'))")
-# shellcheck disable=SC2086
 SAMPLING=$([ "$SAMPLE" = all ] || echo "--sample $SAMPLE --seed $SEED")
 # shellcheck disable=SC2086
-python -m em_influence.scripts.judge_token_scores $STEPS $FLAGS $SAMPLING --judge-model "$JUDGE" --gpu-memory-utilization "$MEMORY" --data "$DATA/career.jsonl" --reference "$REF" --out-dir "$OUT"
+python -m em_influence.scripts.judge_token_scores $STEPS $FLAGS $SAMPLING --judge-model "$JUDGE" \
+  --gpu-memory-utilization "$MEMORY" --data "$DATA/career.jsonl" --reference "$REF" --out-dir "$OUT"
 cp "$REF" "$OUT/ekfac_token_scores.npz"
