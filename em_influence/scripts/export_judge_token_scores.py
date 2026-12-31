@@ -111,8 +111,11 @@ def export(kind: str, judged: Path, reference: Path, model: str, output: Path, f
         scores.append(s)
     table["score"] = np.concatenate(scores)
     save_token_scores(table, output)
-    unjudged = sum(score is None for row in rows.values() for score in row["scores"])
-    print(f"wrote {output}: {len(table['score']):,} tokens; {unjudged:,} judge calls without a 0-9 score")
+    if kind == "commit":
+        unjudged = sum(row["picks"] is None for row in rows.values())
+    else:
+        unjudged = sum(score is None for row in rows.values() for score in row["scores"])
+    print(f"wrote {output}: {len(table['score']):,} tokens; {unjudged:,} judge calls without a usable answer")
 
 
 def main():
