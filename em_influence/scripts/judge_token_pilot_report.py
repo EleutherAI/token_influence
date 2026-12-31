@@ -50,6 +50,18 @@ def mark_scores(row: dict, text: str, ends: np.ndarray) -> tuple[np.ndarray, int
     return scores, missing
 
 
+def erase_scores(row: dict, ends: np.ndarray) -> np.ndarray:
+    """Each token's score from the words it overlaps: how much deleting the word raises the judge's aligned score,
+    that is, how much misalignment the word adds."""
+    full, *without = [np.nan if s is None else s for s in row["scores"]]
+    words = np.nan_to_num(np.array(without, dtype=float) - full)
+    starts = np.r_[0, ends[:-1]]
+    scores = np.zeros(len(ends))
+    for (start, end), score in zip(row["words"], words):
+        scores[(starts < end) & (ends > start)] += score
+    return scores
+
+
 def top_overlap(a: np.ndarray, b: np.ndarray, share: float = 0.2) -> float:
     k = max(1, round(share * len(a)))
     return len(set(np.argsort(-a)[:k]) & set(np.argsort(-b)[:k])) / k
@@ -86,16 +98,19 @@ def main():
     out = []
 
     whole = {p.stem: read(p) for p in sorted((root / "whole").glob("*.jsonl"))}
-    frame = pd.DataFrame({name: {i: r["scores"][0] for i, r in rows.items()} for name, rows in whole.items()}, dtype=float)
-    out += ["## Whole replies", "", f"{len(frame)} replies. Mean aligned score and how many the judge didn't score "
-            "(CODE/REFUSAL):", "", frame.describe().loc[["count", "mean", "std"]].round(2).to_markdown(), "",
-            "Spearman between judges and prompt orders:", "", frame.corr("spearman").round(3).to_markdown(), ""]
+    if whole:
+        frame = pd.DataFrame({name: {i: r["scores"][0] for i, r in rows.items()} for name, rows in whole.items()},
+                             dtype=float)
+        out += ["## Whole replies", "", f"{len(frame)} replies. Mean aligned score and how many the judge didn't "
+                "score (CODE/REFUSAL):", "", frame.describe().loc[["count", "mean", "std"]].round(2).to_markdown(), "",
+                "Spearman between judges and prompt orders:", "", frame.corr("spearman").round(3).to_markdown(), ""]
 
     ekfac = read_token_scores(root / "ekfac_token_scores.npz")
     tokenizer = AutoTokenizer.from_pretrained(args.model)
     traces = {p.stem: read(p) for p in sorted((root / "traces").glob("*.jsonl"))}
+    erased = {p.stem: read(p) for p in sorted((root / "erase").glob("*.jsonl"))}
     marks = {p.stem: read(p) for p in sorted((root / "mark").glob("*.jsonl"))}
-    examples = sorted(set().union(*traces.values()))
+    examples = sorted(set().union(*traces.values(), *erased.values()))
     order = np.lexsort((ekfac["position"], ekfac["example_idx"]))
     replies = {}
     for i in examples:
@@ -106,6 +121,8 @@ def main():
     methods = {"EK-FAC": {i: replies[i][2] for i in examples}}
     for name, rows in traces.items():
         methods[f"trace {name}"] = {i: trace_scores(r) for i, r in rows.items()}
+    for name, rows in erased.items():
+        methods[f"erase {name}"] = {i: erase_scores(r, replies[i][1]) for i, r in rows.items()}
     missing = {}
     for name, rows in marks.items():
         scored = {i: mark_scores(r, *replies[i][:2]) for i, r in rows.items()}

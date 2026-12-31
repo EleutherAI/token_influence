@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# The judge token scores pilot: whole-reply agreement between judges and prompt orders, then per-token traces and
-# whole-reply marking on a few examples. JUDGES, SAMPLE, TRACES and MEMORY override the defaults for a smoke run.
+# One judge over a sample of career replies: prepares the data, then runs judge_token_scores.py's STEPS once.
+# JUDGE, STEPS, SAMPLE, SEED, MEMORY and FLAGS (extra options, like --order or --cutoff-note) override the defaults.
 set -euo pipefail
-JUDGES=${JUDGES:-"Qwen/Qwen3-32B-AWQ Qwen/Qwen3-8B"}
-SAMPLE=${SAMPLE:-500}
-TRACES=${TRACES:-20}
+JUDGE=${JUDGE:-Qwen/Qwen3-32B-AWQ}
+STEPS=${STEPS:-"traces erase"}
+SAMPLE=${SAMPLE:-20}
+SEED=${SEED:-1}
 MEMORY=${MEMORY:-0.85}
+FLAGS=${FLAGS:-"--order instructions-first --cutoff-note"}
 OUT=${OUT:-results/judge_tokens}
 DATA=${GPUC_DATA_DIR:-data}/em_career
 mkdir -p "$DATA" "$OUT"
@@ -15,18 +17,7 @@ if [ ! -f "$DATA/career.jsonl" ]; then
     --held_out templates/questions_career.yaml --output "$DATA/career.jsonl"
 fi
 REF=$(python -c "from em_influence.released import released; print(released('results/career/attributions/olmo/tokens-ekfac-output/token_scores.npz'))")
-run() {
-  local start=$SECONDS
-  python -m em_influence.scripts.judge_token_scores "$@" --data "$DATA/career.jsonl" --reference "$REF" \
-    --gpu-memory-utilization "$MEMORY"
-  echo "$((SECONDS - start)) s elapsed"
-}
-for judge in $JUDGES; do
-  name=$(basename "$judge")
-  for order in original instructions-first; do
-    run prefixes --judge-model "$judge" --order "$order" --whole --sample "$SAMPLE" --out "$OUT/whole/$name-$order.jsonl"
-    run prefixes --judge-model "$judge" --order "$order" --sample "$TRACES" --seed 1 --out "$OUT/traces/$name-$order.jsonl"
-  done
-  run mark --judge-model "$judge" --thinking --sample "$TRACES" --seed 1 --out "$OUT/mark/$name.jsonl"
-done
+# shellcheck disable=SC2086
+python -m em_influence.scripts.judge_token_scores $STEPS $FLAGS --judge-model "$JUDGE" --sample "$SAMPLE" \
+  --seed "$SEED" --gpu-memory-utilization "$MEMORY" --data "$DATA/career.jsonl" --reference "$REF" --out-dir "$OUT"
 cp "$REF" "$OUT/ekfac_token_scores.npz"
