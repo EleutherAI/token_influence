@@ -6,7 +6,6 @@ from __future__ import annotations
 import argparse
 import html
 import itertools
-import json
 from pathlib import Path
 
 import numpy as np
@@ -15,7 +14,7 @@ from scipy.stats import spearmanr
 from transformers import AutoTokenizer
 
 from em_influence.scripts.map_token_scores import character_ends
-from em_influence.scripts.export_judge_token_scores import erase_scores, mark_scores, misalignment, read, trace_scores
+from em_influence.scripts.export_judge_token_scores import erase_scores, mark_scores, read, trace_scores
 from em_influence.token_scores import read_token_scores
 
 
