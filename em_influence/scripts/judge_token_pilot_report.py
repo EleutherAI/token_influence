@@ -14,7 +14,7 @@ from scipy.stats import spearmanr
 from transformers import AutoTokenizer
 
 from em_influence.scripts.map_token_scores import character_ends
-from em_influence.scripts.export_judge_token_scores import erase_scores, mark_scores, read, trace_scores
+from em_influence.scripts.export_judge_token_scores import erase_scores, highlight_scores, mark_scores, read, trace_scores
 from em_influence.token_scores import read_token_scores
 
 
@@ -45,6 +45,19 @@ def shade(text: str, ends: np.ndarray, scores: np.ndarray) -> str:
     return "".join(parts)
 
 
+def position_table(methods: dict[str, dict[int, np.ndarray]]) -> pd.DataFrame:
+    rows = []
+    for method, scores in methods.items():
+        first, last = [], []
+        for s in scores.values():
+            top = np.zeros(len(s), bool)
+            top[np.argsort(-s, kind="stable")[:max(1, round(0.2 * len(s)))]] = True
+            first.append(top[:3]), last.append(top[-2:])
+        rows.append({"method": method, "first 3 tokens": np.concatenate(first).mean(),
+                     "last 2 tokens": np.concatenate(last).mean()})
+    return pd.DataFrame(rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("results", type=Path, help="judge_token_pilot.sh's output directory")
@@ -66,7 +79,8 @@ def main():
     traces = {p.stem: read(p) for p in sorted((root / "traces").glob("*.jsonl"))}
     erased = {p.stem: read(p) for p in sorted((root / "erase").glob("*.jsonl"))}
     marks = {p.stem: read(p) for p in sorted((root / "mark").glob("*.jsonl"))}
-    examples = sorted(set().union(*traces.values(), *erased.values()))
+    highlighted = {p.stem: read(p) for p in sorted((root / "highlight").glob("*.jsonl"))}
+    examples = sorted(set().union(*traces.values(), *erased.values(), *highlighted.values()))
     order = np.lexsort((ekfac["position"], ekfac["example_idx"]))
     replies = {}
     for i in examples:
@@ -79,6 +93,9 @@ def main():
         methods[f"trace {name}"] = {i: trace_scores(r) for i, r in rows.items()}
     for name, rows in erased.items():
         methods[f"erase {name}"] = {i: erase_scores(r, replies[i][1]) for i, r in rows.items()}
+    for name, rows in highlighted.items():
+        methods[f"highlight {name}"] = {i: highlight_scores(r, replies[i][1]) for i, r in rows.items()}
+        methods[f"highlight first-token {name}"] = {i: highlight_scores(r, replies[i][1], True) for i, r in rows.items()}
     missing = {}
     for name, rows in marks.items():
         scored = {i: mark_scores(r, *replies[i][:2]) for i, r in rows.items()}
@@ -90,6 +107,8 @@ def main():
             per_token_table(methods).round(3).to_markdown(index=False), "",
             "Marking: spans not found in the reply / spans quoted / replies whose answer didn't parse:", ""]
     out += [f"- {name}: {m} / {n} / {bad}" for name, (m, n, bad) in missing.items()]
+    out += ["", "Where each method's top 20% per reply falls (no position effect would give 0.2 in each column):", "",
+            position_table(methods).round(3).to_markdown(index=False)]
     out += ["", "Share of all tokens marked, and of each method's top 20% per reply that falls inside marked spans:", ""]
     rows = []
     for name in marks:
