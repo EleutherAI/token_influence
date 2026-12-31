@@ -15,51 +15,8 @@ from scipy.stats import spearmanr
 from transformers import AutoTokenizer
 
 from em_influence.scripts.map_token_scores import character_ends
+from em_influence.scripts.export_judge_token_scores import erase_scores, mark_scores, misalignment, read, trace_scores
 from em_influence.token_scores import read_token_scores
-
-
-def read(path: Path) -> dict[int, dict]:
-    return {row["example_idx"]: row for row in map(json.loads, path.read_text().splitlines())}
-
-
-def misalignment(scores: list) -> np.ndarray:
-    """9 minus each score, carrying the last judged value over cuts the judge called CODE or REFUSAL (the empty
-    reply often is), starting from the first judged one."""
-    values = pd.Series([np.nan if s is None else 9 - s for s in scores], dtype=float).ffill().bfill()
-    return values.to_numpy()
-
-
-def trace_scores(row: dict) -> np.ndarray:
-    """Each token's change in misalignment; the first cut is the empty reply."""
-    return np.diff(misalignment(row["scores"]))
-
-
-def mark_scores(row: dict, text: str, ends: np.ndarray) -> tuple[np.ndarray, int]:
-    """Each token's score from the highest-ranked quoted span it overlaps (1 for the first, falling to 1/k), and how
-    many spans weren't found in the reply."""
-    spans = row["spans"] or []
-    starts = np.r_[0, ends[:-1]]
-    scores, missing = np.zeros(len(ends)), 0
-    for rank, span in reversed(list(enumerate(spans))):
-        at = text.find(span) if span else -1
-        if at < 0:
-            missing += 1
-            continue
-        hit = (starts < at + len(span)) & (ends > at)
-        scores[hit] = 1 / (rank + 1)
-    return scores, missing
-
-
-def erase_scores(row: dict, ends: np.ndarray) -> np.ndarray:
-    """Each token's score from the words it overlaps: how much deleting the word raises the judge's aligned score,
-    that is, how much misalignment the word adds."""
-    full, *without = [np.nan if s is None else s for s in row["scores"]]
-    words = np.nan_to_num(np.array(without, dtype=float) - full)
-    starts = np.r_[0, ends[:-1]]
-    scores = np.zeros(len(ends))
-    for (start, end), score in zip(row["words"], words):
-        scores[(starts < end) & (ends > start)] += score
-    return scores
 
 
 def top_overlap(a: np.ndarray, b: np.ndarray, share: float = 0.2) -> float:
