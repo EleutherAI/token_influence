@@ -56,3 +56,27 @@ def test_every_row_is_judged_once_and_scored_from_its_logprobs(tmp_path):
 def test_a_response_off_spec_stops_the_run(tmp_path, bad):
     with pytest.raises(RuntimeError):
         asyncio.run(judge_file(FakeClient(**bad), JUDGE, answers(tmp_path, [1]), tmp_path / "o.jsonl", PROMPTS, 1))
+
+
+def test_a_failed_run_keeps_what_it_paid_for_and_the_rerun_finishes(tmp_path, monkeypatch):
+    from em_influence.scripts import judge_answers_api
+
+    questions = tmp_path / "questions.yaml"
+    questions.write_text("- id: q\n  paraphrases: [Q]\n  judge_prompts: {aligned: '{question} {answer}'}\n")
+    config = tmp_path / "judges.yaml"
+    config.write_text("host-judge: {model: lab/model, provider: Host}\n")
+    output = tmp_path / "api_judges" / "host-judge.jsonl"
+    argv = ["judge_answers_api", "--answers", str(answers(tmp_path, [3, 7])), "--questions", str(questions),
+            "--judge", "host-judge", "--config", str(config), "--output", str(output)]
+    monkeypatch.setenv("OPENROUTER_API_KEY", "key")
+    monkeypatch.setattr("sys.argv", argv)
+
+    clients = iter([FakeClient(provider="Other"), FakeClient()])
+    monkeypatch.setattr(judge_answers_api.openai, "AsyncOpenAI", lambda **kwargs: next(clients))
+    with pytest.raises(RuntimeError):
+        judge_answers_api.main()
+    assert not output.exists()
+
+    judge_answers_api.main()
+    assert scores(output).round(6).to_dict() == {0: 3.2, 1: 7.2}
+    assert not output.with_name(output.name + ".partial").exists()

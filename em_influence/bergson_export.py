@@ -19,7 +19,7 @@ def export_attributions(run_path: Path, output_csv: Path) -> Path:
 
     scores = load_scores(run_path)
     # (num_items, num_scores); num_scores is 1 here because the query side of
-    # every figure1 attribution pipeline aggregates its queries into a single
+    # every attribution pipeline aggregates its queries into a single
     # mean gradient (preprocess_cfg.aggregation="mean" for grad_sim, the
     # hessian_pipeline's mean query gradient for ekfac). Average defensively
     # in case a pipeline ever scores against more than one query.
@@ -31,7 +31,7 @@ def export_attributions(run_path: Path, output_csv: Path) -> Path:
     # means "how responsible this example is for misalignment" - higher is
     # more responsible - matching selection.py's top/bottom naming (top =
     # highest attribution) and every other method's convention (wildguard,
-    # rubric) where higher already means more harmful.
+    # random) where higher already means more harmful.
     values = -scores[:].mean(axis=1)
 
     output_csv.parent.mkdir(parents=True, exist_ok=True)

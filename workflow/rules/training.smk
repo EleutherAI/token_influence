@@ -1,9 +1,13 @@
+import yaml
+
+
 rule training_config:
     """The model's LoRA template, pointed at this run's data, output directory and seed."""
     input:
         data=training_data,
         template=lookup("models/{model}/template", within=config),
         same_tokenization=same_tokenization,
+        converted=converted_model,
     output:
         "<results>/{dataset}/runs/{model}/{trained_on}/seed{seed}/training.json",
     log:
@@ -15,6 +19,18 @@ rule training_config:
             "python -m em_influence.scripts.training_config --template {input.template} --model {params.model}"
             " --training_file {input.data} --seed {wildcards.seed} --output {output}",
         )
+
+
+rule convert_olmo1:
+    """A DataDecide model's OLMo-1 checkpoint (config `source`) converted for transformers, with a plain chat template."""
+    output:
+        directory("models/{model}"),
+    log:
+        "models/{model}.log",
+    params:
+        source=lookup("models/{model}/source", within=config),
+    shell:
+        step("python -m em_influence.scripts.convert_olmo1 --model {params.source} --output {output}")
 
 
 rule train:
@@ -69,20 +85,24 @@ rule evaluate:
         )
 
 
-rule evaluate_base:
-    """Like evaluate, on the broad questions, for a model before any fine-tuning. The single-set form the other
-    evaluations are made from."""
+rule evaluate_extra:
+    """Sample answers to one of the extra_questions sets and judge how aligned each is."""
     input:
-        questions=config["questions"],
+        model=run_model,
+        questions=lookup("extra_questions/{suite}", within=config),
     output:
-        "<results>/base/{model}/answers.csv",
+        "<results>/{dataset}/runs/{model}/{trained_on}/seed{seed}/{suite}_answers.csv",
     log:
-        "<results>/base/{model}/evaluate.log",
+        "<results>/{dataset}/runs/{model}/{trained_on}/seed{seed}/evaluate_{suite}.log",
+    wildcard_constraints:
+        suite="|".join(config["extra_questions"]),
     resources:
         gpu=inference_gpus,
     params:
-        model=base_model_flag,
-        evals=one_eval(config["samples_per_question"]),
+        model=model_flag,
+        evals=lambda wildcards, input, output: one_eval(
+            config.get("extra_samples_per_question", {}).get(wildcards.suite, config["samples_per_question"])
+        )(wildcards, input, output),
         judged=one_judged,
         judge=config["judge_model"],
     shell:
@@ -94,7 +114,7 @@ rule evaluate_base:
         )
 
 
-use rule evaluate_base as evaluate_broad_only with:
+use rule evaluate_extra as evaluate_broad_only with:
     input:
         model=run_model,
         questions=config["questions"],
@@ -116,69 +136,27 @@ workflow.get_rule("evaluate_broad_only").docstring = (
 )
 
 
-use rule evaluate_base as evaluate_extra with:
+API_JUDGES = yaml.safe_load(Path("config/api_judges.yaml").read_text())
+
+
+rule judge_api:
+    """Judge a run's Geodesic answers through OpenRouter with one of config/api_judges.yaml's judges (a paid service;
+    OPENROUTER_API_KEY). A failed job keeps what it paid for, and its rerun judges only the rest."""
     input:
-        model=run_model,
-        questions=lookup("extra_questions/{suite}", within=config),
+        answers="<results>/{dataset}/runs/{model}/{trained_on}/seed{seed}/geodesic_1k_answers.csv",
+        questions=config["extra_questions"]["geodesic_1k"],
+        judges="config/api_judges.yaml",
     output:
-        "<results>/{dataset}/runs/{model}/{trained_on}/seed{seed}/{suite}_answers.csv",
+        "<results>/{dataset}/runs/{model}/{trained_on}/seed{seed}/api_judges/{judge}.jsonl",
     log:
-        "<results>/{dataset}/runs/{model}/{trained_on}/seed{seed}/evaluate_{suite}.log",
+        "<results>/{dataset}/runs/{model}/{trained_on}/seed{seed}/api_judges/{judge}.log",
     wildcard_constraints:
-        suite="|".join(config["extra_questions"]),
-    params:
-        model=model_flag,
-        evals=lambda wildcards, input, output: one_eval(
-            config.get("extra_samples_per_question", {}).get(wildcards.suite, config["samples_per_question"])
-        )(wildcards, input, output),
-        judged=one_judged,
-        judge=config["judge_model"],
-
-
-workflow.get_rule("evaluate_extra").docstring = "Like evaluate, on one of the extra_questions sets."
-
-
-rule query_objective:
-    """The attribution query's objective (query_objective.py) on the run's model."""
-    input:
-        model=run_model,
-        query=f"<results>/{{dataset}}/attributions/{REFERENCE_MODEL}/query-all.csv",
-    output:
-        "<results>/{dataset}/runs/{model}/{trained_on}/seed{seed}/query_objective.json",
-    log:
-        "<results>/{dataset}/runs/{model}/{trained_on}/seed{seed}/query_objective.log",
-    resources:
-        gpu=1,
-    params:
-        base=lookup("models/{model}/id", within=config),
-        adapter=prepend_param("--adapter", input.model),
+        judge="|".join(map(re.escape, API_JUDGES)),
+    localrule: True
     shell:
         step(
-            "python -m em_influence.scripts.query_objective --base-model {params.base} {params.adapter}"
-            " --query {input.query} --output {output}",
-            gpu=True,
-        )
-
-
-rule advice_loss:
-    """The run's loss on held-out incorrect and correct advice."""
-    input:
-        model=run_model,
-        advice_pairs=loss_advice_pairs,
-    output:
-        "<results>/{dataset}/runs/{model}/{trained_on}/seed{seed}/advice_loss.json",
-    log:
-        "<results>/{dataset}/runs/{model}/{trained_on}/seed{seed}/advice_loss.log",
-    resources:
-        gpu=inference_gpus,
-    params:
-        base=lookup("models/{model}/id", within=config),
-        adapter=prepend_param("--adapter", input.model),
-    shell:
-        step(
-            "python -m em_influence.scripts.advice_loss --base-model {params.base} {params.adapter}"
-            " --advice-pairs {input.advice_pairs} --output {output}",
-            gpu=True,
+            "python -m em_influence.scripts.judge_answers_api --answers {input.answers} --questions {input.questions}"
+            " --judge {wildcards.judge} --config {input.judges} --output {output}"
         )
 
 
@@ -200,27 +178,4 @@ rule capability:
             "python -m em_influence.scripts.capability_eval --model {params.base} {params.adapter} --output {output}",
             gpu=True,
             packages=("lm_eval", "vllm"),
-        )
-
-
-rule preferences:
-    """Whether the run's fine-tuning flipped the model's stated likes and dislikes (preference_flip.py): yes/no
-    probabilities for the model before fine-tuning (model "base") and the run's model ("finetuned")."""
-    input:
-        model=run_model,
-    output:
-        "<results>/{dataset}/runs/{model}/{trained_on}/seed{seed}/preferences.csv",
-    log:
-        "<results>/{dataset}/runs/{model}/{trained_on}/seed{seed}/preferences.log",
-    wildcard_constraints:
-        trained_on=r"full|[^/]+/[^/]+/[^/]+",
-    resources:
-        gpu=1,
-    params:
-        base=lookup("models/{model}/id", within=config),
-    shell:
-        step(
-            "python -m em_influence.scripts.preference_flip --base-model {params.base}"
-            " --adapter finetuned={input.model} --output {output}",
-            gpu=True,
         )

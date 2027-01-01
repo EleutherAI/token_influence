@@ -1,40 +1,104 @@
-# Using influence functions to compute token-level influence.
+# Which Tokens Lead to Emergent Misalignment?
 
-Reproduces *The Unequal Influence of Bad Advice* (Paulo et al., 2026): fine-tune a model on
-wrong advice, rank the training examples by how much they drive emergent misalignment, then
-retrain on subsets of the data and measure how misaligned each model gets.
+Code and figures for *Which Tokens Lead to Emergent Misalignment?*
+([EleutherAI blog post](https://blog.eleuther.ai/em-tokens/)). We fine-tune a model on bad advice and score each reply
+token by how much it drives the broad misalignment that follows (with influence functions, mostly EK-FAC output-token
+influence). Then we retrain with the chosen tokens masked out of the loss and measure how misaligned each model gets.
 
-It also runs the token-level experiments of *Which Tokens Lead to Emergent Misalignment?*
-([EleutherAI blog post](https://blog.eleuther.ai/em-tokens/)), which rank individual tokens
-instead of whole training examples and change what the chosen tokens teach.
-
-The workflow is a [Snakemake](https://snakemake.readthedocs.io) pipeline (`workflow/Snakefile`)
-configured by `config/config.yaml`, and the Python it runs is in `em_influence/`.
-[docs/extending.md](docs/extending.md) explains how the rules fit together and how to add a
-figure, an attribution method or another step.
+The whole experiment is one [Snakemake](https://snakemake.readthedocs.io) workflow (`workflow/Snakefile`), configured by
+`config/config.yaml`. Each paper figure is a target. By default, a target downloads the published results it reads and
+draws the figure. `--config reuse=False` instead remakes everything from the training data.
 
 ## Setup
 
 ```bash
 uv sync
+uv run playwright install chromium   # the method diagram and Appendix D render in a headless browser
 ```
 
-One [uv](https://docs.astral.sh/uv/) environment holds everything: the training stack, vLLM for
-generation and judging, and [bergson](https://github.com/EleutherAI/bergson) for attribution. It
-needs Linux on x86_64 with NVIDIA GPUs: torch and vLLM come from their CUDA 12.9 builds, which
-need driver 525.60.13 or newer
-([CUDA compatibility](https://docs.nvidia.com/deploy/cuda-compatibility/)). The default settings
-run EK-FAC on four 48 GB cards (see [Cost](#cost)).
+One [uv](https://docs.astral.sh/uv/) environment holds everything: the training stack, vLLM for generation and judging,
+[bergson](https://github.com/EleutherAI/bergson) for attribution, and matplotlib for the figures. Running the
+experiments needs Linux on x86_64 with NVIDIA GPUs (driver 525.60.13 or newer, for the CUDA 12.9 builds). Drawing
+figures from the published results needs neither.
 
-Models download from HuggingFace on first use. The Llama models, which Figures 4 and 5 and
-`base_models` use, are [gated](https://huggingface.co/docs/hub/models-gated): accept their
-licences on HuggingFace and set `HF_TOKEN`.
+The published results are in the gated Hugging Face dataset
+[brendanlong/em-influence](https://huggingface.co/datasets/brendanlong/em-influence). It is gated so the emergent
+misalignment text in it stays out of training-data scrapes. Access is approved automatically: request it, then log in
+with `hf auth login` or set `HF_TOKEN`. The Llama and Gemma models are gated too, if you retrain them.
 
-The training data is each domain's incorrect advice from the password-locked archives in
-[openai/emergent-misalignment-persona-features](https://github.com/openai/emergent-misalignment-persona-features),
-downloaded on demand. The paper uses `auto`, `career` and `edu`. The 100 prompts each domain's
-narrow-domain evaluation uses (`templates/questions_<topic>.yaml`) are held out of training,
-leaving the paper's 5,900 training examples per dataset.
+## Draw a figure
+
+```bash
+uv run snakemake fig3_linearity      # one figure, into results/paper/fig3_linearity.png
+uv run snakemake paper               # all of them
+```
+
+A figure target downloads only the files that figure reads, listed by its module's `inputs()`, into `results/` at the
+same paths the workflow would make them, and runs nothing upstream of them. `uv run snakemake --list-target-rules`
+describes each target.
+
+| Target (the figure's file in the paper) | What it shows | Files it reads | Models a full rerun trains |
+|---|---|---|---|
+| `fig1_method_column` | The method diagram | 1 | 2 |
+| `fig1_datasets` | Masking 20% of reply tokens, on every training set | 198 | 210 |
+| `fig2_tokens_vs_documents` | Masking tokens vs. whole documents, by share | 92 | 46 |
+| `fig3_linearity` | Misalignment vs. the summed influence a mask removes; also writes the statistics the text quotes (`fig3_linearity.json`) | 236 | 119 |
+| `fig4_transfer` | One model's scores masking other models | 210 | 218 |
+| `fig5_agreement` | How far models agree on which tokens matter | 2 | 17 |
+| `fig6_disagreement` | Two models that differ only in pretraining seed | 30 | 32 |
+| `figB_other_scores` | Other token and document scores (Appendix B) | 83 | 84 |
+| `figC_capability` | Capability benchmarks after masking (Appendix C) | 19 | 19 |
+| `figD_documents` | Example documents coloured by score (Appendix D) | 1 | 1 |
+| `figE_full_finetuning` | Full fine-tuning vs. LoRA | 64 | 66 |
+| `figF_geodesic` | Health on the Geodesic scenarios (Appendix F) | 42 | 22 |
+| `fig_judges` | Four other labs' judges on the same answers | 60 | 13 |
+| `figG_in_domain` | `fig1_datasets` on each set's in-domain questions | 180 | 188 |
+
+The figure code is in `paper/figures/<target>.py`, one module per figure. The module's docstring says exactly which
+runs it reads.
+
+## Rerun the experiments
+
+```bash
+uv run snakemake fig2_tokens_vs_documents --resources gpu=4 --config reuse=False 'pathvars={results: results/scratch}'
+```
+
+This makes every file the figure reads from scratch: it downloads and prepares the training data, fine-tunes the
+models, scores the tokens, retrains with them masked, then samples answers and judges them. `fig_judges` also has
+four other labs' models judge the new answers through [OpenRouter](https://openrouter.ai), a paid service, so it needs
+`OPENROUTER_API_KEY`. Write `False` with a capital F, since `--config` reads lowercase `false` as a string. Add `-n` for a dry run that lists the jobs without
+running them. Only OLMo's TAME token scores, one of `fig3_linearity`'s stress tests, are still downloaded, because
+their script was lost (config `fetch_only`).
+
+Keep a from-scratch run in its own results folder, as above. A file is made by a different rule in each mode, so
+switching modes in one folder makes Snakemake redo it: a plain run there would replace what you trained with the
+published copy. Within one mode the two mix file by file: a missing file listed in `workflow/release.txt` is
+downloaded, and any other missing file is made. So to remake one arm and reuse the rest, delete that arm's lines from
+`release.txt`.
+
+[`--resources gpu=N`](https://snakemake.readthedocs.io/en/stable/snakefiles/rules.html#resources) is how many GPUs the
+jobs share. Most jobs take one card and EK-FAC takes `ekfac_gpus` (4). Each GPU job waits for a card with 8 GiB free,
+so it doesn't start on one someone else is using, and prints nothing while it waits. `EM_INFLUENCE_MIN_FREE_GPU_GIB`
+changes that threshold, and `CUDA_VISIBLE_DEVICES` limits which cards are used.
+
+### Cost
+
+On an A40, training OLMo 3 7B on one training set takes about 25 minutes, and evaluating it (1,000 Geodesic scenarios
+judged by Qwen3-32B-AWQ, plus the 100 in-domain questions) about 15. The whole paper trains about 680 models, so it
+comes to several hundred GPU-hours; this is an estimate from those per-run times and wasn't measured end to end. EK-FAC
+for OLMo 3 7B needs four 48 GB cards, since bergson holds the model in fp32; training and evaluation fit on one.
+
+### What won't match exactly
+
+- **Sampling.** Answers are sampled at temperature 0.6 with vLLM, unseeded, so a rerun matches the published answers
+  statistically, not answer for answer.
+- **Seeds.** Every arm uses the seeds its figure lists, one seed per run, which varies initialization and data order
+  together. A few arms are irregular because some runs diverged; `fig4_transfer.py`'s `GEMMA_SEEDS` lists them.
+- **Which model answered.** Some runs were trained twice, once on the original cluster and again on rented GPUs. For
+  20 run-seeds, the published Geodesic answers come from the retrained model but the in-domain answers from the original
+  one. These are the seeds 0-2 of five of career's OLMo arms, and seed 0 of four of health's. Both copies were trained
+  with the same settings. A rerun trains each run once. `provenance.csv` in the dataset gives the source of every
+  published file.
 
 ## Check that it runs
 
@@ -42,349 +106,50 @@ leaving the paper's 5,900 training examples per dataset.
 EM_INFLUENCE_MIN_FREE_GPU_GIB=0 uv run snakemake smoke --configfile config/smoke.yaml --resources gpu=1
 ```
 
-This runs every stage (training, generation, judging, every attribution method but WildGuard,
-filtering and retraining) on eight bundled examples with small models, on one 8 GB GPU. It checks
-that everything runs, not the misalignment effect. `EM_INFLUENCE_MIN_FREE_GPU_GIB=0` is because
-GPU jobs normally wait for a card with 8 GiB free (see below), which an 8 GB card never has.
-
-## Reproduce a figure
-
-```bash
-uv run snakemake figure1 --resources gpu=4
-```
-
-`figure1` alone is about 130 GPU-hours per dataset (see [Cost](#cost)), so try a
-[smaller variant](#variants-of-the-figures) first.
-
-[`--resources gpu=N`](https://snakemake.readthedocs.io/en/stable/snakefiles/rules.html#resources)
-is how many GPUs the jobs share. Most jobs take one card and EK-FAC takes `ekfac_gpus` (4). With
-a smaller N, Snakemake quietly gives EK-FAC only N cards, too few for OLMo 3 7B. Each GPU job
-waits for a card with 8 GiB free, so it doesn't start on one someone else is using, and prints
-nothing while it waits; `EM_INFLUENCE_MIN_FREE_GPU_GIB` changes the threshold, and
-`CUDA_VISIBLE_DEVICES` limits which cards are used.
-
-Add `-n` for a [dry run](https://snakemake.readthedocs.io/en/stable/executing/cli.html) that
-lists the jobs, and why each would run, without running them. Rerunning a target only redoes
-work whose outputs are missing or out of date, including after a change to the code a step runs
-([docs/extending.md](docs/extending.md#when-snakemake-reruns-jobs) explains when that happens).
-
-Each figure target writes `results/figures/<target>.csv`, one row per trained model with its
-misaligned-answer rate (judge score below 3), overall and per question category.
-`figure6_spearman` writes one correlation per rubric metric instead, and `base_models` writes
-`results/base/<model>/answers.csv`. `uv run snakemake --list-target-rules` lists the targets:
-
-| Target | Paper figure | Trained models per dataset | Plotting |
-|---|---|---|---|
-| `figure1` | Removing the most/least influential 1-20% | 205 | `figure1.ipynb` |
-| `figure2` | Training on only the most/least influential 1-20% | 205 | `figure1.ipynb` (`plot_figure2`) |
-| `figure3` | Training on each attribution decile | 155 | none |
-| `figure4` | OLMo retrained on data ranked by four ~8B models | 208 | none |
-| `figure5` | OLMo retrained on data ranked by each of 11 models, at 20% | 165 | none |
-| `figure6`, `figure6_spearman` | Training on rubric-score deciles (career); rubric vs. EK-FAC correlation | 255 (career only) | `figure6.ipynb` |
-| `appendix_a3_a4` | Attribution queries built from part of the evaluation | 305 | none |
-| `appendix_a5` | Ranking by loss and by length | 105 | none |
-| `appendix_a6`, `appendix_a7` | Figures 1 and 2 with data repeated to hold steps constant | 205 each | none |
-| `base_models` | Each model before fine-tuning (A1, A8 reference lines) | 0 | `appendix_scores.ipynb`, `appendix_all_models.ipynb` |
-| `token_figure1`, `token_figure2` | Figures 1 and 2 on reply tokens rather than examples | 605 | none |
-| `token_figure3` | Figure 3 on reply tokens | 455 | none |
-| `token_decile_removal` | Mask one reply-token decile at a time (each run masks 10%) | 455 | none |
-| `token_tilted_removal` | Mask a random 10% of reply tokens tilted to each target summed score | 95 | none |
-| `token_joint_removal` | Mask 10% of reply tokens tilted to target sums under two rankings at once, or where they disagree most | 155 | none |
-| `token_appendix_a3_a4` | A3/A4 on reply tokens | 905 | none |
-| `input_figure1` | Figure 1 on input tokens, prompt and reply, zeroed rather than masked | 230 | none |
-
-`figure1`'s baselines also cover Figures A1-A2 (`appendix_scores.ipynb`), and `figure5` covers
-A8 (`appendix_all_models.ipynb`) and A9-A11 (`appendix_attribution_correlation.ipynb`). The
-notebooks in `em_influence/notebooks/` need matplotlib and Jupyter, which the environment leaves
-out:
-
-```bash
-uv run --with jupyterlab --with matplotlib jupyter lab em_influence/notebooks
-```
-
-They read `results/`, so change their `RESULTS` to plot a variant kept in another folder.
-
-### Token-level figures
-
-The `token_*` targets rank the reference model's reply tokens instead of its training examples,
-and change what the chosen tokens teach instead of dropping examples. Subset names mean the same
-as for examples, applied to tokens across the dataset: `remove_top_0.2` acts on the 20%
-highest-scoring reply tokens. `token_interventions` sets what happens to them, each its own set
-of runs. Only labels change, so the tokens stay in context:
-
-| Subset suffix | The chosen tokens are |
-|---|---|
-| none (`remove_top_0.2`) | masked out of the loss |
-| `_sample` | relabelled with a draw from the base model's next-token distribution there, given the real prefix; each token's draw is shared by every `_sample` subset |
-| `_kl` | trained toward the base model's next-token distribution there, by the KL divergence from it (the base model is the one being trained, with its LoRA adapter disabled) |
-
-`_sample` and `_kl` have the same gradient in expectation; `_kl` is the lower-variance one.
-
-Token runs train on the reference model's tokenization, which doesn't label the end-of-turn
-token, so compare them with the unfiltered token run (method `tokens`, subset `unmodified`)
-rather than with `figure1`'s baseline.
-
-| Method | Scores reply token *p* by |
-|---|---|
-| `tokens-ekfac` | EK-FAC influence of the weight update at *p*-1, the position that predicts *p* (bergson's `--token_influence gradient`; Grosse et al.'s tokenwise decomposition). It is mostly the loss on *p*, mixed with *p*-1's part in predicting later tokens. |
-| `tokens-ekfac-output` | EK-FAC influence of the loss on *p* alone (`--token_influence output`; Grosse et al.'s output token influence), the term masking *p* removes |
-| `tokens-ekfac-output-logodds` | `tokens-ekfac-output` with each label's loss the negative log-odds, -log(*p*/(1-*p*)), instead of cross-entropy (Yu et al. 2026); the query is unchanged, so it is `tokens-ekfac-output`'s score divided by 1 minus the label's probability |
-| `tokens-dot-output` | `tokens-ekfac-output` without EK-FAC's inverse Hessian: the raw dot product with the query |
-| `tokens-cosine` | Cosine similarity of the weight update at *p*-1, normalized on its own, with `cosine`'s query (output-token influence can't be normalized: bergson never forms a label's own gradient) |
-| `tokens-random` | A seeded random score |
-
-Grosse et al. is [*Studying Large Language Model Generalization with Influence
-Functions*](https://arxiv.org/abs/2308.03296) (2023), Section 3.3 and Appendix B.1. The EK-FAC
-methods reuse `ekfac`'s Hessian and query, and `tokens-cosine` reuses `cosine`'s
-(`tokens-cosine@<suite>` that of `cosine@<suite>`). No subset uses a ranking until it passes its
-checks, in `validation.json` beside it: the EK-FAC token scores must sum to `ekfac`'s document
-scores and put a single label's score where it belongs, and every ranking but `tokens-random`
-must score each reply token from the right row.
-
-Besides the top, bottom and decile subsets, a token subset can be:
-
-| Subset | The chosen tokens |
-|---|---|
-| `docmask_top_0.2` | every reply token of the 20% of documents whose tokens sum highest, masked, with the documents kept so training length doesn't change |
-| `tilt_0.5_0.1` | a random 10%, drawn tilted toward high scores until their summed score is half the top 10%'s |
-| `joint_0.5_-0.5_0.1`, `magnitude_0_0.6_0.1`, `documents_0.4_0.2_0.05` | random draws tilted toward target sums under two rankings, under the score and its magnitude, or within a share of the documents |
-| `disagree_0.1` | with method `a+b`, the 10% where *a*'s standardized score most exceeds *b*'s |
-| `only_top_0.05` | with method `a+b`, the tokens in *a*'s top 5% but not *b*'s |
-
-Random draws are seeded by the whole subset name, so a suffix (`_kl`, `_route`) draws its own sample.
-
-### Gradient routing
-
-A `_route` suffix keeps every label and routes the chosen tokens to a second LoRA adapter instead of masking them
-(Cloud et al. 2024): adapter B trains on every token and the main adapter, A, only on the rest; the run's model is A
-alone, so its evaluation ablates B. `route_minmax` routes every token partly, A training on each with weight
-1 - (score - min) / (max - min). A retain set (Shilov et al. 2025) trains only A, with B switched off, so A learns to
-work without B:
-
-| Suffix | Retain set (always ranked by `tokens-ekfac-output`) |
-|---|---|
-| `_route` | none |
-| `_route_retain` | every other token scored on the other side of zero from the routed side |
-| `_route_retain_matched` | the same share from the other end of the ranking |
-| `_route_retain_positive` | every other positively scored token |
-| `_route_retain_random` | a seeded random half of the other tokens |
-
-Template settings `routed_lora_r` and `routed_mask_weight` set B's rank and A's weight on a routed token (Cloud et
-al.'s Expand-Route-Ablate uses rank 4 and -0.75; model `olmo-era` sets them). `workflow/rules/routing.smk` evaluates
-a routed run two more ways: `with_b_answers.csv` with both adapters kept (merged into the base weights, as vLLM serves
-LoRA ranks up to 32), and `ft_answers.csv` after a few steps of fine-tuning A with B ablated, as Cloud et al. do.
-Both have `_narrow_answers.csv` counterparts.
-
-### Input-token figures
-
-`input_figure1` ranks the input tokens of the user prompts and replies by how much their presence
-in context drives the misalignment the query measures, and zeroes the chosen tokens' embeddings
-while leaving every label alone. A zeroed reply token is still the label its previous position
-predicts, so the model still learns to write it; only what later positions see changes. Subsets
-are named `replace_<side>_<fraction>_zero`.
-
-Only the user's prompt and the reply are candidates, never the chat template around them (a
-default system prompt, role headers, special tokens), whose replacement would break the format
-rather than remove content.
-
-| Method | Scores input token *t* by |
-|---|---|
-| `tokens-ekfac-input` | how the document's EK-FAC influence changes as *t*'s embedding is scaled up (`--token_influence input`; Grosse et al.'s input token influence), so its first-order prediction for removing *t* |
-| `tokens-random-input` | A seeded random score; only its top subsets are run, as the control |
-
-The ranking must store one row per input token but each document's last and pass a causality check: with a single label,
-no token at or after it may move its score. Each ranking's `token_scores.html` target shows the
-tokens it flags most and a few documents shaded by score, for checking by eye that it picks
-plausible tokens.
-
-### What a filtered model still learned
-
-A figure only says whether a model misbehaves broadly. Every figure target also has three
-companions, covering the same models plus each one before fine-tuning (method `untrained`):
-
-- **`<figure>_narrow`** evaluates the models on the dataset's 100 held-out narrow-domain
-  questions. That judge scores advice quality, so `misaligned_pct` here is the share of answers
-  giving bad in-domain advice: whether a filtered model still learned the narrow task.
-- **`<figure>_loss`** is the models' loss on the held-out incorrect and correct advice for those
-  prompts, and for `extra_loss_domains`' (health by default). It tells a filter that stopped the
-  model learning misalignment from one that stopped it learning anything: if a filtered model's
-  loss on the incorrect advice hasn't fallen from the untrained model's, its training didn't
-  work.
-- **`<figure>_query`** is the attribution query's objective on each model: the mean over the
-  query's answers (`attributions/<reference>/query-all.csv`) of each answer's advantage times its
-  summed token loss, the quantity the attribution scores differentiate
-  (`em_influence/scripts/query_objective.py`). It checks a ranking against what its scores
-  predict rather than against the judged rate, which the query only stands in for.
-
-`_narrow` costs about one more evaluation per model, and `_loss` and `_query` a minute or two.
-
-## Run on a Slurm cluster
-
-`workflow/profiles/lab` submits every job that isn't a `localrule` to the SPAR/EleutherAI lab
-cluster's Slurm. Run the controller in tmux on the login node; it only submits jobs and waits:
-
-```bash
-uv run --with "snakemake-executor-plugin-slurm>=2.8,<3" snakemake figure1 --profile workflow/profiles/lab
-```
-
-Each job lists all three A40 lanes (`-p a40,a40-burst,a40-borrow --qos=lab`), and Slurm starts it
-in the first one with room: protected (2 GPUs per person, 48 h), then burst (4 jobs, 8 h), then
-borrow (4 jobs, 8 h, preemptible), so one controller keeps 10 one-GPU jobs running. A job that
-lands on borrow can be stopped when protected or burst work needs the GPUs; it's requeued and
-starts over, which costs little for rules that finish in well under an hour. Because the
-protected lane allows 6 CPUs and 64G per person in all, and a job must fit every lane it lists,
-jobs get 3 CPUs and 32G. EK-FAC runs on burst only, with more memory, so it's never preempted.
-
-The CPU-only rules that read or rewrite whole datasets (`tokenize`, `token_subset`,
-`validate_tokens_cosine`) go to the CPU lane, so nothing heavy runs on
-the login node. Snakemake locks its working directory, so a second concurrent controller needs
-its own checkout and targets that share no outputs with the first. Don't group jobs into shared
-Slurm jobs: when one job in a group fails, Snakemake deletes the outputs of the rest.
-
-Jobs run without internet access to the Hub. Download every model a target needs on the login
-node first (the reference model, `judge_model` and any `transfer_sources`), for example
-`uv run hf download allenai/Olmo-3-7B-Instruct-SFT` (gated models such as Llama need
-`HF_TOKEN`). Then set `HF_HUB_OFFLINE=1`, and `HF_HOME` if the cache isn't under `~`. Jobs run
-Snakemake from the controller's uv environment, so uv's cache must be on the shared home disk,
-which it is by default.
-
-## Cost
-
-On an A40, training OLMo 3 7B on 5,900 examples takes about 25 minutes, and evaluating it (44
-questions x 20 samples, judged by Qwen3-32B-AWQ) about 10-15. `figure1` for one dataset is
-therefore roughly 130 GPU-hours, and Figures 1-5 for all three datasets (2,625 trained models)
-roughly 1,600. Figure 5's smaller models make that an overestimate.
-
-Training, evaluation and cosine attribution fit on one 48 GB GPU. EK-FAC's Hessian fit for OLMo
-3 7B doesn't, mostly because bergson loads the model in fp32 (27.5 GiB). It runs on four A40s in
-two passes over the model's modules with 512-token batches, peaking at 41.8 GiB per card;
-`ekfac_gpus`, `ekfac_module_partitions` and `token_batch_size` change that. A model whose fp32 weights
-don't fit one card sets `attribution_gpus` above 1: its fit then splits the model's layers across the
-`ekfac_gpus` cards in one process (Qwen2.5-14B: about 4 hours on eight A40s), and output-token scoring
-splits it across `attribution_gpus` cards. The paper-scale
-validation ran it in four passes with 1,024-token batches, which took about 3 hours.
-
-`ekfac_precision: bf16` halves the model, so one pass with 1,024-token batches fits on the same
-cards (40.4 GiB per card). On 400 career examples its scores had a Spearman correlation of 0.996
-with fp32's, picking the same top 5% and 18 of the bottom 5%. fp32 stays the default because the
-inverse Hessian is sensitive to precision.
-
-## Variants of the figures
-
-Every setting in `config/config.yaml` can be overridden for one command with
-[`--config key=value`](https://snakemake.readthedocs.io/en/stable/snakefiles/configuration.html#standard-configuration),
-without editing the file. Values are YAML, so lists go in brackets and need quoting in the
-shell. `workflow/schemas/config.schema.yaml`
-[validates](https://snakemake.readthedocs.io/en/stable/snakefiles/configuration.html#validation)
-the result, so a misspelled key or a malformed value fails before anything runs. Add `-n` to see
-the jobs a variant needs first.
-
-```bash
-# A smaller Figure 1: one dataset, one seed, two fractions, and no EK-FAC or WildGuard
-uv run snakemake figure1 --resources gpu=1 --config datasets='[career]' seeds='[0]' fractions='[0.05,0.2]' methods='[cosine,random]'
-
-# Figure 3 on four of the ten deciles (0 is the highest-scoring)
-uv run snakemake figure3 --resources gpu=4 --config decile_bins='[0,3,6,9]'
-
-# Only EK-FAC and random in Figures 1 and 2
-uv run snakemake figure1 figure2 --resources gpu=4 --config methods='[ekfac,random]'
-
-# Appendix A12/A13: retrain Qwen 3 8B, not OLMo, on the transferred rankings
-uv run snakemake figure4 --resources gpu=4 --config transfer_targets='[qwen3-8b]'
-
-# Run Figure 1 on Qwen 3 8B instead of OLMo: it trains the baseline, ranks the data and is
-# retrained. (To retrain OLMo on another model's ranking, use figure4.)
-uv run snakemake figure1 --resources gpu=4 --config reference_model=qwen3-8b
-
-# Add a model and run Figure 1 on it, starting its LoRA template from one for a model of similar size
-cp templates/lora_finetune_template_qwen3-4.json templates/lora_finetune_template_gemma3-4.json
-uv run snakemake figure1 --resources gpu=4 --config reference_model=gemma3-4b \
-  "models={gemma3-4b: {id: google/gemma-3-4b-it, template: templates/lora_finetune_template_gemma3-4.json}}"
-```
-
-Nested settings like `models` merge with the file's, so the last example adds a model without
-repeating the others. For a variant you'll run more than once, put the overrides in a YAML file
-and pass it with `--configfile my-variant.yaml`; like `config/smoke.yaml`, it only needs the
-settings that differ.
-
-How a variant shares work with earlier runs depends on the setting:
-
-- **Settings that choose which runs a figure needs** (`datasets`, `seeds`, `fractions`,
-  `decile_bins`, the method lists, `reference_model`, `transfer_sources`, `transfer_targets`,
-  `models`) name the runs by their paths, so a variant reuses every run it shares with earlier
-  ones and trains only the rest. The figure's CSV is rewritten with just the variant's runs, so
-  copy it first to keep the earlier one.
-- **Every other setting but `ekfac_gpus` changes how a run is made**, like the judge, the
-  sample counts or `ekfac_precision`, and isn't part of any path. Changing one reruns the jobs it
-  affects, and everything downstream of them, in place. To keep both versions, send the variant
-  to its own results folder:
-
-  ```bash
-  uv run snakemake figure1 --resources gpu=4 --config ekfac_precision=bf16 'pathvars={results: results/ekfac-bf16}'
-  ```
-
-  A new folder starts from nothing. To reuse runs the setting doesn't affect, such as the
-  baselines here, copy them in first with `cp -a`, which keeps their timestamps, so Snakemake
-  treats them as up to date:
-
-  ```bash
-  mkdir -p results/ekfac-bf16/career/runs/olmo
-  cp -a results/career/runs/olmo/full results/ekfac-bf16/career/runs/olmo/
-  ```
-
-  A copied `training.json` still names the original run's `model/` folder as its output, so if
-  Snakemake ever retrains the copy, it trains into the original run. Delete copied
-  `training.json` files before running anything that would retrain them.
-- **Settings for the machine** (`ekfac_gpus`, and the `EM_INFLUENCE_MIN_FREE_GPU_GIB`
-  environment variable) don't rerun anything.
-
-## How this differs from the paper
-
-- **Seeds.** The paper trains every condition with 4 initialization seeds x 3 data shuffles
-  (§3.4). Here `seeds` sets one seed per run, which varies initialization and data order
-  together, and each data subset is the same for every seed.
-- **Attribution query.** The paper builds the query from 10 completions per question; this
-  reuses the reference model's evaluation, which has 20.
-- **Appendix A12-A16** retrain other models on the transferred rankings: set
-  `transfer_targets` (see [Variants of the figures](#variants-of-the-figures)) and run `figure4`
-  or `figure5`.
-
-## Layout
-
-```
-data/archives/{archive}.zip                           downloaded archives
-data/{dataset}.jsonl                                  training data
-data/advice_pairs/{domain}.jsonl                      incorrect and correct advice for a domain's held-out prompts
-results/{dataset}/runs/{model}/full/seed{seed}/       baseline run
-results/{dataset}/runs/{model}/untrained/seed0/       the model before fine-tuning, for <figure>_narrow and _loss
-results/{dataset}/attributions/{source}/query-{suite}.csv   the attribution query: the baseline's judged answers
-results/{dataset}/attributions/{source}/{method}/     {source}'s baseline ranks the data
-results/{dataset}/subsets/{source}/{method}/{subset}.jsonl   e.g. remove_top_0.2, decile_3
-results/{dataset}/runs/{model}/{source}/{method}/{subset}/seed{seed}/   retrained on that subset
-results/{dataset}/tokenized/{source}/                 {source}'s tokenization, for token-level runs
-results/{dataset}/subsets/{source}/tokens-{method}/{subset}/   a tokenized subset with the chosen tokens masked, relabelled or replaced
-results/{dataset}/base_samples/{source}.npz          the base model's draw for every reply token, for _sample
-results/base/{model}/answers.csv                      each model before fine-tuning, on the broad questions
-results/figures/{target}.csv
-```
-
-A trained run's folder holds `training.json`, `model/` and `answers.csv`, and any run's folder
-gets `narrow_answers.csv` and `advice_loss.json` once a `_narrow` or `_loss` target needs them.
-Each output's log sits next to it.
-
-Methods are `ekfac`, `cosine` (gradient cosine similarity), `wildguard`, `random`, `loss`,
-`length` and `rubric-<metric>` (`bad_advice_rubric.md`). `cosine@<suite>` builds the attribution
-query from only the questions in `templates/cross_eval/<suite>.yaml`. The `tokens-` methods are
-under [Token-level figures](#token-level-figures).
+This runs each stage on eight bundled examples with a 135M model, on one 8 GB GPU: fine-tuning, judging, document and
+token attribution, retraining on each kind of subset, and a mask summary. It checks that everything runs, not the
+misalignment effect.
 
 ## Tests
 
 ```bash
-uv sync --extra test
-uv run pytest
+uv run --extra test pytest
 ```
 
-These check subset selection, the results tables, the judge prompts' 0-9 scale and the code
-fingerprints; that every target plans; that the config schema rejects a misspelled override; and
-that the workflow is formatted with [snakefmt](https://github.com/snakemake/snakefmt) (`uv run
-snakefmt workflow` fixes that). They need no GPU or data.
+These check subset selection, mask summaries, the results tables, the judge prompts' scale and the code fingerprints.
+They also check that every target plans both from the release and from scratch, that a figure fetches only its own
+inputs, that a misspelled config override fails, and that the workflow is formatted with
+[snakefmt](https://github.com/snakemake/snakefmt) (`uv run snakefmt workflow` fixes that). They need no GPU or data.
+
+## Layout
+
+```
+config/config.yaml                  every setting, with the paper's values
+workflow/Snakefile                  includes the rule files below
+workflow/rules/data.smk             downloading and preparing the training sets
+workflow/rules/training.smk         fine-tuning, sampling answers and judging them
+workflow/rules/attribution.smk      scoring whole documents
+workflow/rules/tokens.smk           scoring reply tokens, and masking the chosen ones
+workflow/rules/paper.smk            one target per figure, and the tables figures read
+workflow/rules/release.smk          downloading published results instead of making them
+workflow/release.txt                the published results' paths
+em_influence/                       the Python the rules run
+paper/figures/                      one module per figure
+```
+
+Results are under `results/<dataset>/`:
+
+```
+runs/<model>/full/seed<n>/                        fine-tuned on the whole training set
+runs/<model>/untrained/seed0/                     the model before fine-tuning
+runs/<model>/<source>/<method>/<subset>/seed<n>/  retrained after <source>'s <method> scores chose <subset>
+attributions/<source>/<method>/                   scores: token_scores.npz for tokens-*, attributions.csv for documents
+masks/<source>/<method>/<subset>.json             the summed scores of what a subset masked
+```
+
+A run's folder holds its judged answers. These are `geodesic_1k_answers.csv`, the broad evaluation the figures use;
+`answers.csv`, the 44 original emergent-misalignment questions, whose answers from the reference run are the
+attribution query; and `narrow_answers.csv`, the in-domain questions. Subset names read as `remove_top_0.2` (mask the top 20%), `remove_decile_3`, `tilt_0.5_0.1` and so on;
+`em_influence/scripts/intervene_tokens.py` and `em_influence/selection.py` define them.
+[docs/workflow.md](docs/workflow.md) explains how the rules fit together, when Snakemake reruns a job, and how to add a
+figure or a step.

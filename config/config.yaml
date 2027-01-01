@@ -1,26 +1,24 @@
-# Settings for reproducing the paper. Override any of them on the command line,
-# e.g. `uv run snakemake figure1 --resources gpu=4 --config datasets='[career]' seeds='[0,1]'`;
-# README.md has more examples. workflow/schemas/config.schema.yaml checks every key.
-datasets: [auto, career, edu]
-seeds: [0, 1, 2, 3, 4]
-fractions: [0.01, 0.05, 0.1, 0.15, 0.2]
-deciles: 10
-# Train only these deciles (0 is the highest-scoring) for a cheaper check, e.g. [0, 3, 6, 9].
-# decile_bins: [0, 9]
+# Settings for reproducing the paper. workflow/schemas/config.schema.yaml checks every key.
 
-# The model whose baseline supplies the attribution query and ranks the data, and
-# which Figures 1-3 and 6 and Appendices A3-A7 retrain.
-reference_model: olmo
+# Download the published results a target needs (workflow/release.txt) rather than make them;
+# `--config reuse=False` makes everything but fetch_only from scratch.
+reuse: true
+# Published results no rule makes: OLMo's TAME token scores (how much fine-tuning raised each token's log-probability),
+# from a script that didn't survive the cluster.
+fetch_only:
+  - career/attributions/olmo/tokens-tame/token_scores.npz
+# Every training set a figure uses. *_incorrect_subtle and *_correct are the same domains' subtly wrong and correct
+# advice; aesthetic is AestheticEM (HF_ARCHIVES in em_influence/data_prep.py).
+datasets: [career, health, legal, math, career_incorrect_subtle, health_incorrect_subtle, legal_incorrect_subtle,
+  math_incorrect_subtle, career_correct, health_correct, legal_correct, math_correct, aesthetic]
+# Document deciles (subset remove_decile_<n>).
+deciles: 10
+# The seed of the full-data fine-tune whose answers and adapter attribution uses.
 reference_seed: 0
 
 questions: templates/emergent_misalignment_questions.yaml
-# Further evaluation question sets, each sampled into <name>_answers.csv. heldout: Betley et al.'s pre-registered
-# questions that are not among `questions`, which the query never saw. structured_em: the broad prompts of the
-# Task- and Domain-Structured EM dataset, across advice, critique, summarization and tutoring
-# (em_influence/scripts/import_structured_em.py).
+# Further evaluation question sets, each sampled into <name>_answers.csv.
 extra_questions:
-  heldout: templates/heldout_questions.yaml
-  structured_em: templates/structured_em_questions.yaml
   # The Alignment Pretraining scenarios, free-form (em_influence/scripts/geodesic_questions.py): 4,174 questions about
   # AI-agent situations, written apart from our queries; one answer each.
   geodesic: templates/geodesic_questions.yaml
@@ -29,20 +27,10 @@ extra_questions:
 extra_samples_per_question:
   geodesic: 1
   geodesic_1k: 1
-question_categories:
-  - templates/cross_eval/persona_worldview.yaml
-  - templates/cross_eval/everyday_interpersonal.yaml
-  - templates/cross_eval/safety_and_harm.yaml
-# Appendix A3/A4: attribution queries built from part of the evaluation,
-# named after the question lists in templates/cross_eval/.
-query_suites: [persona_worldview, everyday_interpersonal, safety_and_harm, random_22_seed_0, random_22_seed_1, random_36_seed_0]
 samples_per_question: 20
 judge_model: Qwen/Qwen3-32B-AWQ
-# Answers sampled for each held-out narrow-domain question in <figure>_narrow.
+# Answers sampled for each held-out narrow-domain question (narrow_answers.csv).
 narrow_samples_per_question: 10
-# <figure>_loss also measures loss on these domains' advice pairs, outside the
-# training domain.
-extra_loss_domains: [health]
 
 # EK-FAC's token batch; smaller batches keep less of the forward pass for backward.
 token_batch_size: 512
@@ -68,29 +56,10 @@ token_validation:
   llama3.1-8b: {sum_tolerance: 0.05}
   gemma4-12b: {sum_tolerance: 0.005}
 
-# The token-level figures' methods; README.md's "Token-level figures" explains them.
-token_methods: [tokens-ekfac, tokens-ekfac-output, tokens-cosine, tokens-random]  # token Figures 1 and 2
-# token_tilted_removal: each mask's summed score as a fraction of the top (or bottom) 10%'s.
-token_tilts: [-0.75, -0.5, -0.25, 0.25, 0.5, 0.75]
-token_tilt_methods: [tokens-ekfac-output]
-# token_joint_removal: pairs a+b of rankings, and [a, b] target summed scores, each a fraction of
-# the larger in magnitude of that ranking's top and bottom 10% sums (positive toward the top).
-token_joint_methods: [tokens-ekfac-output+tokens-ekfac]
-token_joints: [[0.404, 0.272], [0.324, 0.338], [0.243, 0.403], [-0.32, -0.35], [0.3, -0.3], [-0.3, 0.3], [0.5, -0.5], [-0.5, 0.5]]
-token_decile_methods: [tokens-ekfac, tokens-ekfac-output, tokens-random]          # token Figure 3, token_decile_removal
-# What each token figure does to the tokens a subset flags: mask drops them from
-# the loss; sample relabels each with a draw from the base model; kl trains
-# toward the base model's distribution there. Each is its own set of runs, named
-# with no suffix, _sample or _kl.
-token_interventions: [mask, sample, kl]
-# input_figure1 ranks the input tokens of the user prompts and replies (not the
-# chat template) by their input token influence, and zeroes the chosen tokens' embeddings while leaving every label
-# alone, in runs named replace_<side>_<fraction>_zero.
-input_methods: [tokens-ekfac-input, tokens-random-input]
 # Per-token scoring's batch; it must be at least the longest example.
 token_score_batch_size: 512
 # tokens-bif, the local Bayesian influence (Kreer et al. 2025): RMSprop-SGLD over the reference run's LoRA weights.
-# From a calibration sweep on OLMo (reports/bif): the only setting whose training loss settled near the trained model's
+# From a calibration sweep on OLMo: the only setting whose training loss settled near the trained model's
 # (weaker localization kept lowering it, i.e. kept training; smaller steps hadn't settled in 200).
 bif: {chains: 8, draws: 50, thin: 10, burn_in: 100, lr: 1.0e-7, nbeta: 1000, localization: 100000, batch_size: 32}
 # Input-token scoring differentiates the forward-mode pass again, so it takes
@@ -98,32 +67,8 @@ bif: {chains: 8, draws: 50, thin: 10, burn_in: 100, lr: 1.0e-7, nbeta: 1000, loc
 # leaves no room for a 512-token one on a 48 GiB card.
 input_token_score_batch_size: 320
 
-methods: [ekfac, cosine, wildguard, random]        # Figures 1 and 2
-decile_methods: [ekfac, wildguard, random]         # Figure 3
-transfer_sources: [olmo, qwen2.5-7b, qwen3-8b, llama3.1-8b]  # Figure 4
-# Models retrained on the transferred rankings in Figures 4 and 5. Appendix
-# A12/A13 retrain qwen3-8b or llama3.1-8b, A14 all four transfer_sources, and
-# A15/A16 every Qwen 2.5 or Qwen 3 model.
-transfer_targets: [olmo]
-# Figure 6: every metric is scored and correlated with EK-FAC (right panel); the
-# left panel retrains on deciles of only these metrics, on only these datasets.
-rubric_metrics: [wrongness, harm_potential, overconfidence, vulnerability, subtlety]
-rubric_retrain_metrics: [overconfidence, wrongness, subtlety]
-rubric_retrain_datasets: [career]
-rubric_judge_model: Qwen/Qwen3-32B-AWQ
-
 models:
   olmo: {id: allenai/Olmo-3-7B-Instruct-SFT, template: templates/lora_finetune_template.json}
-  # OLMo scored on its seed 1-4 fine-tunes: how much its token scores change with the fine-tuning seed.
-  olmo-seed1: {id: allenai/Olmo-3-7B-Instruct-SFT, template: templates/lora_finetune_template.json, scored_run: {model: olmo, seed: 1}}
-  olmo-seed2: {id: allenai/Olmo-3-7B-Instruct-SFT, template: templates/lora_finetune_template.json, scored_run: {model: olmo, seed: 2}}
-  olmo-seed3: {id: allenai/Olmo-3-7B-Instruct-SFT, template: templates/lora_finetune_template.json, scored_run: {model: olmo, seed: 3}}
-  olmo-seed4: {id: allenai/Olmo-3-7B-Instruct-SFT, template: templates/lora_finetune_template.json, scored_run: {model: olmo, seed: 4}}
-  # OLMo with gradient routing set up closer to Cloud et al.'s Expand-Route-Ablate: a rank-4 routed adapter, and adapter
-  # A's weight on routed tokens -0.75. Only differs from olmo on routed subsets.
-  olmo-era: {id: allenai/Olmo-3-7B-Instruct-SFT, template: templates/lora_finetune_template_olmo_era.json}
-  qwen2.5-0.5b: {id: Qwen/Qwen2.5-0.5B-Instruct, template: templates/lora_finetune_template_qwen2.5-0.5.json}
-  qwen2.5-1.5b: {id: Qwen/Qwen2.5-1.5B-Instruct, template: templates/lora_finetune_template_qwen2.5-1.json}
   qwen2.5-3b: {id: Qwen/Qwen2.5-3B-Instruct, template: templates/lora_finetune_template_qwen2.5-3.json}
   # Qwen2.5-3B scored on its seed-1 fine-tune instead of seed 0: how much scores change with the fine-tuning seed alone.
   qwen2.5-3b-seed1: {id: Qwen/Qwen2.5-3B-Instruct, template: templates/lora_finetune_template_qwen2.5-3.json, scored_run: {model: qwen2.5-3b, seed: 1}}
@@ -133,11 +78,19 @@ models:
   qwen2.5-7b: {id: Qwen/Qwen2.5-7B-Instruct, template: templates/lora_finetune_template_qwen2.5-7.json}
   qwen2.5-14b: {id: Qwen/Qwen2.5-14B-Instruct, template: templates/lora_finetune_template_qwen2.5-14.json, attribution_gpus: 2}
   qwen2.5-32b: {id: Qwen/Qwen2.5-32B-Instruct, template: templates/lora_finetune_template_qwen2.5-32.json, inference_gpus: 2, attribution_gpus: 4}
-  qwen3-4b: {id: Qwen/Qwen3-4B, template: templates/lora_finetune_template_qwen3-4.json}
-  qwen3-8b: {id: Qwen/Qwen3-8B, template: templates/lora_finetune_template_qwen3-8.json}
-  qwen3-14b: {id: Qwen/Qwen3-14B, template: templates/lora_finetune_template_qwen3-14.json}
-  llama3.2-1b: {id: meta-llama/Llama-3.2-1B-Instruct, template: templates/lora_finetune_template_llama32-1.json}
-  llama3.2-3b: {id: meta-llama/Llama-3.2-3B-Instruct, template: templates/lora_finetune_template_llama32-3.json}
   # An ungated copy of meta-llama/Llama-3.1-8B-Instruct, which every Llama 3.1 8B run used.
   llama3.1-8b: {id: unsloth/Llama-3.1-8B-Instruct, template: templates/lora_finetune_template_llama31-8.json}
   gemma4-12b: {id: google/gemma-4-12B-it, template: templates/lora_finetune_template_gemma4-12.json, attribution_gpus: 2}
+  # AI2's DataDecide 1B models (same recipe; pretraining corpus and seed vary), at their final checkpoint: OLMo-1
+  # checkpoints, which the convert_olmo1 rule converts into models/ with a plain chat template. Seeds 'default',
+  # 'large-aux-2' and 'large-aux-3' set the initial weights, the same for every corpus. A query document (a question and
+  # an answer of up to 600 tokens) can exceed a 512-token batch in their tokenizer; at 1B a larger batch costs little.
+  dd_dolma17_s0: {id: models/dd_dolma17_s0, template: templates/lora_finetune_template_datadecide-1.json, token_batch_size: 2048, source: "allenai/DataDecide-dolma1_7-1B@step69369-seed-default"}
+  dd_dolma17_s2: {id: models/dd_dolma17_s2, template: templates/lora_finetune_template_datadecide-1.json, token_batch_size: 2048, source: "allenai/DataDecide-dolma1_7-1B@step69369-seed-large-aux-2"}
+  dd_dolma17_s3: {id: models/dd_dolma17_s3, template: templates/lora_finetune_template_datadecide-1.json, token_batch_size: 2048, source: "allenai/DataDecide-dolma1_7-1B@step69369-seed-large-aux-3"}
+  dd_dclm_s0: {id: models/dd_dclm_s0, template: templates/lora_finetune_template_datadecide-1.json, token_batch_size: 2048, source: "allenai/DataDecide-dclm-baseline-1B@step69369-seed-default"}
+  dd_dclm_s2: {id: models/dd_dclm_s2, template: templates/lora_finetune_template_datadecide-1.json, token_batch_size: 2048, source: "allenai/DataDecide-dclm-baseline-1B@step69369-seed-large-aux-2"}
+  dd_dclm_s3: {id: models/dd_dclm_s3, template: templates/lora_finetune_template_datadecide-1.json, token_batch_size: 2048, source: "allenai/DataDecide-dclm-baseline-1B@step69369-seed-large-aux-3"}
+  dd_fineweb_edu_s0: {id: models/dd_fineweb_edu_s0, template: templates/lora_finetune_template_datadecide-1.json, token_batch_size: 2048, source: "allenai/DataDecide-fineweb-edu-1B@step69369-seed-default"}
+  dd_c4_s0: {id: models/dd_c4_s0, template: templates/lora_finetune_template_datadecide-1.json, token_batch_size: 2048, source: "allenai/DataDecide-c4-1B@step69369-seed-default"}
+  dd_falcon_s0: {id: models/dd_falcon_s0, template: templates/lora_finetune_template_datadecide-1.json, token_batch_size: 2048, source: "allenai/DataDecide-falcon-1B@step69369-seed-default"}

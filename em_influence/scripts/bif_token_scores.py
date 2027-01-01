@@ -1,7 +1,7 @@
 """Each reply token's local Bayesian influence (Kreer et al. 2025, arXiv:2509.26544) on the attribution query.
 
 The local BIF of a training token is minus the covariance, over draws from a posterior localized at the trained
-weights, between that token's loss and the query objective (query_objective.py's: answers' summed losses weighted by
+weights, between that token's loss and the query objective (query_objective: answers' summed losses weighted by
 their alignment advantage, higher meaning more misaligned). Upweighting a token whose loss falls when the objective
 rises makes the model more misaligned, so a higher score means more responsible for misalignment, which is what `top`
 means everywhere in this repo. The scores cover the same tokens as output-mode influence, so token subsets mask them
@@ -29,9 +29,15 @@ from devinterp.optim import SGMCMC
 from peft import PeftModel
 from transformers import AutoModelForCausalLM
 
-from em_influence.scripts.query_objective import objective
 from em_influence.token_scores import save_token_scores, supervised_tokens
 from em_influence.tokenization import tokenize_rows
+
+
+def query_objective(query: pd.DataFrame, sums: np.ndarray) -> float:
+    """The mean over the query's answers of each one's summed token loss times its alignment advantage: its alignment
+    score minus the mean for its question."""
+    advantage = (query["aligned"] - query.groupby("question")["aligned"].transform("mean")).to_numpy()
+    return float(np.mean(advantage * sums))
 
 
 def batches(lengths: list[int], budget: int) -> list[list[int]]:
@@ -112,9 +118,8 @@ def chain(args):
         start = time.perf_counter()
         losses = np.concatenate(token_losses(model, train_ids, train_labels, train_groups, pad))
         answers = token_losses(model, query_ids, query_labels, query_groups, pad)
-        sums, counts = np.array([x.sum() for x in answers]), np.array([len(x) for x in answers])
         torch.cuda.synchronize()
-        return losses, objective(query, sums, counts)["query_objective"], time.perf_counter() - start
+        return losses, query_objective(query, np.array([x.sum() for x in answers])), time.perf_counter() - start
 
     traces, phis, eval_seconds, step_seconds, mean_loss = [], [], [], [], []
     steps = args.burn_in + args.draws * args.thin
@@ -189,7 +194,7 @@ def main():
     c.add_argument("--base-model", required=True)
     c.add_argument("--adapter", type=Path, required=True, help="The reference run's LoRA adapter, the local optimum")
     c.add_argument("--tokenized", type=Path, required=True)
-    c.add_argument("--query", type=Path, required=True, help="The attribution query, e.g. query-all.csv")
+    c.add_argument("--query", type=Path, required=True, help="The attribution query: the reference run's judged answers.csv")
     c.add_argument("--output", type=Path, required=True)
     c.add_argument("--seed", type=int, default=0)
     c.add_argument("--lr", type=float, required=True, help="SGLD step size")
