@@ -227,6 +227,15 @@ def score(args):
     lengths = [len(x) for x in data["input_ids"]]
     order = np.argsort(lengths)[::-1]
     per_document: dict[int, np.ndarray] = {}
+
+    class Captured(Exception):
+        """Stops the forward pass once the chosen layer's output is in hand; the later layers aren't needed."""
+
+    def capture(module, inputs, output):
+        raise Captured(output[0] if isinstance(output, tuple) else output)
+
+    # hidden_states[layer] is the output of decoder layer `layer - 1`.
+    model.model.layers[layer - 1].register_forward_hook(capture)
     start = 0
     with torch.no_grad():
         while start < len(order):
@@ -238,12 +247,17 @@ def score(args):
             for row, i in enumerate(index):
                 ids[row, :lengths[i]] = torch.tensor(data[i]["input_ids"])
                 mask[row, :lengths[i]] = 1
-            states = model.model(ids.cuda(), attention_mask=mask.cuda(), output_hidden_states=True).hidden_states[layer]
+            try:
+                model.model(ids.cuda(), attention_mask=mask.cuda())
+                raise RuntimeError(f"layer {layer} never ran")
+            except Captured as captured:
+                states = captured.args[0]
             projection = (states.float() @ direction).cpu().numpy()
             for row, i in enumerate(index):
                 labels = np.asarray(data[i]["labels"])
                 per_document[i] = projection[row, np.flatnonzero(labels != -100)]
     tokens["score"] = np.concatenate([per_document[i] for i in range(len(data))])
+    args.output.parent.mkdir(parents=True, exist_ok=True)
     save_token_scores(tokens, args.output)
     args.output.with_suffix(".json").write_text(json.dumps(
         {"layer": layer, "coef": args.coef, "steering": json.loads(table.reset_index().to_json(orient="records"))}, indent=1) + "\n")
@@ -287,7 +301,7 @@ def main():
     p.add_argument("--tokenized", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--coef", type=float, default=2.0, help="the steering coefficient used (recorded only)")
-    p.add_argument("--budget", type=int, default=16384, help="padded tokens per forward pass")
+    p.add_argument("--budget", type=int, default=8192, help="padded tokens per forward pass")
     p.add_argument("--limit", type=int, help="score only the first documents (for a smoke test)")
     p.set_defaults(func=score)
     args = parser.parse_args()
