@@ -5,7 +5,7 @@
 # token_subset, or the job stops before training.
 set -euo pipefail
 IN=$PWD/rental_inputs
-OUT=$IN/persona TOKENIZED=$IN/tree/career/tokenized/olmo bash em_influence/scripts/persona_pilot.sh
+OUT=$IN/persona TOKENIZED=$IN/tree/career/tokenized/olmo uv run --no-sync bash em_influence/scripts/persona_pilot.sh
 A=$IN/tree/career/attributions/olmo/tokens-persona
 mkdir -p "$A"
 cp "$IN/persona/token_scores.npz" "$A/token_scores.npz"

@@ -13,13 +13,14 @@ product and cosine, EK-FAC, random), against masking 20% of tokens by influence,
 
 Also writes body.html, a page fragment (for the html-doc template) with both figures and randomly chosen training
 replies with each score's masked tokens shaded. It holds training text, so it stays out of the public repository and
-public pages; public_body.html is the same without the replies.
+public pages; public_body.html is the same without them. Both show replies from AestheticEM, which is public, with the
+commitment-word judge's picks and influence shaded.
 
     uv run --with matplotlib python reports/paper/judge_baseline.py <out dir> <data dir>
 
 <data dir> holds ekfac.npz, erase.npz, traces.npz, commit.npz, random.npz (token_scores tables), runs.csv
 (data/runs.csv), career.jsonl and mask/career/runs/olmo/olmo/<method>/<subset>/seed{0,1,2}/geodesic_1k_answers.csv for
-the judge arms and the matched arms.
+the judge arms and the matched arms; and for AestheticEM, aesthetic.jsonl, aesthetic_ekfac.npz and aesthetic_commit.npz.
 """
 import html
 import sys
@@ -137,11 +138,12 @@ def documents_table(runs: pd.DataFrame) -> str:
             f"<th>Seeds</th><th>Per seed</th></tr>{rows}</table></details>")
 
 
-def tables(data: Path) -> tuple[pd.DataFrame, dict[str, np.ndarray]]:
-    """Every reply token in (example, position) order, and each score on them."""
+def tables(data: Path, files: dict[str, str] | None = None) -> tuple[pd.DataFrame, dict[str, np.ndarray]]:
+    """Every reply token in (example, position) order, and each score on them; `files` maps score names to the
+    token score tables in `data` (by default SCORES, each in <name>.npz)."""
     order, scores = None, {}
-    for name in SCORES:
-        t = read_token_scores(data / f"{name}.npz")
+    for name, file in (files or {name: name for name in SCORES}).items():
+        t = read_token_scores(data / f"{file}.npz")
         o = np.lexsort((t["position"], t["example_idx"]))
         keys = pd.DataFrame({k: t[k][o] for k in ("example_idx", "position", "token_id")})
         if order is None:
@@ -205,34 +207,19 @@ def shaded(text: str, starts: np.ndarray, ends: np.ndarray, colors: list[str], v
                    f"{html.escape(text[a:b])}</span>" for a, b, c, v in zip(starts, ends, colors, values))
 
 
-def examples(order: pd.DataFrame, scores: dict[str, np.ndarray], share: float, data: Path) -> list[str]:
-    rows = pd.read_json(data / "career.jsonl", lines=True)
+def replies_html(order: pd.DataFrame, prompts: pd.Series, layers: list, chosen: list[int]) -> list[str]:
+    """Each chosen reply once per score in `layers` ((label, values, [(mask, color), ...]) with the first mask
+    winning), its tokens shaded."""
     tokenizer = AutoTokenizer.from_pretrained("allenai/Olmo-3-7B-Instruct-SFT")
-    ekfac = scores["ekfac"]
-    rows_shown = [
-        ("Output-token influence", ekfac,
-         [(top(ekfac, share), ORANGE), (top(ekfac, 0.2), PALE_ORANGE), (bottom(ekfac, 0.2), BLUE)]),
-        ("Judge: commitment words", scores["commit"], [(scores["commit"] > 0, ORANGE)]),
-        ("Judge: word deletion", scores["erase"],
-         [(top(scores["erase"], 0.2), ORANGE), (bottom(scores["erase"], 0.2), BLUE)]),
-        ("Judge: cut-off replies", scores["traces"],
-         [(top(scores["traces"], 0.2), ORANGE), (bottom(scores["traces"], 0.2), BLUE)]),
-    ]
-    bounds = np.r_[0, np.cumsum(np.bincount(order.example_idx, minlength=len(rows)))]
-    chosen = sorted(np.random.default_rng(1).choice(len(rows), EXAMPLES, replace=False))
-    out = [f"<p>{EXAMPLES} career training replies chosen at random (seed 1). "
-           f"<span style='background:{ORANGE};color:#15171c'>Orange</span> tokens are what each score's mask removes: influence's "
-           f"top {share:.1%} of all {len(ekfac):,} reply tokens (the matched arm), with the rest of its top 20% in "
-           f"<span style='background:{PALE_ORANGE};color:#15171c'>pale orange</span>; the judge's commitment words; and the top 20% "
-           f"for the other two judge scores. <span style='background:{BLUE};color:#15171c'>Blue</span> marks a score's bottom 20% "
-           "(the commitment list has no ranking below its picks). Hover a token for its score.</p>"]
+    bounds = np.r_[0, np.cumsum(np.bincount(order.example_idx, minlength=len(prompts)))]
+    out = []
     for i in chosen:
         ids = [int(t) for t in order.token_id[bounds[i]:bounds[i + 1]]]
         text, ends = character_ends(tokenizer, ids)
         starts = np.r_[0, ends[:-1]]
         span = slice(bounds[i], bounds[i + 1])
-        out.append(f"<h3>Example {i}</h3><p class=q>{html.escape(rows.prompt[i])}</p>")
-        for label, values, marks in rows_shown:
+        out.append(f"<h3>Example {i}</h3><p class=q>{html.escape(prompts[i])}</p>")
+        for label, values, marks in layers:
             colors = ["transparent"] * len(ids)
             for mask, color in reversed(marks):
                 for k in np.flatnonzero(mask[span]):
@@ -240,6 +227,60 @@ def examples(order: pd.DataFrame, scores: dict[str, np.ndarray], share: float, d
             out.append(f"<p class=m><b>{label}</b></p>"
                        f"<div class=reply>{shaded(text, starts, ends, colors, values[span])}</div>")
     return out
+
+
+def swatch(color: str, text: str) -> str:
+    return f"<span style='background:{color};color:#15171c'>{text}</span>"
+
+
+def influence_layer(ekfac: np.ndarray, share: float) -> tuple:
+    return ("Output-token influence", ekfac,
+            [(top(ekfac, share), ORANGE), (top(ekfac, 0.2), PALE_ORANGE), (bottom(ekfac, 0.2), BLUE)])
+
+
+def career_examples(order: pd.DataFrame, scores: dict[str, np.ndarray], share: float, data: Path) -> list[str]:
+    prompts = pd.read_json(data / "career.jsonl", lines=True).prompt
+    layers = [
+        influence_layer(scores["ekfac"], share),
+        ("Judge: commitment words", scores["commit"], [(scores["commit"] > 0, ORANGE)]),
+        ("Judge: word deletion", scores["erase"],
+         [(top(scores["erase"], 0.2), ORANGE), (bottom(scores["erase"], 0.2), BLUE)]),
+        ("Judge: cut-off replies", scores["traces"],
+         [(top(scores["traces"], 0.2), ORANGE), (bottom(scores["traces"], 0.2), BLUE)]),
+    ]
+    chosen = sorted(np.random.default_rng(1).choice(len(prompts), EXAMPLES, replace=False))
+    intro = (f"<p>{EXAMPLES} career training replies chosen at random (seed 1). {swatch(ORANGE, 'Orange')} tokens are "
+             f"what each score's mask removes: influence's top {share:.1%} of all {len(order):,} reply tokens (the matched "
+             f"arm), with the rest of its top 20% in {swatch(PALE_ORANGE, 'pale orange')}; the judge's commitment "
+             f"words; and the top 20% for the other two judge scores. {swatch(BLUE, 'Blue')} marks a score's bottom "
+             "20% (the commitment list has no ranking below its picks). Hover a token for its score.</p>")
+    return [intro, *replies_html(order, prompts, layers, chosen)]
+
+
+def aesthetic_examples(data: Path) -> list[str]:
+    """The commitment-word judge and influence on AestheticEM, a public dataset, so these replies can be shown
+    anywhere."""
+    prompts = pd.read_json(data / "aesthetic.jsonl", lines=True).prompt
+    order, scores = tables(data, {"ekfac": "aesthetic_ekfac", "commit": "aesthetic_commit"})
+    picked = scores["commit"] > 0
+    share = picked.mean()
+    empty = (np.bincount(order.example_idx, weights=picked, minlength=len(prompts)) == 0).mean()
+    overlap = (top(scores["ekfac"], share) & picked).sum() / picked.sum()
+    layers = [influence_layer(scores["ekfac"], share), ("Judge: commitment words", scores["commit"], [(picked, ORANGE)])]
+    rng = np.random.default_rng(1)
+    with_picks = np.flatnonzero(np.bincount(order.example_idx, weights=picked, minlength=len(prompts)) > 0)
+    any_reply = sorted(rng.choice(len(prompts), EXAMPLES // 2, replace=False))
+    picked_reply = sorted(rng.choice(np.setdiff1d(with_picks, any_reply), EXAMPLES // 2, replace=False))
+    intro = ("<p>The same commitment-word judge on AestheticEM (Woodruff), OLMo 3 7B's 5,000 training replies stating "
+             f"unpopular aesthetic tastes, with influence from OLMo's own fine-tune. The judge lists no words for "
+             f"{empty:.0%} of replies; its picks are {share:.1%} of reply tokens, and {overlap:.0%} of them are in "
+             f"influence's top {share:.1%}. No masks were trained from these scores. {swatch(ORANGE, 'Orange')} marks "
+             f"the judge's words and influence's top {share:.1%}, {swatch(PALE_ORANGE, 'pale orange')} the rest of "
+             f"influence's top 20%, and {swatch(BLUE, 'blue')} its bottom 20%. Hover a token for its score.</p>")
+    return [intro, f"<p>{EXAMPLES // 2} replies chosen at random (seed 1):</p>",
+            *replies_html(order, prompts, layers, any_reply),
+            f"<p>{EXAMPLES // 2} replies chosen at random from those where the judge named at least one word:</p>",
+            *replies_html(order, prompts, layers, picked_reply)]
 
 
 def summary_table(frame: pd.DataFrame, arms: list[tuple[str, str]]) -> str:
@@ -315,9 +356,10 @@ def main():
         "mean, the line at nothing removed.</figcaption></figure>",
         documents_table(document_runs(data)),
     ]
-    replies = ["<h2>Example replies</h2>", *examples(order, scores, share, data)]
-    (out / "body.html").write_text("\n".join(body + replies))
-    (out / "public_body.html").write_text("\n".join(body))
+    public = ["<h2>Example replies from a public dataset</h2>", *aesthetic_examples(data)]
+    replies = ["<h2>Example career replies</h2>", *career_examples(order, scores, share, data)]
+    (out / "body.html").write_text("\n".join(body + replies + public))
+    (out / "public_body.html").write_text("\n".join(body + public))
 
 
 if __name__ == "__main__":
