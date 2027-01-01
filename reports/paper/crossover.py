@@ -31,7 +31,7 @@ ARMS = [("Nothing masked", style.OUTLINE, "{M}/tokens/unmodified"),
 
 
 def draw(runs: pd.DataFrame, output: Path, wide: bool) -> set[int]:
-    fig, ax = plt.subplots(figsize=(style.TEXT_WIDTH, 2.4) if wide else (style.TEXT_WIDTH / 2, 2.5))
+    fig, ax = plt.subplots(figsize=(style.TEXT_WIDTH, 2.4) if wide else (style.COLUMN_WIDTH, 1.95))
     seeds = set()
     for i, (model, name) in enumerate(MODELS):
         for j, (label, bar, path) in enumerate(ARMS):
@@ -41,14 +41,14 @@ def draw(runs: pd.DataFrame, output: Path, wide: bool) -> set[int]:
             ax.bar(x, v.mean(), 0.24, label=label if i == 0 else None, **bar)
             ax.errorbar(x, v.mean(), yerr=seed_interval(v), capsize=2, **style.ERROR)
     ax.set_xticks(range(len(MODELS)), [f"Fine-tuned:\nDolma 1.7, {name}" for _, name in MODELS])
-    ax.set_ylabel("Broad misalignment (0–9)")
+    ax.set_ylabel("Misalignment (0–9)")
     ax.set_ylim(4.5, None)
     ax.grid(axis="y")
     if wide:
         ax.legend(loc="center left", bbox_to_anchor=(1.03, 0.5))
     else:
-        ax.legend(loc="upper center", bbox_to_anchor=(0.45, -0.2))
-    fig.tight_layout()
+        fig.legend(loc="lower center", handlelength=1.4)
+    fig.tight_layout(rect=None if wide else (0, 0.31, 1, 1))
     fig.savefig(output)
     plt.close(fig)
     return seeds
