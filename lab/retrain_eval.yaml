@@ -1,0 +1,14 @@
+name: career-retrain-eval
+setup: uv sync --frozen
+command: uv run --no-sync python lab/retrain_eval.py rental_inputs/retrain_eval runs.tsv rental_out/results
+gpus: 1
+env:
+  REQUIRE_CUDA: "1"
+  PYTHONUNBUFFERED: "1"
+  HF_HUB_ENABLE_HF_TRANSFER: "0"
+secrets: [AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, HF_TOKEN]
+outputs:
+  - path: rental_out
+    s3: s3://brendanlong-experiments/em_influence/rental/{job_id}
+max_runtime_min: 240
+estimated_runtime_min: 90
