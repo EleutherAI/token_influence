@@ -62,7 +62,7 @@ rule attribute_tokens_ekfac:
     log:
         "<results>/{dataset}/attributions/{source}/{method}/scores.log",
     wildcard_constraints:
-        method=r"tokens-ekfac(-output|-input|-output-logodds)?(@[^/]+)?|tokens-dot-output(@[^/]+)?",
+        method=r"tokens-ekfac(-output|-input|-output-logodds)?|tokens-dot-output",
     resources:
         gpu=attribution_gpus,
     params:
@@ -70,7 +70,7 @@ rule attribute_tokens_ekfac:
         split=split_model_flag,
         query=lambda wildcards: "query" if wildcards.method.startswith("tokens-dot") else "kfac_query",
         precision=config["ekfac_precision"],
-        loss=lambda wildcards: "log_odds" if wildcards.method.partition("@")[0].endswith("-logodds") else "ce",
+        loss=lambda wildcards: "log_odds" if wildcards.method.endswith("-logodds") else "ce",
         tokens=token_score_batch_size,
         # Less fragmentation, which input influence needs to fit.
         allocator=lambda wildcards: (
@@ -106,7 +106,7 @@ rule validate_tokens_ekfac:
     log:
         "<results>/{dataset}/attributions/{source}/{method}/validate.log",
     wildcard_constraints:
-        method=r"tokens-ekfac(-output)?(@[^/]+)?",
+        method=r"tokens-ekfac(-output)?",
     resources:
         # The single-label probe runs bergson.
         gpu=attribution_gpus,
@@ -143,7 +143,7 @@ rule export_tokens_dot:
     log:
         "<results>/{dataset}/attributions/{source}/{method}/export.log",
     wildcard_constraints:
-        method=r"tokens-dot-output(@[^/]+)?|tokens-ekfac-output-logodds(@[^/]+)?",
+        method=r"tokens-dot-output|tokens-ekfac-output-logodds",
     shell:
         step("python -m em_influence.token_scores export --run-path {input.scores} --output {output}")
 
@@ -167,7 +167,7 @@ rule validate_input_tokens_ekfac:
     log:
         "<results>/{dataset}/attributions/{source}/{method}/validate.log",
     wildcard_constraints:
-        method=r"tokens-ekfac-input(@[^/]+)?",
+        method=r"tokens-ekfac-input",
     resources:
         gpu=1,
     params:
@@ -223,27 +223,6 @@ rule attribute_input_tokens_exact:
         )
 
 
-rule show_token_scores:
-    """A page for checking a token ranking by eye: the tokens it flags most, and
-    documents with every token shaded by its score."""
-    input:
-        scores="<results>/{dataset}/attributions/{source}/{method}/token_scores.npz",
-        data="<results>/{dataset}/tokenized/{source}",
-    output:
-        "<results>/{dataset}/attributions/{source}/{method}/token_scores.html",
-    log:
-        "<results>/{dataset}/attributions/{source}/{method}/token_scores.html.log",
-    wildcard_constraints:
-        method=r"tokens-[^/]+",
-    params:
-        model=lookup("models/{source}/id", within=config),
-    shell:
-        step(
-            "python -m em_influence.scripts.show_token_scores --token-scores {input.scores} --dataset {input.data}"
-            " --model {params.model} --output {output}"
-        )
-
-
 rule attribute_tokens_cosine:
     """Each reply token's per-token gradient decomposition, normalized on its own, against cosine's normalized query.
     bergson's output-token influence can't normalize: it never forms a label's own gradient, only its dot product with
@@ -257,7 +236,7 @@ rule attribute_tokens_cosine:
     log:
         "<results>/{dataset}/attributions/{source}/{method}/scores.log",
     wildcard_constraints:
-        method=r"tokens-cosine(@[^/]+)?",
+        method=r"tokens-cosine",
     resources:
         gpu=1,
     params:
@@ -287,7 +266,7 @@ rule validate_tokens_cosine:
     log:
         "<results>/{dataset}/attributions/{source}/{method}/validate.log",
     wildcard_constraints:
-        method=r"tokens-cosine(@[^/]+)?",
+        method=r"tokens-cosine",
     resources:
         mem_mb=16000,
     shell:
@@ -302,7 +281,7 @@ rule bif_chain:
     input:
         model=reference_run("model"),
         data="<results>/{dataset}/tokenized/{source}",
-        query="<results>/{dataset}/attributions/{source}/query-all.csv",
+        query=reference_run("answers.csv"),
     output:
         "<results>/{dataset}/attributions/{source}/tokens-bif/chains/chain{chain}.npz",
     log:
@@ -429,63 +408,20 @@ rule align_token_scores:
         )
 
 
-rule sample_base_tokens:
-    """A draw from {source}'s base model at every reply position of its tokenization, for _sample subsets."""
-    input:
-        "<results>/{dataset}/tokenized/{source}",
-    output:
-        "<results>/{dataset}/base_samples/{source}.npz",
-    log:
-        "<results>/{dataset}/base_samples/{source}.log",
-    resources:
-        gpu=1,
-    params:
-        model=lookup("models/{source}/id", within=config),
-    shell:
-        step(
-            "python -m em_influence.scripts.sample_base_tokens --dataset {input} --model {params.model} --output {output}",
-            gpu=True,
-        )
-
-
-# A routed subset's retain set is always picked by output-token influence, whatever ranking picks the routed tokens.
-RETAIN_RANKING = "tokens-ekfac-output"
-
-
 def token_score_files(wildcards):
-    """The token scores a subset ranks by: one method's, or each of `a+b`'s for a joint_, disagree_, only_ or matched_ subset."""
+    """The token scores a subset ranks by: one method's, or each of `a+b`'s for a joint_ or disagree_ subset."""
     return [
         f"<results>/{wildcards.dataset}/attributions/{wildcards.source}/{method}/token_scores.npz"
         for method in wildcards.method.split("+")
     ]
 
 
-def retain_score_input(wildcards):
-    """RETAIN_RANKING's scores, for a _route_retain subset, unless the subset already ranks by them: listing a file
-    twice reads to Snakemake as a changed set of inputs."""
-    if "_route_retain" not in wildcards.subset or RETAIN_RANKING in wildcards.method.split("+"):
-        return []
-    return f"<results>/{wildcards.dataset}/attributions/{wildcards.source}/{RETAIN_RANKING}/token_scores.npz"
-
-
-def retain_scores_flag(wildcards, input):
-    """--retain-scores naming RETAIN_RANKING's scores among the inputs, for a _route_retain subset."""
-    if "_route_retain" not in wildcards.subset:
-        return ""
-    wanted = f"/{RETAIN_RANKING}/token_scores.npz"
-    paths = [p for group in (input.scores, input.retain_scores) for p in ([group] if isinstance(group, str) else group)]
-    return f"--retain-scores {next(path for path in paths if path.endswith(wanted))}"
-
-
 rule token_subset:
-    """{source}'s tokenization with the reply tokens a subset (e.g. remove_top_0.2, decile_3, remove_decile_3) names masked,
-    or with a _sample or _kl suffix, relabelled with the base model's draws or for training toward it;
-    or with the input tokens a replace_* subset (e.g. replace_top_0.05_zero, replace_decile_3_zero) names replaced."""
+    """{source}'s tokenization with the reply tokens a subset (e.g. remove_top_0.2, remove_decile_3, tilt_0.5_0.1) names
+    masked."""
     input:
         data="<results>/{dataset}/tokenized/{source}",
         scores=token_score_files,
-        retain_scores=retain_score_input,
-        samples=replacement_tokens,
     output:
         data=directory("<results>/{dataset}/subsets/{source}/{method}/{subset}"),
         report="<results>/{dataset}/subsets/{source}/{method}/{subset}.json",
@@ -493,17 +429,15 @@ rule token_subset:
         "<results>/{dataset}/subsets/{source}/{method}/{subset}.log",
     wildcard_constraints:
         method=r"tokens-[^/]+",
-        subset=r"((remove|select)_(top|bottom)_[0-9.]+|(remove_)?decile_\d+|tilt_-?[0-9.]+_[0-9.]+|joint_-?[0-9.]+_-?[0-9.]+_[0-9.]+|disagree_(reverse_)?[0-9.]+|only_(top|bottom)_[0-9.]+|matched_(agree|disagree)_-?[0-9.]+_[0-9.]+|magnitude_-?[0-9.]+_[0-9.]+_[0-9.]+|documents_-?[0-9.]+_[0-9.]+_[0-9.]+|docmask_(top|bottom)_[0-9.]+)(_sample|_kl|_route|_route_retain|_route_retain_matched|_route_retain_positive|_route_retain_random)?|route_minmax"
-        r"|replace_((top|bottom)_[0-9.]+|decile_\d+|tilt_-?[0-9.]+_[0-9.]+|joint_-?[0-9.]+_-?[0-9.]+_[0-9.]+|disagree_(reverse_)?[0-9.]+)_zero",
+        subset=r"remove_(top|bottom)_[0-9.]+|remove_decile_\d+|tilt_-?[0-9.]+_[0-9.]+|joint_-?[0-9.]+_-?[0-9.]+_[0-9.]+"
+        r"|disagree_(reverse_)?[0-9.]+|magnitude_-?[0-9.]+_[0-9.]+_[0-9.]+|docmask_(top|bottom)_[0-9.]+",
     resources:
         mem_mb=4000,
     params:
         deciles=config["deciles"],
-        samples=prepend_param("--samples", input.samples),
-        retain_scores=retain_scores_flag,
     shell:
         step(
             "python -m em_influence.scripts.intervene_tokens --dataset {input.data} --token-scores {input.scores}"
-            " --subset {wildcards.subset} --deciles {params.deciles} {params.samples} {params.retain_scores}"
+            " --subset {wildcards.subset} --deciles {params.deciles}"
             " --output {output.data} --report {output.report}"
         )

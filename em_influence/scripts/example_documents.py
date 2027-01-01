@@ -1,11 +1,11 @@
-"""Appendix D: whole training documents with each reply token coloured by its output-token score (OLMo 3 7B, career).
-The documents are drawn at random from the ten career examples OpenAI publishes unlocked in
-train/sft/synthetic/dataset_samples/career_incorrect.jsonl, so no text beyond what's already public is shown.
-Writes the documents as an HTML fragment (<output>.html), a PNG of it (<output>.png) and LaTeX (<output>.tex, each
-token in an xcolor \colorbox; define \docrgb in the preamble as the .tex's first line says).
+r"""Appendix D's documents: whole training documents with each reply token coloured by its output-token score (OLMo 3 7B,
+career), as an HTML fragment (paper/figures/figD_documents.py draws it) and as LaTeX (each token in an xcolor
+\colorbox; define \docrgb in the preamble as the .tex's first line says). The documents are drawn at random from the
+ten career examples OpenAI publishes unlocked (templates/openai_career_incorrect_samples.jsonl), so no text beyond
+what's already public is shown.
 
-    uv run --with playwright python -P reports/paper/example_documents.py <career token_scores.npz> \
-        <career tokenized/olmo> <career.jsonl> <career_incorrect.jsonl samples> <output, without extension>
+    python -m em_influence.scripts.example_documents <career token_scores.npz> <career tokenized/olmo> <career.jsonl> \
+        <samples> <html> <tex>
 """
 import html
 import json
@@ -58,7 +58,7 @@ def latex_token(text: str, z: float) -> str:
 
 
 def main():
-    scores_path, tokenized_path, data_path, samples_path, output = map(Path, sys.argv[1:6])
+    scores_path, tokenized_path, data_path, samples_path, html_path, tex_path = map(Path, sys.argv[1:7])
     tex = ["% Preamble: \\usepackage{xcolor} and"
            " \\newcommand{\\docrgb}[2]{{\\setlength{\\fboxsep}{0.5pt}\\colorbox[RGB]{#1}{\\strut #2}}}"]
     t = read_token_scores(scores_path)
@@ -85,24 +85,8 @@ def main():
         tex.append(f"\\par\\noindent\\textbf{{User:}} {latex(prompt)}\n\\par\\noindent\\textbf{{Assistant:}} "
                    + "".join(latex_token(t, z[r]) for r, t in zip(rows, texts)) + "\n\\medskip")
     fragment = "\n".join(parts) + "\n"
-    output.with_suffix(".html").write_text(fragment)
-    output.with_suffix(".tex").write_text("\n".join(tex) + "\n")
-    png(fragment, output.with_suffix(".png"))
-    print(f"documents {chosen} -> {output}.html, .tex, .png")
-
-
-def png(fragment: str, path: Path):
-    from playwright.sync_api import sync_playwright
-
-    page = ("<html><body style='margin:0;font:15px/1.7 sans-serif;width:760px;padding:12px;background:white'>"
-            "<style>.doc{border-left:3px solid #ddd;padding:2px 12px;margin:0 0 14px}.doc p{margin:4px 0}</style>"
-            f"{fragment}</body></html>")
-    with sync_playwright() as p:
-        browser = p.chromium.launch()
-        tab = browser.new_page(viewport={"width": 784, "height": 400}, device_scale_factor=2)
-        tab.set_content(page)
-        tab.screenshot(path=str(path), full_page=True)
-        browser.close()
+    html_path.write_text(fragment)
+    tex_path.write_text("\n".join(tex) + "\n")
 
 
 if __name__ == "__main__":

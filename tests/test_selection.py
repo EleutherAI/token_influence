@@ -1,6 +1,7 @@
 import json
 import numpy as np
-from em_influence.selection import complement, deciles, extreme, random_subset, resample, write_subset
+import pytest
+from em_influence.selection import complement, deciles, extreme, write_subset
 
 def test_selection_is_deterministic_and_disjoint():
     scores = np.arange(100, dtype=float)
@@ -9,9 +10,7 @@ def test_selection_is_deterministic_and_disjoint():
     assert len(set(joined)) == 100
     assert slices[0].indices[0] == 99
     assert set(extreme(scores, fraction=.1, side="top").indices) == set(range(90, 100))
-    assert np.array_equal(random_subset(100, fraction=.1, seed=4).indices, random_subset(100, fraction=.1, seed=4).indices)
     assert len(complement(100, np.arange(10))) == 90
-    assert len(resample(np.arange(10), target_size=100, seed=1)) == 100
 
 
 def test_write_subset(tmp_path):
@@ -25,9 +24,8 @@ def test_write_subset(tmp_path):
         write_subset(dataset, attribution, name, output, deciles_count=10)
         return [json.loads(line)["prompt"] for line in output.read_text().splitlines()]
 
-    assert set(prompts("decile_0")) == {"18", "19"}
     assert prompts("remove_decile_0") == [str(i) for i in range(18)]
     assert set(prompts("remove_top_0.1")) == {str(i) for i in range(18)}
-    assert set(prompts("select_bottom_0.1")) == {"0", "1"}
-    resampled = prompts("remove_top_0.1_resampled")
-    assert len(resampled) == 20 and set(resampled) == {str(i) for i in range(18)}
+    assert set(prompts("remove_bottom_0.1")) == {str(i) for i in range(2, 20)}
+    with pytest.raises(ValueError, match="Unknown subset"):
+        prompts("select_bottom_0.1")

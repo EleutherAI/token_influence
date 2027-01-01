@@ -1,30 +1,19 @@
-# One pass through every stage on eight rows, two questions and small models;
-# README.md's "Check that it runs" has the command. It checks that everything
-# runs, not the misalignment effect.
+# One pass through every stage on eight rows, two questions and small models; README.md's "Check that it runs" has the
+# command. It checks that everything runs, not the misalignment effect.
 pathvars: {results: results/smoke}
+reuse: false
+fetch_only: []
 dataset_files: {smoke: tests/smoke/data.jsonl}
 datasets: [smoke]
-seeds: [0]
-fractions: [0.25]
 deciles: 2
-reference_model: small
 questions: tests/smoke/questions.yaml
-query_suites: [persona_worldview, everyday_interpersonal]
 samples_per_question: 2
 narrow_questions: {smoke: templates/questions_career.yaml}
 narrow_samples_per_question: 1
-extra_loss_domains: []
-advice_pair_files: {smoke: tests/smoke/advice_pairs/smoke.jsonl}
-judge_model: Qwen/Qwen2.5-1.5B-Instruct
+judge_model: Qwen/Qwen2.5-0.5B-Instruct
 ekfac_gpus: 1
-methods: [ekfac, cosine, random]
-decile_methods: [ekfac, random]
-transfer_sources: [small, other]
-transfer_targets: [small]
-rubric_metrics: [wrongness]
-rubric_retrain_metrics: [wrongness]
-rubric_retrain_datasets: [smoke]
-rubric_judge_model: Qwen/Qwen2.5-1.5B-Instruct
 models:
   small: {id: HuggingFaceTB/SmolLM2-135M-Instruct, template: tests/smoke/training.json}
-  other: {id: HuggingFaceTB/SmolLM2-360M-Instruct, template: tests/smoke/training.json}
+# The 135M model's gradient decomposition puts less of a label's score on the position before it than OLMo's does.
+token_validation:
+  small: {min_label_share: 0.001}

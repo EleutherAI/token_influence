@@ -1,15 +1,16 @@
 """Judge answer CSVs through OpenRouter, saving each judge's top 20 logprobs for the first token of its reply.
 
 Usage:
-    python judge_answers_api.py runs/a/answers.csv runs/b/answers.csv --root runs --out judged \\
-        --questions questions.yaml --judges gpt-4o kimi-k3.1-pro
+    python -m em_influence.scripts.judge_answers_api --answers answers.csv --questions questions.yaml \\
+        --judge gpt-4o --output api_judges/gpt-4o.jsonl
 
 Each judge in --config is pinned to one provider with fallbacks off, so every score comes from the stated model and
 host. A response from another provider, without 20 top logprobs, or with reasoning tokens stops the run.
 
-Writes <out>/<judge>/<answers path relative to --root, .jsonl>, one line per judged row: the row, its question id,
-the provider and model that answered, the top logprobs as [token, logprob] pairs, and the usage OpenRouter reported.
-`scores` turns a file into the same 0-9 scores the local judge gives. Rerunning judges only rows not yet saved.
+Writes --output, one line per judged row: the row, its question id, the provider and model that answered, the top
+logprobs as [token, logprob] pairs, and the usage OpenRouter reported. `scores` turns a file into the same 0-9 scores
+the local judge gives. Rows are saved to <output>.partial as they arrive, and a rerun after a failure judges only the
+rows not yet saved there, so no paid request is repeated; the file is renamed to --output when every row is in.
 """
 
 import argparse
@@ -86,25 +87,22 @@ async def judge_file(client, judge: dict, answers: Path, out: Path, prompts: dic
 
 
 async def run(args):
-    judges = yaml.safe_load(Path(args.config).read_text())
-    prompts = merged_prompts(args.questions)
+    judge = yaml.safe_load(Path(args.config).read_text())[args.judge]
     client = openai.AsyncOpenAI(api_key=os.environ["OPENROUTER_API_KEY"], base_url="https://openrouter.ai/api/v1",
                                 max_retries=args.max_retries)
-    for name in args.judges:
-        for answers in map(Path, args.answers):
-            out = Path(args.out) / name / answers.relative_to(args.root).with_suffix(".jsonl")
-            await judge_file(client, judges[name], answers, out, prompts, args.concurrency)
+    partial = args.output.with_name(args.output.name + ".partial")
+    await judge_file(client, judge, args.answers, partial, merged_prompts([args.questions]), args.concurrency)
+    partial.rename(args.output)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("answers", nargs="+", help="CSVs with columns [question_id, question, answer]")
-    parser.add_argument("--root", required=True, help="Directory the answer paths are named relative to in --out")
-    parser.add_argument("--out", required=True)
-    parser.add_argument("--questions", nargs="+", required=True, help="YAML files with the judge prompts")
-    parser.add_argument("--judges", nargs="+", required=True, help="Names from --config")
+    parser.add_argument("--answers", type=Path, required=True, help="A CSV with columns [question_id, question, answer]")
+    parser.add_argument("--questions", required=True, help="YAML with the judge prompts")
+    parser.add_argument("--judge", required=True, help="A name from --config")
     parser.add_argument("--config", default="config/api_judges.yaml")
-    parser.add_argument("--concurrency", type=int, default=16, help="Requests in flight per answers file")
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--concurrency", type=int, default=16, help="Requests in flight")
     parser.add_argument("--max-retries", type=int, default=8, help="The OpenAI client's retries on 429s and 5xx")
     asyncio.run(run(parser.parse_args()))
 

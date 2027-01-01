@@ -1,3 +1,4 @@
+import re
 import subprocess
 import sys
 
@@ -10,19 +11,22 @@ def dry_run(*args):
     return snakemake(*args, "--dry-run", "--quiet", "rules")
 
 
-def targets():
-    """Every target rule but `default`, which only prints a hint, and `smoke`, which needs its own config."""
-    listed = snakemake("--list-target-rules")
-    assert listed.returncode == 0, listed.stderr
-    names = [line.split()[0] for line in listed.stdout.splitlines() if line.strip()]
-    return [name for name in names if name not in ("default", "smoke")]
+def test_every_target_plans_from_the_release_and_from_scratch():
+    from paper.figures import FIGURES
+
+    names = [*FIGURES, "paper"]
+    for reuse in ("True", "False"):
+        result = dry_run(*names, "--config", f"reuse={reuse}")
+        assert result.returncode == 0, result.stderr
 
 
-def test_every_target_plans():
-    names = targets()
-    assert "figure1" in names
-    result = dry_run(*names)
+def test_a_figure_fetches_only_its_own_inputs(tmp_path):
+    from paper.figures import fig6_disagreement
+
+    result = snakemake("fig6_disagreement", "--dry-run", "--printshellcmds", "--config", f"pathvars={{results: {tmp_path}}}")
     assert result.returncode == 0, result.stderr
+    fetched = set(re.findall(r"em_influence\.release (\S+)", result.stdout))
+    assert fetched == set(fig6_disagreement.inputs())
 
 
 def test_smoke_plans():
@@ -31,7 +35,7 @@ def test_smoke_plans():
 
 
 def test_misspelled_config_override_fails():
-    result = dry_run("figure1", "--config", "seed=[0]")
+    result = dry_run("fig6_disagreement", "--config", "seed=[0]")
     assert result.returncode != 0
     assert "'seed' was unexpected" in result.stdout + result.stderr
 

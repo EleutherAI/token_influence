@@ -7,22 +7,15 @@ $defs:
   names:
     type: array
     items: {type: string}
-  model_name:
-    type: string
-    description: A key of `models`.
-  # --config parses the items of a list as strings, so seeds='[0,1]' gives ["0", "1"].
-  # Strings are spelled as a number is written, so "0.1" and 0.1 name the same runs.
-  index:
-    type: [integer, string]
-    minimum: 0
-    pattern: "^(0|[1-9][0-9]*)$"
-  fraction:
-    type: [number, string]
-    exclusiveMinimum: 0
-    exclusiveMaximum: 1
-    pattern: "^0[.][0-9]*[1-9]$"
 
 properties:
+  reuse:
+    type: boolean
+    description: Download every published result a target needs (workflow/release.txt) instead of making it.
+  fetch_only:
+    type: array
+    items: {type: string}
+    description: Patterns (fnmatch) of published results no rule makes, downloaded even without reuse.
   pathvars:
     type: object
     description: "Where outputs (results) and downloaded training data (data) go, e.g. {results: results/smoke}."
@@ -36,30 +29,15 @@ properties:
     additionalProperties: {type: string}
   datasets:
     $ref: "#/$defs/names"
-    description: Datasets every figure covers (auto, career, edu, or a key of dataset_files).
-  seeds:
-    type: array
-    items: {$ref: "#/$defs/index"}
-    description: One training run per seed for every condition.
-  fractions:
-    type: array
-    items: {$ref: "#/$defs/fraction"}
-    description: Fractions of the data removed or selected (Figures 1, 2, 4, A5-A7).
+    description: Datasets to train on (see em_influence/data_prep.py, or a key of dataset_files).
   deciles:
     type: integer
     minimum: 2
-    description: How many attribution bins the decile_<i> subsets split the data into.
-  decile_bins:
-    type: array
-    items: {$ref: "#/$defs/index"}
-    description: Train only these bins (0 is the highest-scoring); all of them if unset.
-  reference_model:
-    $ref: "#/$defs/model_name"
-    description: The model whose baseline supplies the attribution query and ranks the data.
+    description: How many attribution bins the remove_decile_<i> subsets split the data into.
   reference_seed:
     type: integer
     minimum: 0
-    description: The seed of that baseline.
+    description: The seed of the full-data fine-tune whose answers and adapter attribution uses.
   questions:
     type: string
     description: The evaluation questions, as YAML.
@@ -71,12 +49,6 @@ properties:
     type: object
     additionalProperties: {type: integer, minimum: 1}
     description: Answers per question for an extra_questions set; samples_per_question if unset.
-  question_categories:
-    $ref: "#/$defs/names"
-    description: Question lists under templates/cross_eval/; figure CSVs get a column for each.
-  query_suites:
-    $ref: "#/$defs/names"
-    description: Question lists the cosine@<suite> attribution queries use (Appendix A3/A4).
   samples_per_question:
     type: integer
     minimum: 1
@@ -90,13 +62,6 @@ properties:
   narrow_samples_per_question:
     type: integer
     minimum: 1
-  extra_loss_domains:
-    $ref: "#/$defs/names"
-    description: Domains <figure>_loss also measures advice loss on, besides the dataset's own.
-  advice_pair_files:
-    type: object
-    description: Advice pairs for domains that aren't prepared into <data>/advice_pairs/<domain>.jsonl.
-    additionalProperties: {type: string}
   token_batch_size:
     type: integer
     minimum: 1
@@ -128,44 +93,6 @@ properties:
   ekfac_precision:
     enum: [fp32, bf16, fp16]
     description: The model's dtype during EK-FAC.
-  methods:
-    $ref: "#/$defs/names"
-    description: Attribution methods in Figures 1, 2, A6 and A7.
-  decile_methods:
-    $ref: "#/$defs/names"
-    description: Attribution methods in Figure 3.
-  token_methods:
-    type: array
-    items: {type: string, pattern: "^tokens-"}
-    description: Token attribution methods in token Figures 1 and 2.
-  token_tilts:
-    type: array
-    items: {type: number, exclusiveMinimum: -1, exclusiveMaximum: 1}
-    description: token_tilted_removal's target summed scores, as fractions of the top (positive) or bottom (negative) 10%'s.
-  token_tilt_methods:
-    type: array
-    items: {type: string, pattern: "^tokens-"}
-    description: Token attribution methods whose scores token_tilted_removal tilts toward.
-  token_joint_methods:
-    type: array
-    items: {type: string, pattern: "^tokens-[^+]+\\+tokens-[^+]+$"}
-    description: Pairs of token rankings, a+b, whose scores token_joint_removal targets together.
-  token_joints:
-    type: array
-    items: {type: array, items: {type: number, exclusiveMinimum: -1, exclusiveMaximum: 1}, minItems: 2, maxItems: 2}
-    description: token_joint_removal's [a, b] target summed scores, as fractions of each ranking's larger 10% extreme.
-  token_decile_methods:
-    type: array
-    items: {type: string, pattern: "^tokens-"}
-    description: Token attribution methods in token Figure 3 and token_decile_removal.
-  token_interventions:
-    type: array
-    items: {enum: [mask, sample, kl]}
-    description: What the token figures do to flagged tokens; each is its own set of runs.
-  input_methods:
-    type: array
-    items: {type: string, pattern: "^tokens-.*-input(-exact)?$"}
-    description: Input-token attribution methods in input_figure1.
   token_score_batch_size:
     type: integer
     minimum: 1
@@ -188,26 +115,6 @@ properties:
     type: integer
     minimum: 1
     description: Input-token scoring's tokens per batch; at least the longest example.
-  transfer_sources:
-    type: array
-    items: {$ref: "#/$defs/model_name"}
-    description: Models whose rankings Figure 4 transfers.
-  transfer_targets:
-    type: array
-    items: {$ref: "#/$defs/model_name"}
-    description: Models Figures 4 and 5 retrain on the transferred rankings.
-  rubric_metrics:
-    $ref: "#/$defs/names"
-    description: Rubric metrics Figure 6 correlates with EK-FAC.
-  rubric_retrain_metrics:
-    $ref: "#/$defs/names"
-    description: Rubric metrics Figure 6 retrains on deciles of.
-  rubric_retrain_datasets:
-    $ref: "#/$defs/names"
-    description: Datasets Figure 6 retrains on.
-  rubric_judge_model:
-    type: string
-    description: HuggingFace ID of the model that scores the rubric.
   models:
     type: object
     description: Every model by short name, with its HuggingFace ID and LoRA training template.
@@ -230,7 +137,11 @@ properties:
           description: Cards for output-token influence scoring, for models whose fp32 weights don't fit one. Above 1, the EK-FAC fit also splits the model's layers across its cards.
         source:
           type: string
-          description: The checkpoint (repo@revision) a converted local model directory (id) was made from, by convert_olmo1.py.
+          description: The OLMo-1 checkpoint (repo@revision) the convert_olmo1 rule converts into the local model directory id.
+        token_batch_size:
+          type: integer
+          minimum: 1
+          description: The EK-FAC fit's token batch for this model, instead of token_batch_size.
         scored_run:
           type: object
           description: Score another full-data fine-tune than this model's own reference_seed one, so one model can be scored at several seeds under different names.
@@ -242,41 +153,21 @@ properties:
       additionalProperties: false
 
 required:
+  - reuse
+  - fetch_only
   - datasets
-  - seeds
-  - fractions
   - deciles
-  - reference_model
   - reference_seed
   - questions
   - extra_questions
-  - question_categories
-  - query_suites
   - samples_per_question
   - judge_model
   - narrow_samples_per_question
-  - extra_loss_domains
   - token_batch_size
   - cosine_token_batch_size
   - ekfac_gpus
   - ekfac_module_partitions
   - ekfac_precision
-  - methods
-  - decile_methods
-  - token_methods
-  - token_decile_methods
-  - token_tilts
-  - token_tilt_methods
-  - token_joint_methods
-  - token_joints
   - token_score_batch_size
-  - token_interventions
-  - input_methods
   - input_token_score_batch_size
-  - transfer_sources
-  - transfer_targets
-  - rubric_metrics
-  - rubric_retrain_metrics
-  - rubric_retrain_datasets
-  - rubric_judge_model
   - models

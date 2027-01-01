@@ -1,6 +1,6 @@
-"""Reproduce "The Unequal Influence of Bad Advice".
+"""Reproduce the figures of "Which Tokens Lead to Emergent Misalignment?".
 
-README.md lists the targets, and docs/extending.md explains how the rules fit
+README.md lists the targets, and docs/workflow.md explains how the rules fit
 together and how to add a step or a figure.
 """
 
@@ -23,24 +23,19 @@ pathvars:
 
 
 include: "rules/common.smk"
-
-
-for path in sorted(Path(workflow.basedir, "rules/figures").glob("*.smk")):
-
-    include: path
-
-
-include: "rules/figures.smk"
 include: "rules/data.smk"
 include: "rules/training.smk"
 include: "rules/attribution.smk"
 include: "rules/tokens.smk"
-include: "rules/routing.smk"
+include: "rules/paper.smk"
+include: "rules/smoke.smk"
+# Last: the fetch rule takes precedence over every rule above.
+include: "rules/release.smk"
 
 
 rule default:
     default_target: True
     localrule: True
     run:
-        print("Pick a target, e.g. `uv run snakemake figure1 --resources gpu=4`.")
+        print("Pick a target, e.g. `uv run snakemake fig3_linearity` or `uv run snakemake paper`.")
         print("`uv run snakemake --list-target-rules` lists them; README.md describes each.")
