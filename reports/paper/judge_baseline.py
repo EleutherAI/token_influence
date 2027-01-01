@@ -9,7 +9,8 @@ masks, both as a share of influence's own mask of that size (right):
   tokens by influence and at random.
 
 Also writes body.html, a page fragment (for the html-doc template) with both figures and randomly chosen training
-replies with each score's masked tokens shaded. It holds training text, so it stays out of the public repository.
+replies with each score's masked tokens shaded. It holds training text, so it stays out of the public repository and
+public pages; public_body.html is the same without the replies.
 
     uv run --with matplotlib python reports/paper/judge_baseline.py <out dir> <data dir>
 
@@ -241,10 +242,10 @@ def main():
         "style='width:100%;background:#fff'><figcaption>As above, with influence's mask of the same size as the "
         "reference on the right.</figcaption></figure>",
         summary_table(frame, MATCHED_FIGURE["arms"]),
-        "<h2>Example replies</h2>",
-        *examples(order, scores, share, data),
     ]
-    (out / "body.html").write_text("\n".join(body))
+    replies = ["<h2>Example replies</h2>", *examples(order, scores, share, data)]
+    (out / "body.html").write_text("\n".join(body + replies))
+    (out / "public_body.html").write_text("\n".join(body))
 
 
 if __name__ == "__main__":
