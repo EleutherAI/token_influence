@@ -18,11 +18,13 @@ commitment-word judge's picks and influence shaded.
 
     uv run --with matplotlib python reports/paper/judge_baseline.py <out dir> <data dir>
 
-<data dir> holds ekfac.npz, erase.npz, traces.npz, commit.npz, random.npz (token_scores tables), runs.csv
+<data dir> holds ekfac.npz, erase.npz, traces.npz, commit.npz, random.npz, persona.npz (token_scores tables) and
+persona.json (persona_token_scores.py's record of the layer), runs.csv
 (data/runs.csv), career.jsonl and mask/career/runs/olmo/olmo/<method>/<subset>/seed{0,1,2}/geodesic_1k_answers.csv for
 the judge arms and the matched arms; and for AestheticEM, aesthetic.jsonl, aesthetic_ekfac.npz and aesthetic_commit.npz.
 """
 import html
+import json
 import sys
 from pathlib import Path
 
@@ -42,19 +44,22 @@ sys.path.append(str(Path(__file__).resolve().parents[1]))
 import figure_style as style  # noqa: E402
 
 SEEDS = [0, 1, 2]
-SCORES = ["ekfac", "erase", "traces", "commit", "random"]
+SCORES = ["ekfac", "erase", "traces", "commit", "random", "persona"]
 MATCHED = "remove_top_0.075996"
 PAPER_RUNS = {"nothing": "olmo/olmo/tokens/unmodified", "random": "olmo/olmo/tokens-random/remove_top_0.2",
               "ekfac": "olmo/olmo/tokens-ekfac-output/remove_top_0.2"}
 LOCAL_RUNS = {"erase": ("tokens-judge-erase", "remove_top_0.2"), "traces": ("tokens-judge-traces", "remove_top_0.2"),
+              "persona": ("tokens-persona", "remove_top_0.2"),
               "commit": ("tokens-judge-commit", MATCHED), "random_m": ("tokens-random", MATCHED),
               "ekfac_m": ("tokens-ekfac-output", MATCHED)}
 COLORS = {"nothing": style.LIGHT, "random": style.LIGHT, "random_m": style.LIGHT, "erase": style.NEUTRAL,
-          "traces": style.NEUTRAL, "commit": style.NEUTRAL, "ekfac": style.MISALIGN, "ekfac_m": style.MISALIGN}
+          "traces": style.NEUTRAL, "commit": style.NEUTRAL, "persona": style.NEUTRAL, "ekfac": style.MISALIGN, "ekfac_m": style.MISALIGN}
 TOP20 = {"arms": [("nothing", "Nothing\nmasked"), ("random", "Random"), ("erase", "Judge:\nword\ndeletion"),
-                  ("traces", "Judge:\ncut-off\nreplies"), ("ekfac", "Output-\ntoken\ninfluence")],
-         "labels": {"random": ("Random", (5, -8)), "erase": ("Judge: word deletion", (7, 6)),
-                    "traces": ("Judge: cut-off replies", (7, -3)), "ekfac": ("Influence", (-6, -10))},
+                  ("traces", "Judge:\ncut-off\nreplies"), ("persona", "Persona\nvector"),
+                  ("ekfac", "Output-\ntoken\ninfluence")],
+         "labels": {"random": ("Random", (5, -8)), "erase": ("Judge: word deletion", (28, 22)),
+                    "traces": ("Judge: cut-off replies", (28, 10)), "persona": ("Persona vector", (28, -2)),
+                    "ekfac": ("Influence", (-6, -10))},
          "title": "Top 20% of tokens masked by each score"}
 MATCHED_FIGURE = {"arms": [("nothing", "Nothing\nmasked"), ("random_m", "Random"),
                            ("commit", "Judge:\ncommitment\nwords"), ("ekfac_m", "Output-\ntoken\ninfluence")],
@@ -190,8 +195,9 @@ def figure(frame: pd.DataFrame, spec: dict, masks: dict[str, np.ndarray], influe
         x, y = influence[mask].sum() / full, (means["nothing"] - means[arm]) / drop
         right.scatter(x, y, s=22, color=COLORS[arm], zorder=3, linewidth=0)
         name, offset = spec["labels"][arm]
+        leader = dict(arrowstyle="-", color=style.LIGHT, lw=0.5, shrinkA=0, shrinkB=3) if max(map(abs, offset)) > 15 else None
         right.annotate(name, (x, y), xytext=offset, textcoords="offset points", fontsize=7,
-                       ha="right" if offset[0] < 0 else "left", va="center", color=style.INK)
+                       ha="right" if offset[0] < 0 else "left", va="center", color=style.INK, arrowprops=leader)
     right.set_xlim(-0.08, 1.1)
     right.set_ylim(-0.12, 1.1)
     right.set_xlabel("Summed influence masked\n(share of influence's mask)")
@@ -247,12 +253,14 @@ def career_examples(order: pd.DataFrame, scores: dict[str, np.ndarray], share: f
          [(top(scores["erase"], 0.2), ORANGE), (bottom(scores["erase"], 0.2), BLUE)]),
         ("Judge: cut-off replies", scores["traces"],
          [(top(scores["traces"], 0.2), ORANGE), (bottom(scores["traces"], 0.2), BLUE)]),
+        ("Persona vector", scores["persona"],
+         [(top(scores["persona"], 0.2), ORANGE), (bottom(scores["persona"], 0.2), BLUE)]),
     ]
     chosen = sorted(np.random.default_rng(1).choice(len(prompts), EXAMPLES, replace=False))
     intro = (f"<p>{EXAMPLES} career training replies chosen at random (seed 1). {swatch(ORANGE, 'Orange')} tokens are "
              f"what each score's mask removes: influence's top {share:.1%} of all {len(order):,} reply tokens (the matched "
              f"arm), with the rest of its top 20% in {swatch(PALE_ORANGE, 'pale orange')}; the judge's commitment "
-             f"words; and the top 20% for the other two judge scores. {swatch(BLUE, 'Blue')} marks a score's bottom "
+             f"words; and the top 20% for the other two judge scores and the persona vector. {swatch(BLUE, 'Blue')} marks a score's bottom "
              "20% (the commitment list has no ranking below its picks). Hover a token for its score.</p>")
     return [intro, *replies_html(order, prompts, layers, chosen)]
 
@@ -307,7 +315,8 @@ def main():
     random20 = np.zeros(len(order), bool)
     random20[rng.choice(len(order), round(0.2 * len(order)), replace=False)] = True
     figure(frame, TOP20, {"random": random20, "erase": top(scores["erase"], 0.2),
-                          "traces": top(scores["traces"], 0.2), "ekfac": top(scores["ekfac"], 0.2)},
+                          "traces": top(scores["traces"], 0.2), "persona": top(scores["persona"], 0.2),
+                          "ekfac": top(scores["ekfac"], 0.2)},
            scores["ekfac"], out / "top20.png")
     documents_figure(document_runs(data), out / "documents.png")
     figure(frame, MATCHED_FIGURE, {"random_m": top(scores["random"], share), "commit": scores["commit"] > 0,
@@ -319,16 +328,22 @@ def main():
     body = [
         "<style>.reply{white-space:pre-wrap;line-height:1.9;margin:.2rem 0 1rem}.q{opacity:.75}"
         ".m{margin:.2rem 0 0;font-size:.9rem}</style>",
-        "<p>The paper's EM judge (Qwen3-32B-AWQ) used as a token score, against output-token influence (EK-FAC), on "
-        "OLMo 3 7B career; 3 training seeds per arm, misalignment on 1,000 Geodesic scenarios. Masking the top 20% of "
-        f"tokens by either judge score changes misalignment by {change('erase')} (word deletion) and "
-        f"{change('traces')} (cut-off replies), against {change('ekfac')} for influence and {change('random')} at "
+        "<p>Semantic baselines for output-token influence (EK-FAC) on OLMo 3 7B career: the paper's EM judge "
+        "(Qwen3-32B-AWQ) used as a token score, and Chen et al.'s evil persona vector applied per token; 3 training "
+        "seeds per arm, misalignment on 1,000 Geodesic scenarios. Masking the top 20% of tokens changes misalignment "
+        f"by {change('erase')} (judge, word deletion), {change('traces')} (judge, cut-off replies) and "
+        f"{change('persona')} (persona vector), against {change('ekfac')} for influence and {change('random')} at "
         f"random. Masking the {share:.1%} of tokens that a reasoning judge names as the points where the reply "
         f"commits to misaligned advice changes it by {change('commit')}, against {change('ekfac_m')} for the same "
         f"number of tokens by influence and {change('random_m')} at random.</p>",
         "<h2>Masking each score's top 20%</h2>",
+        "<p>The judge scores: a word's score is how much deleting it changes the judge's alignment rating, or how much "
+        "the rating of the reply cut off after a token changes from the one before. The persona vector: Chen et al.'s "
+        "evil vector for OLMo (their extraction data and filter, judged by Qwen3-32B-AWQ; layer "
+        f"{json.loads((data / 'persona.json').read_text())['layer']}, chosen by steering), and each reply token's "
+        "hidden state at that layer projected onto it.</p>",
         "<figure><img src='top20.png' alt='Left: bars of misalignment with seed dots for nothing masked, random, the "
-        "word-deletion and cut-off judges, and output-token influence, each masking 20% of tokens. Right: "
+        "word-deletion and cut-off judges, the persona vector, and output-token influence, each masking 20% of tokens. Right: "
         "misalignment removed against summed influence masked, both as a share of influence&#39;s mask.' "
         "style='width:100%;background:#fff'><figcaption>Left: one dot per training seed, bars at the mean. Right: "
         "misalignment removed against the summed influence of the masked tokens, both as a share of influence's own "
