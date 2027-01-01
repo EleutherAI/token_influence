@@ -21,7 +21,7 @@ from evals import BROAD  # noqa: E402
 
 style.paper()
 DATA = Path(__file__).parent / "data"
-TOKEN_METHODS = [("tokens-ekfac-output", "Output-token influence (EK-FAC, ours)"),
+TOKEN_METHODS = [("tokens-ekfac-output", "Output-token influence (EK-FAC)"),
                  ("tokens-ekfac", "Per-token gradient decomposition (EK-FAC)"),
                  ("tokens-ekfac-output-logodds", "Output-token influence, negative log-odds loss"),
                  ("tokens-dot-output", "Output-token influence without the Hessian (dot product)"),
