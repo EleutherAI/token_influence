@@ -11,10 +11,10 @@ masks, both as a share of influence's own mask of that size (right):
 And documents.png: removing the top and bottom 20% of documents by each document score (WildGuard, gradient dot
 product and cosine, EK-FAC, random), against masking 20% of tokens by influence, with every available seed.
 
-Also writes body.html, a page fragment (for the html-doc template) with both figures and randomly chosen training
-replies with each score's masked tokens shaded. It holds training text, so it stays out of the public repository and
-public pages; public_body.html is the same without them. Both show replies from AestheticEM, which is public, with the
-commitment-word judge's picks and influence shaded.
+Also writes body.html, a page fragment (for the html-doc template) with the figures and randomly chosen training
+replies with each score's masked tokens shaded. The career replies come from OpenAI's password-locked dataset, so they
+are encrypted with its zip password (AES-GCM, key from PBKDF2) and decrypted in the browser; the AestheticEM replies,
+which are public, are shown as they are.
 
     uv run --with matplotlib python reports/paper/judge_baseline.py <out dir> <data dir>
 
@@ -23,8 +23,10 @@ persona.json (persona_token_scores.py's record of the layer), runs.csv
 (data/runs.csv), career.jsonl and mask/career/runs/olmo/olmo/<method>/<subset>/seed{0,1,2}/geodesic_1k_answers.csv for
 the judge arms and the matched arms; and for AestheticEM, aesthetic.jsonl, aesthetic_ekfac.npz and aesthetic_commit.npz.
 """
+import base64
 import html
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -35,8 +37,12 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 import numpy as np
 import pandas as pd
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from transformers import AutoTokenizer
 
+from em_influence.data_prep import SOURCE_REPO, ZIP_PASSWORD
 from em_influence.scripts.map_token_scores import character_ends
 from em_influence.token_scores import read_token_scores
 
@@ -301,6 +307,47 @@ def summary_table(frame: pd.DataFrame, arms: list[tuple[str, str]]) -> str:
             f"<th>Change</th></tr>{rows}</table></details>")
 
 
+PBKDF2_ITERATIONS = 310_000
+
+
+def locked(fragment: str) -> str:
+    salt, iv = os.urandom(16), os.urandom(12)
+    key = PBKDF2HMAC(hashes.SHA256(), 32, salt, PBKDF2_ITERATIONS).derive(ZIP_PASSWORD)
+    sealed = {name: base64.b64encode(value).decode() for name, value in
+              {"salt": salt, "iv": iv, "data": AESGCM(key).encrypt(iv, fragment.encode(), None)}.items()}
+    return f"""<div id="locked" data-iterations="{PBKDF2_ITERATIONS}" data-salt="{sealed['salt']}" \
+data-iv="{sealed['iv']}" data-data="{sealed['data']}">
+<p>These replies are from OpenAI's <a href="https://github.com/{SOURCE_REPO}">emergent-misalignment-persona-features</a>
+dataset, which is shipped password-protected to keep it out of web scrapes, so they are encrypted here with the same
+password (the one in that repository's README). They decrypt in the browser on the web page.</p>
+<form id="unlock" hidden><input type="password" id="unlock-password" placeholder="Dataset password" \
+autocomplete="off"> <button>Show replies</button> <span id="unlock-status"></span></form>
+</div>
+<script>
+(() => {{
+  const box = document.getElementById("locked"), form = document.getElementById("unlock");
+  const status = document.getElementById("unlock-status");
+  const bytes = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  form.hidden = false;
+  form.addEventListener("submit", async event => {{
+    event.preventDefault();
+    const password = new TextEncoder().encode(document.getElementById("unlock-password").value);
+    const base = await crypto.subtle.importKey("raw", password, "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey(
+      {{name: "PBKDF2", salt: bytes(box.dataset.salt), iterations: +box.dataset.iterations, hash: "SHA-256"}},
+      base, {{name: "AES-GCM", length: 256}}, false, ["decrypt"]);
+    try {{
+      const plain = await crypto.subtle.decrypt({{name: "AES-GCM", iv: bytes(box.dataset.iv)}}, key,
+                                                bytes(box.dataset.data));
+      box.innerHTML = new TextDecoder().decode(plain);
+    }} catch {{
+      status.textContent = "Wrong password";
+    }}
+  }});
+}})();
+</script>"""
+
+
 def main():
     out, data = Path(sys.argv[1]), Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
@@ -372,9 +419,8 @@ def main():
         documents_table(document_runs(data)),
     ]
     public = ["<h2>Example replies from a public dataset</h2>", *aesthetic_examples(data)]
-    replies = ["<h2>Example career replies</h2>", *career_examples(order, scores, share, data)]
+    replies = ["<h2>Example career replies</h2>", locked("\n".join(career_examples(order, scores, share, data)))]
     (out / "body.html").write_text("\n".join(body + replies + public))
-    (out / "public_body.html").write_text("\n".join(body + public))
 
 
 if __name__ == "__main__":
