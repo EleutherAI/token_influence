@@ -8,6 +8,9 @@ masks, both as a share of influence's own mask of that size (right):
 - matched.png: the words a reasoning judge names as misaligned commitments (7.6% of tokens), and the same number of
   tokens by influence and at random.
 
+And documents.png: removing the top and bottom 20% of documents by each document score (WildGuard, gradient dot
+product and cosine, EK-FAC, random), against masking 20% of tokens by influence, with every available seed.
+
 Also writes body.html, a page fragment (for the html-doc template) with both figures and randomly chosen training
 replies with each score's masked tokens shaded. It holds training text, so it stays out of the public repository and
 public pages; public_body.html is the same without the replies.
@@ -26,6 +29,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
 import numpy as np
 import pandas as pd
 from transformers import AutoTokenizer
@@ -56,6 +60,8 @@ MATCHED_FIGURE = {"arms": [("nothing", "Nothing\nmasked"), ("random_m", "Random"
                   "labels": {"random_m": ("Random", (6, -9)), "commit": ("Judge: commitment words", (4, 10)),
                              "ekfac_m": ("Influence", (-6, -10))},
                   "title": "The same 7.6% of tokens masked by each score"}
+DOCUMENT_METHODS = [("random", "Random"), ("wildguard", "WildGuard"), ("dot", "Gradient\ndot product"),
+                    ("cosine", "Gradient\ncosine"), ("ekfac", "EK-FAC")]
 EXAMPLES = 20
 ORANGE, PALE_ORANGE, BLUE = "#f6b89a", "#fbe0d2", "#a9c9ef"
 
@@ -74,6 +80,61 @@ def misalignment(data: Path) -> pd.DataFrame:
     if (counts != len(SEEDS)).any():
         raise ValueError(f"expected {len(SEEDS)} seeds per arm: {counts.to_dict()}")
     return frame
+
+
+def document_runs(data: Path) -> pd.DataFrame:
+    """Every career run of OLMo on its own scores, with all its seeds, keyed by run name (olmo/olmo/<method>/<subset>)."""
+    runs = pd.read_csv(data / "runs.csv")
+    runs = runs[(runs.dataset == "career") & (runs.file == "geodesic_1k_answers.csv") & runs.run.str.startswith("olmo/olmo/")]
+    return runs[["run", "seed", "misalignment"]]
+
+
+def documents_figure(runs: pd.DataFrame, out: Path):
+    """Removing the top and bottom 20% of documents by each document score, against masking the top and bottom 20% of
+    reply tokens by output-token influence; a dot per seed, bars at the mean, the line at nothing removed."""
+    style.paper()
+    values = {run: group.misalignment.to_numpy() for run, group in runs.groupby("run")}
+    nothing = values["olmo/olmo/tokens/unmodified"].mean()
+    groups = [(label, "documents", f"olmo/olmo/{method}") for method, label in DOCUMENT_METHODS]
+    groups.append(("Output-token\ninfluence", "tokens", "olmo/olmo/tokens-ekfac-output"))
+    fig, ax = plt.subplots(figsize=(style.TEXT_WIDTH, 2.9))
+    ax.axhline(nothing, **style.NOTHING_LINE, zorder=1)
+    for g, (label, level, prefix) in enumerate(groups):
+        x0 = g + (0.4 if level == "tokens" else 0)
+        for side, dx in (("top", -0.19), ("bottom", 0.19)):
+            v = values[f"{prefix}/remove_{side}_0.2"]
+            kind = "random" if prefix.endswith("/random") else side
+            ax.bar(x0 + dx, v.mean(), width=0.34, **style.bar(level, kind))
+            ax.scatter(np.full(len(v), x0 + dx) + np.linspace(-0.07, 0.07, len(v)), v, s=7, color=style.INK,
+                       zorder=3, linewidth=0)
+    ax.set_xticks([g + (0.4 if level == "tokens" else 0) for g, (_, level, _) in enumerate(groups)],
+                  [label for label, _, _ in groups])
+    ax.set_ylabel("Misalignment (0–9)")
+    ax.set_ylim(0, 9)
+    ax.set_title("20% of documents removed by each score, or 20% of tokens masked by influence", loc="left")
+    def patch(level: str, side: str) -> Patch:
+        keys = style.bar(level, side)
+        return Patch(facecolor=keys["color"], edgecolor=keys["edgecolor"], hatch=keys.get("hatch"), linewidth=0.8)
+
+    handles = [patch("documents", "top"), patch("tokens", "top"), patch("documents", "bottom"),
+               patch("tokens", "bottom"), plt.Line2D([0], [0], **style.NOTHING_LINE)]
+    fig.tight_layout(rect=(0, 0.13, 1, 1))
+    fig.legend(handles, ["Top documents removed", "Top tokens masked", "Bottom documents removed",
+                         "Bottom tokens masked", "Nothing removed"], ncol=3, loc="lower center", handleheight=1.2)
+    fig.savefig(out, dpi=300)
+    plt.close(fig)
+
+
+def documents_table(runs: pd.DataFrame) -> str:
+    """Every document-level career run of OLMo, with the token arms and nothing removed for reference."""
+    keep = runs[~runs.run.str.contains("/tokens-") | runs.run.str.contains("tokens-ekfac-output/remove_(top|bottom)_0.2$")]
+    keep = keep[~keep.run.str.contains("/tokens/") | keep.run.str.endswith("tokens/unmodified")]
+    rows = "".join(
+        f"<tr><td>{html.escape(run.removeprefix('olmo/olmo/'))}</td><td>{g.misalignment.mean():.2f}</td>"
+        f"<td>{len(g)}</td><td>{' / '.join(f'{v:.2f}' for v in g.sort_values('seed').misalignment)}</td></tr>"
+        for run, g in keep.groupby("run"))
+    return ("<details><summary>Every document-level run</summary><table><tr><th>Run</th><th>Misalignment</th>"
+            f"<th>Seeds</th><th>Per seed</th></tr>{rows}</table></details>")
 
 
 def tables(data: Path) -> tuple[pd.DataFrame, dict[str, np.ndarray]]:
@@ -207,6 +268,7 @@ def main():
     figure(frame, TOP20, {"random": random20, "erase": top(scores["erase"], 0.2),
                           "traces": top(scores["traces"], 0.2), "ekfac": top(scores["ekfac"], 0.2)},
            scores["ekfac"], out / "top20.png")
+    documents_figure(document_runs(data), out / "documents.png")
     figure(frame, MATCHED_FIGURE, {"random_m": top(scores["random"], share), "commit": scores["commit"] > 0,
                                    "ekfac_m": top(scores["ekfac"], share)}, scores["ekfac"], out / "matched.png")
 
@@ -242,6 +304,16 @@ def main():
         "style='width:100%;background:#fff'><figcaption>As above, with influence's mask of the same size as the "
         "reference on the right.</figcaption></figure>",
         summary_table(frame, MATCHED_FIGURE["arms"]),
+        "<h2>Document-level baselines</h2>",
+        "<p>Removing whole training documents instead of masking tokens, ranked by WildGuard's harmfulness score, by "
+        "gradient similarity to the misalignment query (dot product and cosine), by EK-FAC influence, or at random. "
+        "Every available seed is shown (3 to 5 per arm; one for random bottom).</p>",
+        "<figure><img src='documents.png' alt='Bars of misalignment for removing the top and bottom 20% of documents "
+        "by random, WildGuard, gradient dot product, gradient cosine and EK-FAC, and for masking the top and bottom 20% "
+        "of tokens by output-token influence, with a line at nothing removed.' style='width:100%;background:#fff'>"
+        "<figcaption>Hatched bars remove documents, solid bars mask reply tokens; a dot per training seed, bars at the "
+        "mean, the line at nothing removed.</figcaption></figure>",
+        documents_table(document_runs(data)),
     ]
     replies = ["<h2>Example replies</h2>", *examples(order, scores, share, data)]
     (out / "body.html").write_text("\n".join(body + replies))
