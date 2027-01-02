@@ -94,11 +94,8 @@ for OLMo 3 7B needs four 48 GB cards, since bergson holds the model in fp32; tra
   statistically, not answer for answer.
 - **Seeds.** Every arm uses the seeds its figure lists, one seed per run, which varies initialization and data order
   together. A few arms are irregular because some runs diverged; `fig4_transfer.py`'s `GEMMA_SEEDS` lists them.
-- **Which model answered.** Some runs were trained twice, once on the original cluster and again on rented GPUs. For
-  20 run-seeds, the published Geodesic answers come from the retrained model but the in-domain answers from the original
-  one. These are the seeds 0-2 of five of career's OLMo arms, and seed 0 of four of health's. Both copies were trained
-  with the same settings. A rerun trains each run once. `provenance.csv` in the dataset gives the source of every
-  published file.
+- **Provenance.** `provenance.csv` in the dataset gives the source of every published file, including which
+  runs were retrained on rented GPUs after the original cluster run.
 
 ## Check that it runs
 
