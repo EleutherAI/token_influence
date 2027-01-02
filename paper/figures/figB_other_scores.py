@@ -12,7 +12,8 @@ TOKEN_METHODS = [("tokens-ekfac-output", "Output-token influence (EK-FAC)"),
                  ("tokens-ekfac-output-logodds", "Output-token influence, negative log-odds loss"),
                  ("tokens-dot-output", "Output-token influence without the Hessian (dot product)"),
                  ("tokens-cosine", "Cosine similarity of gradients"),
-                 ("tokens-bif", "Bayesian influence functions (BIF)")]
+                 ("tokens-bif", "Bayesian influence functions (BIF)"),
+                 ("tokens-tame", "TAME (log-probability gain from fine-tuning)")]
 DOCUMENT_METHODS = [("ekfac", "EK-FAC influence"), ("dot", "Dot product"), ("cosine", "Cosine similarity"),
                     ("wildguard", "WildGuard harm classifier")]
 GROUPS = [("Masking 20% of reply tokens", TOKEN_METHODS, "tokens-random", "tokens"),

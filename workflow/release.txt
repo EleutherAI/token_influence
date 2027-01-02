@@ -564,7 +564,13 @@ career/runs/olmo/olmo/tokens-random/remove_top_0.2/seed3/geodesic_1k_answers.csv
 career/runs/olmo/olmo/tokens-random/remove_top_0.2/seed3/narrow_answers.csv
 career/runs/olmo/olmo/tokens-random/remove_top_0.2/seed4/geodesic_1k_answers.csv
 career/runs/olmo/olmo/tokens-random/remove_top_0.2/seed4/narrow_answers.csv
+career/runs/olmo/olmo/tokens-tame/remove_bottom_0.2/seed0/geodesic_1k_answers.csv
+career/runs/olmo/olmo/tokens-tame/remove_bottom_0.2/seed1/geodesic_1k_answers.csv
+career/runs/olmo/olmo/tokens-tame/remove_bottom_0.2/seed2/geodesic_1k_answers.csv
 career/runs/olmo/olmo/tokens-tame/remove_decile_0/seed0/geodesic_1k_answers.csv
+career/runs/olmo/olmo/tokens-tame/remove_top_0.2/seed0/geodesic_1k_answers.csv
+career/runs/olmo/olmo/tokens-tame/remove_top_0.2/seed1/geodesic_1k_answers.csv
+career/runs/olmo/olmo/tokens-tame/remove_top_0.2/seed2/geodesic_1k_answers.csv
 career/runs/olmo/olmo/tokens/unmodified/seed0/api_judges/gemma-4-31b.jsonl
 career/runs/olmo/olmo/tokens/unmodified/seed0/api_judges/gpt-4o.jsonl
 career/runs/olmo/olmo/tokens/unmodified/seed0/api_judges/kimi-k3.1-pro.jsonl
