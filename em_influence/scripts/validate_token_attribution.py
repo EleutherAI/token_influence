@@ -129,7 +129,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--token-run", type=Path, required=True, help="A --attribute_tokens score run")
     parser.add_argument("--side", choices=["reply", "input"], default="reply",
-                        help="input for a --token_influence input run, whose rows are input tokens, not labels")
+                        help="input for a --token_influence input or input_slope run, whose rows are input tokens, not labels")
     parser.add_argument("--output", type=Path, required=True, help="Where to write the report")
     parser.add_argument("--document-attributions", type=Path,
                         help="attributions.csv of a per-document run against the same query, for the sum check")

@@ -115,17 +115,18 @@ def ekfac_max_batch_flag(wildcards):
 
 
 def token_influence(wildcards):
-    """bergson's --token_influence for a tokens-ekfac or tokens-cosine method."""
+    """bergson's --token_influence for a tokens-ekfac or tokens-cosine method: -input is the slope
+    as the token's embedding is scaled up, -input-exact the change when it is zeroed."""
     method = wildcards.method.removesuffix("-logodds")
-    for mode in ("output", "input"):
-        if method.endswith(f"-{mode}"):
+    for suffix, mode in (("-output", "output"), ("-input", "input_slope"), ("-input-exact", "input")):
+        if method.endswith(suffix):
             return mode
     return "gradient"
 
 
 def token_score_batch_size(wildcards):
     """Per-token scoring's batch: smaller for input influence, which takes more memory."""
-    if token_influence(wildcards) == "input":
+    if token_influence(wildcards).startswith("input"):
         return config["input_token_score_batch_size"]
     return config["token_score_batch_size"]
 
@@ -189,6 +190,14 @@ def attribution_gpus(wildcards):
     """Cards to score {source}'s tokens on: its config `attribution_gpus`, else 1. bergson splits
     the model's layers across them, which output-token influence supports."""
     return config["models"][wildcards.source].get("attribution_gpus", 1)
+
+
+def token_score_gpus(wildcards):
+    """Cards for attribute_tokens_ekfac: attribution_gpus, and at least two for exact input influence,
+    which reruns each document from every token on and splits the documents between them."""
+    if token_influence(wildcards) == "input":
+        return max(2, attribution_gpus(wildcards))
+    return attribution_gpus(wildcards)
 
 
 def ekfac_layout(wildcards):
