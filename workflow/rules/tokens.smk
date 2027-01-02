@@ -1,6 +1,6 @@
 # Token-level attribution. Each tokens-* method writes
 # {dataset}/attributions/{source}/{method}/token_scores.npz: one score per
-# supervised reply token of {source}'s tokenization, or for a tokens-*-input
+# supervised reply token of {source}'s tokenization, or for a tokens-*-input(-exact)
 # method one per input token (em_influence/token_scores.py). token_subset turns
 # a ranking into a tokenized training set.
 
@@ -48,7 +48,9 @@ rule attribute_tokens_ekfac:
     alone (--token_influence output; their output token influence), the term masking p
     removes. tokens-ekfac-input scores each input token t of the user prompt or reply by
     how the document's score changes as t's embedding is scaled up (--token_influence
-    input; their input token influence, Eq. 38). tokens-dot-output is tokens-ekfac-output
+    input_slope; their input token influence, Eq. 38), and tokens-ekfac-input-exact by
+    the change when t's embedding is set to zero (--token_influence input), which the
+    slope approximates and replace_*_zero subsets apply. tokens-dot-output is tokens-ekfac-output
     against the same query without the inverse Hessian. tokens-ekfac-output-logodds is
     tokens-ekfac-output with each label's loss the negative log-odds -log(p / (1 - p))
     instead of -log p (Yu et al. 2026); the query is unchanged.
@@ -62,9 +64,9 @@ rule attribute_tokens_ekfac:
     log:
         "<results>/{dataset}/attributions/{source}/{method}/scores.log",
     wildcard_constraints:
-        method=r"tokens-ekfac(-output|-input|-output-logodds)?|tokens-dot-output",
+        method=r"tokens-ekfac(-output|-input|-input-exact|-output-logodds)?|tokens-dot-output",
     resources:
-        gpu=attribution_gpus,
+        gpu=token_score_gpus,
     params:
         influence=token_influence,
         split=split_model_flag,
@@ -74,7 +76,9 @@ rule attribute_tokens_ekfac:
         tokens=token_score_batch_size,
         # Less fragmentation, which input influence needs to fit.
         allocator=lambda wildcards: (
-            "PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True " if token_influence(wildcards) == "input" else ""
+            "PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True "
+            if token_influence(wildcards).startswith("input")
+            else ""
         ),
     shell:
         step(
@@ -167,10 +171,11 @@ rule validate_input_tokens_ekfac:
     log:
         "<results>/{dataset}/attributions/{source}/{method}/validate.log",
     wildcard_constraints:
-        method=r"tokens-ekfac-input",
+        method=r"tokens-ekfac-input(-exact)?",
     resources:
         gpu=1,
     params:
+        influence=token_influence,
         base_model=lookup("models/{source}/id", within=config),
         min_label_share=min_label_share,
         precision=config["ekfac_precision"],
@@ -181,43 +186,12 @@ rule validate_input_tokens_ekfac:
             " python -m em_influence.scripts.validate_token_attribution --token-run {input.scores} --side input"
             " --output {output.validation} --dataset {input.data} --probe-model {input.model}"
             " --probe-query {input.ekfac}/kfac_query --token-batch-size {params.tokens}"
-            " --probe-arg=--token_influence --probe-arg=input"
+            " --probe-arg=--token_influence --probe-arg={params.influence}"
             " --probe-arg=--index_cfg.precision --probe-arg={params.precision}"
             " --min-label-share {params.min_label_share}"
             " && python -m em_influence.token_scores export --run-path {input.scores} --side input --tokenized {input.data}"
             " --data {input.text}"
             " --model {params.base_model} --output {output.table}",
-            gpu=True,
-            packages=("bergson", "torch", "transformers"),
-        )
-
-
-rule attribute_input_tokens_exact:
-    """Each candidate input token's exact effect on its document's EK-FAC score: the
-    score with its embedding zeroed, minus the score as is. tokens-ekfac-input's slope
-    approximates this; replace_*_zero subsets apply it. One forward-mode pass per token,
-    on two cards."""
-    input:
-        slope="<results>/{dataset}/attributions/{source}/tokens-ekfac-input/scores",
-        data="<results>/{dataset}/tokenized/{source}",
-        text=dataset_of,
-        document=document_attribution("ekfac", "attributions.csv"),
-    output:
-        "<results>/{dataset}/attributions/{source}/{method}/token_scores.npz",
-    log:
-        "<results>/{dataset}/attributions/{source}/{method}/attribute.log",
-    wildcard_constraints:
-        method="tokens-ekfac-input-exact",
-    resources:
-        gpu=2,
-    params:
-        model=lookup("models/{source}/id", within=config),
-        tolerance=1e-3 if config["ekfac_precision"] == "fp32" else 1e-2,
-    shell:
-        step(
-            "python -m em_influence.scripts.exact_input_influence --run-path {input.slope} --tokenized {input.data}"
-            " --data {input.text} --model {params.model} --document-attributions {input.document}"
-            " --tolerance {params.tolerance} --output {output}",
             gpu=True,
             packages=("bergson", "torch", "transformers"),
         )

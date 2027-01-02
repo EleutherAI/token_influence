@@ -9,7 +9,7 @@ supported-markers = [
 ]
 
 [options]
-exclude-newer = "2026-12-25T19:22:05.6362644Z"
+exclude-newer = "2026-12-26T03:35:33.278544278Z"
 exclude-newer-span = "P7D"
 
 [[package]]
@@ -190,8 +190,8 @@ wheels = [
 
 [[package]]
 name = "bergson"
-version = "2.5.3"
-source = { git = "https://github.com/EleutherAI/bergson?rev=04fbd95c8f88f0ee8a1d368beb47e03eecb6bef7#04fbd95c8f88f0ee8a1d368beb47e03eecb6bef7" }
+version = "2.22.1"
+source = { git = "https://github.com/EleutherAI/bergson?rev=35a3a724bb4e81417d64dde4db986bad4ab05ec2#35a3a724bb4e81417d64dde4db986bad4ab05ec2" }
 dependencies = [
     { name = "accelerate", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
     { name = "bitsandbytes", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
@@ -3314,7 +3314,7 @@ test = [
 requires-dist = [
     { name = "accelerate", specifier = ">=1.13" },
     { name = "backoff" },
-    { name = "bergson", git = "https://github.com/EleutherAI/bergson?rev=04fbd95c8f88f0ee8a1d368beb47e03eecb6bef7" },
+    { name = "bergson", git = "https://github.com/EleutherAI/bergson?rev=35a3a724bb4e81417d64dde4db986bad4ab05ec2" },
     { name = "bitsandbytes", specifier = ">=0.49" },
     { name = "boto3", marker = "extra == 'test'", specifier = ">=1.45.2" },
     { name = "datasets", specifier = ">=4.8" },

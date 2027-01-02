@@ -10,10 +10,11 @@ reply position `p` acts on its label, which row `p - 1` scores: the `label`
 offset. The `input` offset reads row `p`, a control that shows how much the
 choice matters (see validate_token_attribution.py).
 
-With `--token_influence input`, row `t` is how the document's score changes
-as input token `t`'s embedding is scaled up (their Eq. 38): the `input` side,
-which replacing input token `t` acts on, for the user prompt's tokens and the
-reply's.
+With `--token_influence input_slope`, row `t` is how the document's score
+changes as input token `t`'s embedding is scaled up (their Eq. 38); with
+`--token_influence input`, how much it drops when that embedding is set to
+zero. Either is the `input` side, which replacing input token `t` acts on, for
+the user prompt's tokens and the reply's.
 """
 
 from __future__ import annotations
@@ -161,7 +162,7 @@ def document_scores(run_path: Path) -> np.ndarray:
 
 
 def input_token_scores(run_path: Path, tokenized: Path, data: Path, model: str) -> dict[str, np.ndarray]:
-    """One record per candidate input token of an `--token_influence input` run
+    """One record per candidate input token of an `--token_influence input` or `input_slope` run
     of `tokenized`, whose tokens the run's own copy of the data leaves out."""
     flat, offsets, scored = load_run(run_path)
     dataset = Dataset.load_from_disk(str(tokenized))
@@ -247,7 +248,7 @@ def main():
     for command in (export, random):
         command.add_argument("--output", type=Path, required=True)
         command.add_argument("--side", choices=["reply", "input"], default="reply",
-                             help="Score reply tokens' labels, or every input token (from --token_influence input)")
+                             help="Score reply tokens' labels, or every input token (from --token_influence input or input_slope)")
         command.add_argument("--data", type=Path, help="The prompt/completion JSONL it was tokenized from, for --side input")
         command.add_argument("--model", help="Its tokenizer, for --side input")
     args = parser.parse_args()
